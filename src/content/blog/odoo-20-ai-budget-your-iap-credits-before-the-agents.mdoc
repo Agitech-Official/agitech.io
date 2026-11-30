@@ -1,0 +1,120 @@
+---
+title: "Odoo 20 AI: budget your IAP credits before the agents"
+lang: "en"
+publishedAt: "2026-11-30"
+category: "Software Development & AI"
+excerpt: "At €1 per IAP credit, Odoo 20's AI is not included. Measure a week of usage, set a cap and keep only the agents that pay for themselves."
+---
+
+Did you hear "AI included" at the Odoo 20 keynote? Check before you switch anything on.
+
+The opening keynote presented AI as included in the subscription. The release notes say the opposite: every AI feature requires credits.
+
+The pricing page also states that IAP credits are not included in any plan. For a business owner, the conclusion is simple: AI is a variable cost line that depends on usage, not on the number of users.
+
+Here is how to budget for it before rolling it out more widely.
+
+## What is established, and what is not
+
+**Established:**
+
+- The Odoo AI page on IAP shows €1.00 per credit, in packs of 10, 100, 500 and 1,000 credits.
+
+- Credits stay on your account until they are used.
+
+- Consumption varies with the AI feature, the complexity of the task and the size of the request.
+
+- Odoo publishes a price per credit, not a cost in credits per task.
+
+Nobody can therefore tell you what your bill will be. It has to be measured.
+
+**Conflicting information:**
+
+- *Free credits.* Odoo AI shows 20 free credits on its IAP page. Another partner writes that Odoo shows no free AI credits. Do not base any budget on those 20 credits.
+- *Your own API key.* See below. This is the vaguest point.
+
+## Agents that run without you
+
+This is the real risk. Since Odoo 20, agents can be called by automated and scheduled actions. Nobody needs to open a chat any more.
+
+Every run consumes credits. A scheduled agent uses credits on each run, even when nobody reads the result. An hourly trigger therefore spends credits every hour.
+
+Agents are not the only feature affected. According to one partner's analysis, AI fields rely on a daily scheduled action, active by default, and also draw on credits. A balance can fall without anyone having "used" the AI.
+
+Another point: a scanned image can cost several times more than the same document as text. The format of your documents matters.
+
+## Measuring over a week of real data
+
+A 15-minute test is not enough. One partner tested a new database: the balance went from 20 to 9.6 credits in a quarter of an hour. That is a single measurement, from test usage, not an average. Above all, it shows that you cannot guess consumption.
+
+A practical method:
+
+1. **List what you are going to activate.** Agents, AI fields, scheduled actions, dictation, live chat. One line per use.
+2. **Buy a pack large enough to last seven days.** The 20 starting credits will not last, and you would be measuring a test, not your business activity.
+3. **Record the balance every morning and every evening.** The balance for each service can be checked in Settings, in the Contacts section, via "View My Services".
+
+4. **Activate one use at a time, or note the activation times.** Otherwise you will not know what consumed what.
+5. **Count the tasks processed.** Invoices read, quotes created, replies given.
+6. **Calculate the cost per task.** Credits consumed ÷ tasks processed. Then multiply by your monthly volume.
+
+Tracking is not straightforward. According to Odoo's AI support, as quoted by a partner, no consumption history is available. Another partner says consumption can be tracked from the "My Subscription" page. A third writes that Odoo has announced tracking tools, with no date. Recording the balance manually therefore remains the safe method.
+
+Also remember the logs. Automation chats show how the agent handled each run. Use them to count runs and to spot agents that run for nothing.
+
+## Setting the monthly cap
+
+The cap is what you are prepared to buy again. Credits are prepaid. Three settings put it into practice:
+
+- **A low-balance alert.** Set an alert threshold in credits and choose which users receive the email. Include at least one person from management or finance, not just the administrator.
+- **No automatic top-up at first.** One partner notes that an automatic pack purchase option exists. They advise against it for AI until usage has stabilised. Check the option in your IAP account.
+- **A written rule.** For example: above the cap, we do not buy more without the manager's decision. The amount depends on your measurements.
+
+Know what happens at zero. If the balance is insufficient, the database automatically offers to buy credits. On Odoo's side, the feature stops when credits run out. An agent that stops mid-task is also an operational risk. Warn the teams concerned.
+
+## Deciding which agents are worth their cost
+
+Once you know the cost per task, the decision becomes simple. Keep an agent if:
+
+- **The volume is high and the risk is low.** One partner recommends starting with a high-volume, low-risk process.
+
+- **The time saved is worth more than the cost.** Compare the cost per task with human time, at your team's internal hourly rate.
+- **Someone reads the output.** A scheduled agent whose output nobody opens costs money and brings nothing in return.
+
+Switch off or space out an agent if the cost per task is unstable, if the result is rarely used, or if the frequency exceeds the need. A daily check can become weekly.
+
+Two principles of caution:
+
+- Budget per agent rather than per user.
+
+- Start narrow: one agent, one task, one schedule.
+
+Another partner advises starting with drafts, quotes or supplier invoices, before posted accounting entries.
+
+## Your own API key: do not count on it
+
+In Odoo 19, it was possible. The settings offered the option of using your own ChatGPT or Google Gemini account. For Odoo 20, the sources conflict:
+
+- On 15 November 2026, the AI API keys page of the version 20 documentation was marked "under construction".
+
+- An analysis of the 20.0 code finds no setting for choosing the model or connecting your own key.
+
+- Another partner writes that the key is optional on Odoo Online, and that Odoo debits credits by default.
+
+- A French partner reportedly claims that you still need your own key on Odoo.sh and on-premise, in addition to credits. This claim is reported second-hand.
+
+We do not take a position based on blogs. The safest approach is to budget as if IAP credits were the only means of payment, then test on your own version. If your own key works for you, that will be a possible saving, not a basis for calculation.
+
+## Two other points to check
+
+- **The plan.** The pricing page places "Odoo Studio / Agentic AI" in the Custom plan. Agents may therefore cost more than just credits.
+- **The edition.** According to one partner, the Odoo 20 Community package contains neither an AI module nor an MCP server.
+
+## To do this week
+
+1. List the planned AI uses and those already active, including scheduled ones.
+2. Set up the low-balance alert, with a member of management in copy.
+3. Measure for a week, recording the balance morning and evening.
+4. Calculate the cost per task, then set the monthly cap.
+5. Keep the agents that pass the test. Switch off the rest.
+
+To frame this measurement on your own data, our team can help via our [Odoo support](/en/support/). If you want to go further with custom agents, see our [AI-assisted fixed-price development](/en/developpement-odoo-forfait/).
