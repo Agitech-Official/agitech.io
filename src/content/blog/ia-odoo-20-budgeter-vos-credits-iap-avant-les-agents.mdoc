@@ -1,0 +1,177 @@
+---
+title: "IA Odoo 20 : budgéter vos crédits IAP avant les agents"
+lang: "fr"
+publishedAt: "2026-11-30"
+category: "Développement & IA"
+excerpt: "À 1 € le crédit IAP, l'IA d'Odoo 20 n'est pas incluse. Mesurez une semaine de consommation, fixez un plafond et gardez seulement les agents rentables."
+---
+
+Vous avez entendu « IA incluse » à la keynote d'Odoo 20 ? Vérifiez avant d'activer quoi que ce soit.
+
+
+La keynote d'ouverture a présenté l'IA comme incluse dans l'abonnement. Les notes de version disent l'inverse : toute fonction IA exige des crédits.
+ 
+La page tarifaire précise aussi que les crédits IAP ne sont inclus dans aucun plan.
+ Pour un dirigeant, la conclusion est simple : l'IA est une ligne de coût variable, qui dépend de l'usage et non du nombre d'utilisateurs.
+
+Voici comment la budgéter avant de la généraliser.
+
+## Ce qui est établi, ce qui ne l'est pas
+
+**Établi :**
+
+- 
+La page Odoo AI de l'IAP affiche 1,00 € par crédit, en packs de 10, 100, 500 et 1 000 crédits.
+
+- 
+Les crédits restent sur votre compte jusqu'à ce qu'ils soient utilisés.
+
+- 
+La consommation varie selon la fonction IA, la complexité de la tâche et la taille de la requête.
+
+- 
+Odoo publie un prix par crédit, pas un coût en crédits par tâche.
+
+
+Personne ne peut donc vous donner votre facture à votre place. Elle se mesure.
+
+**Divergent :**
+
+- *Les crédits gratuits.* 
+Odoo AI affiche 20 crédits gratuits sur sa page IAP.
+ 
+Un autre partenaire écrit qu'Odoo n'affiche aucun crédit IA gratuit.
+ Ne basez aucun budget sur ces 20 crédits.
+- *La clé API propre.* Voir plus bas. C'est le point le plus flou.
+
+## Les agents qui tournent sans vous
+
+C'est le vrai risque. 
+Depuis Odoo 20, les agents peuvent être appelés par des actions automatisées et planifiées.
+ Plus besoin que quelqu'un ouvre un chat.
+
+Chaque exécution consomme. 
+Un agent planifié utilise des crédits à chaque exécution, même quand personne ne lit le résultat.
+ 
+Un déclencheur horaire dépense donc des crédits toutes les heures.
+
+
+Les agents ne sont pas les seuls concernés. 
+Selon l'analyse d'un partenaire, les champs IA reposent sur une action planifiée quotidienne, active par défaut, et tirent aussi sur les crédits.
+ Un solde peut baisser sans que personne ait « utilisé » l'IA.
+
+Autre point : 
+une image scannée peut coûter plusieurs fois plus cher que le même document en texte.
+ La forme de vos documents compte.
+
+## Mesurer sur une semaine de données réelles
+
+Un test de 15 minutes ne suffit pas. Un partenaire a testé une base neuve : 
+le solde est passé de 20 à 9,6 crédits en un quart d'heure
+. C'est une seule mesure, sur un usage de test, pas une moyenne. Elle montre surtout qu'on ne devine pas la consommation.
+
+Méthode concrète :
+
+1. **Listez ce que vous allez activer.** Agents, champs IA, actions planifiées, dictée, chat en direct. Une ligne par usage.
+2. **Achetez un pack suffisant pour tenir sept jours.** Les 20 crédits de départ ne tiendront pas, et vous mesureriez un test, pas votre activité.
+3. **Relevez le solde chaque matin et chaque soir.** 
+Le solde de chaque service se consulte dans Réglages, section Contacts, via « View My Services ».
+
+4. **Activez un usage à la fois, ou notez les heures d'activation.** Sans cela, vous ne saurez pas qui a consommé quoi.
+5. **Comptez les tâches traitées.** Factures lues, devis créés, réponses données.
+6. **Calculez le coût par tâche.** Crédits consommés ÷ tâches traitées. Puis multipliez par votre volume mensuel.
+
+Le suivi n'est pas simple. 
+Selon le support IA d'Odoo, cité par un partenaire, aucun historique de consommation n'est disponible.
+ 
+Un autre partenaire indique que la consommation se suit depuis la page « Mon abonnement ».
+ 
+Un troisième écrit qu'Odoo annonce des outils de suivi, sans date.
+ Le relevé manuel du solde reste donc la méthode sûre.
+
+Pensez aussi aux journaux. 
+Les chats d'automatisation montrent comment l'agent a traité chaque exécution.
+ Ils servent à compter les exécutions et à repérer les agents qui tournent pour rien.
+
+## Fixer le plafond mensuel
+
+Le plafond, c'est ce que vous acceptez de racheter. Les crédits sont prépayés. Trois réglages le matérialisent :
+
+- **Une alerte de solde bas.** 
+Fixez un seuil d'alerte en crédits et choisissez les utilisateurs qui reçoivent l'e-mail.
+ Mettez au moins une personne côté direction ou finance, pas seulement l'administrateur.
+- **Pas de rachat automatique au début.** 
+Un partenaire signale qu'un achat automatique de pack existe.
+ 
+Il le déconseille pour l'IA, le temps que l'usage se stabilise.
+ Vérifiez l'option dans votre compte IAP.
+- **Une règle écrite.** Par exemple : au-delà du plafond, on ne rachète pas sans décision du responsable. Le montant dépend de votre mesure.
+
+Sachez ce qui arrive à zéro. 
+Si le solde est insuffisant, la base propose automatiquement d'acheter des crédits.
+ 
+Côté Odoo, la fonction s'arrête quand les crédits sont épuisés.
+ Un agent qui s'arrête en plein traitement est aussi un risque opérationnel. Prévenez les équipes concernées.
+
+## Décider quels agents valent leur coût
+
+Une fois le coût par tâche connu, la décision devient simple. Gardez un agent si :
+
+- **Le volume est élevé et le risque bas.** 
+Un partenaire conseille de commencer par un processus à fort volume et faible risque.
+
+- **Le temps gagné vaut plus que le coût.** Comparez le coût par tâche au temps humain, au tarif horaire interne de votre équipe.
+- **Quelqu'un lit le résultat.** Un agent planifié dont personne n'ouvre la sortie coûte sans rien rapporter.
+
+Coupez ou espacez un agent si le coût par tâche est instable, si le résultat est rarement utilisé, ou si la fréquence dépasse le besoin. Un contrôle quotidien peut devenir hebdomadaire.
+
+Deux principes de prudence :
+
+- 
+Budgétez par agent plutôt que par utilisateur.
+
+- 
+Commencez étroit : un agent, une tâche, un horaire.
+ 
+Un autre partenaire conseille de démarrer sur des brouillons, devis ou factures fournisseurs, avant les écritures comptabilisées.
+
+
+## La clé API propre : ne comptez pas dessus
+
+En Odoo 19, c'était possible. 
+Les réglages proposaient d'utiliser son propre compte ChatGPT ou Google Gemini.
+ Pour Odoo 20, les sources divergent :
+
+- 
+Le 15 novembre 2026, la page des clés API IA de la documentation 20 était indiquée « en construction ».
+
+- 
+Une analyse du code 20.0 ne trouve aucun réglage pour choisir le modèle ou brancher sa propre clé.
+
+- 
+Un autre partenaire écrit que la clé est optionnelle sur Odoo en ligne, et qu'Odoo débite les crédits par défaut.
+
+- 
+Un partenaire français affirmerait qu'il faut encore sa propre clé sur Odoo.sh et en on-premise, en plus des crédits.
+ Cette affirmation est rapportée de seconde main.
+
+Nous ne tranchons pas sur la base de blogs. Le plus sûr est de budgéter comme si les crédits IAP étaient le seul mode de paiement, puis de tester sur votre propre version. Si une clé propre fonctionne chez vous, ce sera une économie possible, pas une base de calcul.
+
+## Deux autres points à vérifier
+
+- **Le plan.** 
+La page tarifaire range « Odoo Studio / Agentic AI » dans le plan Personnalisé.
+ Les agents peuvent donc coûter plus que les crédits.
+- **L'édition.** 
+Selon un partenaire, le paquet Community d'Odoo 20 ne contient ni module IA ni serveur MCP.
+
+
+## À faire cette semaine
+
+1. Listez les usages IA prévus et ceux déjà actifs, planifiés compris.
+2. Mettez en place l'alerte de solde bas, avec une personne de direction en copie.
+3. Mesurez une semaine, relevé du solde matin et soir.
+4. Calculez le coût par tâche, puis fixez le plafond mensuel.
+5. Gardez les agents qui passent le test. Coupez les autres.
+
+Pour cadrer cette mesure sur vos propres données, notre équipe peut vous aider via notre [support Odoo](/support/). Si vous voulez aller plus loin avec des agents sur mesure, voyez notre [développement au forfait assisté par IA](/developpement-odoo-forfait/).
