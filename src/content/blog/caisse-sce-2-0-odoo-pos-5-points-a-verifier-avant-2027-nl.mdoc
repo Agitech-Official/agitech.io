@@ -1,0 +1,104 @@
+---
+title: "GKS 2.0 en Odoo POS: 5 controlepunten vóór 2027"
+lang: "nl"
+publishedAt: "2026-12-03"
+category: "Odoo"
+excerpt: "Zijn uw Odoo POS-kassa en blackbox conform GKS 2.0? 5 controles en uw migratiedatum volgens de leeftijd van uw kassa."
+---
+
+U serveert maaltijden, al dan niet in een horecagedeelte binnen een handelszaak. Uw kassa draait op Odoo POS met een blackbox. U moet weten wanneer u ze moet vervangen en wat u moet controleren voordat u een bestelbon tekent.
+
+Het koninklijk besluit werd gepubliceerd op 3 juni 2026. Sinds 1 juli 2026 is het geregistreerd kassasysteem GKS 2.0 verplicht voor horecazaken.
+
+Nieuwe zaken moeten meteen met GKS 2.0 starten. Zaken die al uitgerust zijn, krijgen een overgangsfase, waarbij de oudste kassa's als eerste aan de beurt komen. Het budget voor 2027 wordt dus nu bepaald.
+
+## Bent u erbij betrokken?
+
+Het criterium is de omzet, niet het uithangbord. Elke horeca-uitbater van wie minstens 25.000 euro omzet afkomstig is uit restaurant- en cateringdiensten, moet een GKS gebruiken. Concreet geldt dit voor de grote meerderheid van de traditionele restaurants en traiteurs.
+
+Drie nuttige verduidelijkingen:
+
+- De drempel wordt berekend exclusief btw en zonder dranken.
+
+- Als meerdere horecazaken hetzelfde btw-nummer delen, wordt de drempel per vestiging onderzocht.
+
+- De verkoop van brood in een bakkerij zijn leveringen. Ze tellen niet mee voor de drempel.
+
+Een uitbreiding naar andere zaken wordt onderzocht. Voorlopig geeft de FOD Financiën aan dat de doelgroep ongewijzigd blijft. Zit u dicht bij de 25.000 €, maak de berekening dan samen met uw boekhouder.
+
+## Uw deadline volgens de leeftijd van uw kassa
+
+De FOD Financiën bepaalt de deadline op basis van de aankoopdatum van uw huidige kassa:
+
+| Aankoopdatum van de kassa | Deadline GKS 2.0 |
+| --- | --- |
+| Vóór 1 januari 2018 | 1 juli 2027 |
+| Van 1 januari 2018 tot 31 december 2021 | 1 juli 2028 |
+| Vanaf 1 januari 2022 | 1 januari 2029 |
+
+Deze data komen van de officiële website van het geregistreerd kassasysteem. Een ander adviesbureau publiceert een derde, afwijkende deadline. Baseer u op de officiële website.
+
+Twee valkuilen:
+
+- **De recentste kassa beslist.** Het is de recentste kassa die telt, en de fiscale datamodule speelt geen rol. Enkel de blackbox vervangen verschuift dus niets.
+- **Een kassa 1.0 vervangen levert geen tijdwinst op.** Een vervanging die sinds 1 juli 2026 plaatsvindt, verschuift de deadline niet meer.
+
+Op het vlak van logistiek is de eerste golf de drukste. Voor 1 juli 2027 gaat het om ongeveer 9.500 zaken. De distributeurs installeren samen ongeveer 13.000 kassa's per jaar. In het hoogseizoen installeren ze niets, aan de kust niet en in juli-augustus ook niet. Een deadline op 1 juli 2027 bereidt u dus best al vanaf het begin van het jaar voor.
+
+## De 5 punten om te controleren op uw Odoo POS
+
+### 1. Staat uw Odoo-versie op de GKS 2.0-lijst?
+
+De officiële lijst van GKS 2.0-gecertificeerde systemen wordt bijgehouden door de FOD Financiën. Op 27 oktober 2026 vermeldt ze Odoo in versie 19.0 (certificaat CODO001). De versies 17 en 18 staan er niet op.
+
+De Odoo 19-documentatie geeft aan dat de kassa gecertificeerd is op Odoo Online, Odoo.sh en On-Premise. Uw hosting vormt dus geen belemmering, maar uw versie kan dat wel zijn.
+
+Werkt u met versie 17 of 18, dan maakt de migratie naar versie 19 deel uit van het project. Volgens het overzicht van een integrator loopt de standaardondersteuning van Odoo 18 tot september 2027. Het is dus verstandig om beide werven te combineren.
+
+### 2. Odoo 20: wacht op een schriftelijke bevestiging
+
+De signalen zijn tegenstrijdig. Volgens de broncodevergelijking van een integrator verwijdert Odoo 20 de huidige Belgische blackbox. In oktober 2026 toont de repository van Odoo werk aan een blackbox "v2" (l10n_be_pos_blackbox). De documentatie van 20.0 verwijst nog steeds naar de oude module pos_blackbox_be.
+
+Ik heb in de geraadpleegde bronnen geen enkele GKS 2.0-certificering van Odoo 20 gevonden. Zet geen horecakassa in productie op versie 20 zonder schriftelijke bevestiging van een certificering. De nieuwe POS-functies van Odoo 20 rechtvaardigen dat risico niet.
+
+### 3. Is de gecertificeerde module intact?
+
+De Belgische certificeringsmodule is l10n_be_pos_blackbox. Volgens het manifest van de module is geen enkele aangepaste versie gecertificeerd. Vraag uw integrator om nooit te raken aan de gecertificeerde afrekenflow. Maatwerkontwikkelingen komen rond de flow, niet erin.
+
+Een gecertificeerde kassa is ook beperkt. De Odoo-documentatie sluit globale kortingen, loyaltyprogramma's en het herafdrukken van tickets uit. Maak een lijst van wat u vandaag gebruikt. Controleer vervolgens wat er na de migratie nog mogelijk is.
+
+### 4. Zijn de kassa en de blackbox allebei GKS 2.0?
+
+Uw kassa en uw fiscale datamodule (FDM, de "zwarte doos") moeten allebei GKS 2.0-gecertificeerd zijn. Enkel de zwarte doos vervangen volstaat niet: ook de kassasoftware moet gecertificeerd zijn.
+
+De VSC-kaart verdwijnt ten gunste van een online authenticatie. De btw wordt berekend in de FDM. Die stuurt de verkopen bijna in realtime door naar de cloud van de FOD Financiën. De officiële lijst bevat meerdere gecertificeerde FDM's, waaronder die van Odoo (ODO01) en modellen van andere producenten.
+
+Wat de kostprijs betreft: het IAB geeft aan dat een nieuwe FDM ongeveer 200 € kost, tegenover 750 € vóór de concurrentie tussen producenten. Het kassamateriaal en de installatie moet u apart laten begroten door uw leverancier.
+
+### 5. Verbinding, registratie en tickets
+
+De FDM 2.0 stuurt zijn gegevens tijdens de service via internet naar de FOD Financiën. De verbinding wordt dus onmisbare apparatuur. Controleer uw netwerk vóór de overschakeling. Vraag uw leverancier ook wat er gebeurt bij een onderbreking.
+
+Voorzie vervolgens de administratieve stappen:
+
+- U registreert uw zaak zelf op gks.minfin.fgov.be. Uw distributeur bezorgt daarna de serienummers van de kassa en de blackbox voor activering.
+
+- De kassiers moeten ook geactiveerd worden met hun INSZ-nummer.
+
+- Elk ticket draagt een QR-code die verwijst naar een uniek adres bij de FOD.
+
+- Het ticket mag digitaal worden overhandigd, en zowel het kopieticket als het terugbetalingsticket zijn opnieuw toegelaten.
+
+De inzet is reëel. Een niet-afgeleverd btw-kassaticket kan 50 tot 250 € per ticket kosten.
+
+## Wat u best doet tegen de zomer van 2027
+
+1. Zoek de registratiedatum van uw recentste kassa op. Die bepaalt uw deadline.
+2. Noteer uw Odoo-versie, uw editie en uw hostingvorm.
+3. Vraag uw leverancier of integrator schriftelijk om de referentie van het certificaat van de kassa en van de FDM. Controleer die op de officiële lijst.
+4. Leg de installatiedatum vast buiten juli-augustus, rekening houdend met de levertermijnen van de distributeurs.
+5. Hebt u specifieke ontwikkelingen op de POS, laat ze dan auditen vóór de overschakeling.
+
+De deadlines van 2028 en 2029 laten meer marge. Ze ontslaan u niet van de plicht om de controle nu al te starten. Een versiemigratie, een wissel van materiaal en een opleiding van het team regelt u niet in één week.
+
+Moet uw Odoo-kassa overschakelen naar een gecertificeerde versie, dan kadert ons team de [datamigratie](/nl/migration/) en de versieoverschakeling af. We kunnen ook uw huidige configuratie nalezen in het kader van [Odoo-support](/nl/support/). Wilt u uw deadline bespreken, [neem dan contact met ons op](/nl/contact-us/).
