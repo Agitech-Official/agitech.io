@@ -1,0 +1,104 @@
+---
+title: "Odoo POS and SCE 2.0: 5 Checks to Make Before 2027"
+lang: "en"
+publishedAt: "2026-12-03"
+category: "Odoo"
+excerpt: "Are your Odoo POS and blackbox SCE 2.0 compliant? Five checks to run, and your migration deadline based on the age of your till."
+---
+
+You serve meals, whether or not you have a hospitality (horeca) area within a shop. Your till runs on Odoo POS with a blackbox. You need to know when to replace it and what to check before signing a purchase order.
+
+The Royal Decree was published on 3 June 2026. Since 1 July 2026, SCE 2.0 has been mandatory for horeca businesses.
+
+New businesses must start directly on SCE 2.0. Businesses that are already equipped have a transition period, and the oldest tills move first. The 2027 budget therefore needs to be decided now.
+
+## Are you affected?
+
+The criterion is turnover, not the type of business. Any horeca operator with at least €25,000 of turnover from restaurant and catering services must use an SCE. In practice, the vast majority of traditional restaurants and caterers fall into this category.
+
+Three useful clarifications:
+
+- The threshold is calculated excluding VAT and excluding drinks.
+
+- If several horeca businesses share a single VAT number, the threshold is assessed per establishment.
+
+- Bread sales in a bakery are deliveries of goods. They do not count towards the threshold.
+
+An extension to other types of business is being studied. For now, the FPS Finance states that the target group remains unchanged. If you are close to €25,000, run the numbers with your accountant.
+
+## Your deadline according to the age of your till
+
+The FPS Finance sets the deadline according to the purchase date of your current till:
+
+| Till purchase date | SCE 2.0 deadline |
+| --- | --- |
+| Before 1 January 2018 | 1 July 2027 |
+| From 1 January 2018 to 31 December 2021 | 1 July 2028 |
+| From 1 January 2022 | 1 January 2029 |
+
+These dates come from the official website of the registered cash register system. Another firm publishes a different third deadline. Rely on the official website.
+
+Two pitfalls:
+
+- **The most recent till decides.** The most recent one is the one that counts, and the fiscal data module is not taken into account. Changing only the blackbox therefore moves nothing.
+- **Replacing a 1.0 till does not buy you time.** A replacement carried out since 1 July 2026 no longer shifts the deadline.
+
+On the logistics side, the first wave is the busiest. Around 9,500 businesses are affected for 1 July 2027. Distributors together install around 13,000 tills a year. They install nothing in peak season, on the coast or elsewhere, in July and August. A deadline of 1 July 2027 therefore has to be prepared from the start of the year.
+
+## The 5 points to check on your Odoo POS
+
+### 1. Is your Odoo version on the SCE 2.0 list?
+
+The official list of SCE 2.0 certified systems is maintained by the FPS Finance. As of 27 October 2026, it lists Odoo version 19.0 (certificate CODO001). Versions 17 and 18 do not appear on it.
+
+The Odoo 19 documentation states that the till is certified on Odoo Online, Odoo.sh and On-Premise. Your hosting is therefore not a blocker, but your version may be.
+
+If you are on 17 or 18, migrating to 19 is part of the project. According to an integrator's table, standard support for Odoo 18 runs until September 2027. You may as well combine the two workstreams.
+
+### 2. Odoo 20: wait for written confirmation
+
+The signals are contradictory. According to an integrator's source code comparison, Odoo 20 removes the current Belgian blackbox. In October 2026, the Odoo repository shows work on a "v2" blackbox (l10n_be_pos_blackbox). The 20.0 documentation still refers to the old pos_blackbox_be module.
+
+I found no SCE 2.0 certification for Odoo 20 in the sources I consulted. Do not put a horeca till into production on version 20 without written confirmation of certification. The new POS features in Odoo 20 do not justify this risk.
+
+### 3. Is the certified module intact?
+
+The Belgian certification module is l10n_be_pos_blackbox. According to the module's manifest, no modified version is certified. Ask your integrator never to touch the certified payment flow. Custom developments go around it, not inside it.
+
+A certified till is also restricted. The Odoo documentation excludes global discounts, loyalty programmes and receipt reprinting. List what you use today. Then check what remains possible after the migration.
+
+### 4. Are the till and the blackbox both SCE 2.0?
+
+Your till and your fiscal data module (FDM, the "black box") must both be SCE 2.0 certified. Replacing only the black box is not enough: the till software must also be certified.
+
+The VSC card is being phased out in favour of online authentication. VAT is calculated in the FDM. It sends sales to the FPS Finance cloud in near real time. The official list includes several certified FDMs, among them Odoo's (ODO01) and models from other manufacturers.
+
+On cost, the ITAA states that a new FDM comes to around €200, compared with €750 before competition between manufacturers. Till hardware and installation need to be priced separately with your supplier.
+
+### 5. Connection, registration and receipts
+
+The FDM 2.0 sends its data to the FPS Finance over the internet during service. The connection becomes essential equipment. Check your network before the switchover. Also ask your supplier what happens if the connection drops.
+
+Then plan the administrative steps:
+
+- You register your business yourself on gks.minfin.fgov.be. Your distributor then supplies the serial numbers of the till and the blackbox for activation.
+
+- Cashiers must also be activated using their NISS (social security number).
+
+- Each receipt carries a QR code linking to a unique address at the FPS.
+
+- The receipt can be issued digitally, and both the copy receipt and the refund receipt are permitted again.
+
+The stakes are real. A VAT till receipt that is not issued can cost from €50 to €250 per receipt.
+
+## What to do between now and summer 2027
+
+1. Find the registration date of your most recent till. It sets your deadline.
+2. Note your Odoo version, your edition and your hosting method.
+3. Ask your supplier or integrator, in writing, for the certificate reference of the till and of the FDM. Check it against the official list.
+4. Set the installation date outside July and August, taking distributors' lead times into account.
+5. If you have custom developments on the POS, have them audited before the switchover.
+
+The 2028 and 2029 deadlines leave more room. They do not remove the need to start checking now. A version migration, a hardware change and team training cannot be sorted out in a week.
+
+If your Odoo till needs to move to a certified version, our team can scope the [data migration](/en/migration/) and the version switchover. We can also review your current configuration as part of [Odoo support](/en/support/). To discuss your deadline, [contact us](/en/contact-us/).
