@@ -1,0 +1,162 @@
+---
+title: "Caisse SCE 2.0 Odoo POS : 5 points à vérifier avant 2027"
+lang: "fr"
+publishedAt: "2026-12-03"
+category: "Odoo"
+excerpt: "Votre caisse Odoo POS et votre blackbox sont-elles conformes SCE 2.0 ? 5 vérifications, et la date de migration selon l'âge de votre caisse."
+---
+
+Vous servez des repas, avec ou sans zone horeca dans un commerce. Votre caisse tourne sous Odoo POS avec une blackbox. Vous devez savoir quand la remplacer et ce qu'il faut contrôler avant de signer un bon de commande.
+
+
+L'arrêté royal a été publié le 3 juin 2026. Depuis le 1er juillet 2026, le SCE 2.0 est obligatoire pour les établissements horeca.
+ 
+Les nouveaux établissements doivent démarrer directement en SCE 2.0. Les établissements déjà équipés ont une phase de transition, et les caisses les plus anciennes passent en premier.
+ Le budget 2027 se décide donc maintenant.
+
+## Êtes-vous concerné ?
+
+Le critère est le chiffre d'affaires, pas l'enseigne. 
+Tout exploitant horeca dont au moins 25.000 euros de chiffre d'affaires viennent des services de restaurant et de restauration doit utiliser un SCE. Concrètement, la grande majorité des restaurants traditionnels et des traiteurs sont dans ce cas.
+
+
+Trois précisions utiles :
+
+- 
+Le seuil se calcule hors TVA et sans les boissons.
+
+- 
+Si plusieurs commerces horeca partagent un numéro de TVA, le seuil s'examine par établissement.
+
+- 
+Les ventes de pain en boulangerie sont des livraisons. Elles ne comptent pas dans le seuil.
+
+
+Un élargissement à d'autres établissements est à l'étude. 
+Pour l'instant, le SPF Finances indique que le groupe cible reste inchangé.
+ Si vous êtes proche des 25.000 €, faites le calcul avec votre comptable.
+
+## Votre date limite selon l'âge de la caisse
+
+Le SPF Finances fixe l'échéance selon la date d'achat de votre caisse actuelle :
+
+| Date d'achat de la caisse | Date limite SCE 2.0 |
+| --- | --- |
+| Avant le 1er janvier 2018 | 1er juillet 2027 |
+| Du 1er janvier 2018 au 31 décembre 2021 | 1er juillet 2028 |
+| À partir du 1er janvier 2022 | 1er janvier 2029 |
+
+
+Ces dates viennent du site officiel du système de caisse enregistreuse.
+ Un autre cabinet publie une troisième échéance différente. Fiez-vous au site officiel.
+
+Deux pièges :
+
+- **La caisse la plus récente décide.** 
+C'est la plus récente qui compte, et le module de données fiscales n'entre pas en ligne de compte.
+ Changer seulement la blackbox ne déplace donc rien.
+- **Remplacer une caisse 1.0 ne fait pas gagner de temps.** 
+Un remplacement effectué depuis le 1er juillet 2026 ne décale plus la date limite.
+
+
+Côté logistique, la première vague est la plus chargée. 
+Environ 9.500 établissements sont concernés pour le 1er juillet 2027.
+ 
+Les distributeurs installent ensemble environ 13.000 caisses par an. Ils n'installent rien en haute saison, sur le littoral comme en juillet-août.
+ Une échéance au 1er juillet 2027 se prépare donc dès le début de l'année.
+
+## Les 5 points à vérifier sur votre Odoo POS
+
+### 1. Votre version d'Odoo est-elle sur la liste SCE 2.0 ?
+
+La liste officielle des systèmes certifiés SCE 2.0 est mise à jour par le SPF Finances. 
+À la date du 27 octobre 2026, elle mentionne Odoo en version 19.0 (certificat CODO001).
+ Les versions 17 et 18 n'y figurent pas.
+
+
+La documentation Odoo 19 indique que la caisse est certifiée sur Odoo Online, Odoo.sh et On-Premise.
+ Votre hébergement ne bloque donc pas, mais votre version peut le faire.
+
+Si vous êtes en 17 ou 18, la migration vers la 19 fait partie du projet. 
+Selon le tableau d'un intégrateur, le support standard d'Odoo 18 court jusqu'en septembre 2027.
+ Autant regrouper les deux chantiers.
+
+### 2. Odoo 20 : attendez une confirmation écrite
+
+Les signaux sont contradictoires. 
+Selon la comparaison de code source d'un intégrateur, Odoo 20 retire la blackbox belge actuelle.
+ 
+En octobre 2026, le dépôt d'Odoo montre un travail sur une blackbox « v2 » (l10n_be_pos_blackbox).
+ 
+La documentation 20.0 cite encore l'ancien module pos_blackbox_be.
+
+
+Je n'ai trouvé aucune certification SCE 2.0 d'Odoo 20 dans les sources consultées. Ne montez pas une caisse horeca en production sur la 20 sans confirmation écrite d'une certification. Les nouveautés POS d'Odoo 20 ne justifient pas ce risque.
+
+### 3. Le module certifié est-il intact ?
+
+
+Le module de certification belge est l10n_be_pos_blackbox.
+ 
+Selon le manifeste du module, aucune version modifiée n'est certifiée.
+ Demandez à votre intégrateur de ne jamais toucher au flux d'encaissement certifié. Les développements sur mesure se placent autour, pas dedans.
+
+Une caisse certifiée est aussi bridée. 
+La documentation Odoo exclut les remises globales, les programmes de fidélité et la réimpression de tickets.
+ Listez ce que vous utilisez aujourd'hui. Vérifiez ensuite ce qui reste possible après la migration.
+
+### 4. La caisse et la blackbox sont-elles toutes deux SCE 2.0 ?
+
+
+Votre caisse et votre module de données fiscales (FDM, la « boîte noire ») doivent tous deux être certifiés SCE 2.0.
+ 
+Remplacer seulement la boîte noire ne suffit pas : le logiciel de caisse doit aussi être certifié.
+
+
+
+La carte VSC disparaît au profit d'une authentification en ligne.
+ 
+La TVA est calculée dans le FDM. Il transmet les ventes quasi en temps réel au cloud du SPF Finances.
+ 
+La liste officielle comprend plusieurs FDM certifiés, dont celui d'Odoo (ODO01) et des modèles d'autres producteurs.
+
+
+Côté coût, 
+l'ITAA indique qu'un nouveau FDM revient à environ 200 €, contre 750 € avant la concurrence entre producteurs.
+ Le matériel de caisse et l'installation sont à chiffrer à part avec votre fournisseur.
+
+### 5. Connexion, enregistrement et tickets
+
+
+Le FDM 2.0 envoie ses données au SPF Finances par internet pendant le service. La connexion devient un équipement indispensable.
+ Contrôlez votre réseau avant la bascule. Demandez aussi à votre fournisseur ce qui se passe en cas de coupure.
+
+Prévoyez ensuite l'administratif :
+
+- 
+Vous enregistrez vous-même votre établissement sur gks.minfin.fgov.be. Votre distributeur transmet ensuite les numéros de série de la caisse et de la blackbox pour activation.
+
+- 
+Les caissiers doivent aussi être activés avec leur NISS.
+
+- 
+Chaque ticket porte un code QR renvoyant à une adresse unique chez le SPF.
+ 
+Le ticket peut être remis en numérique, et le ticket-copie comme le ticket de remboursement sont de nouveau autorisés.
+
+
+L'enjeu est réel. 
+Un ticket de caisse TVA non délivré peut coûter de 50 à 250 € par ticket.
+
+
+## Que faire d'ici l'été 2027
+
+1. Retrouvez la date d'enregistrement de votre caisse la plus récente. Elle fixe votre échéance.
+2. Relevez votre version Odoo, votre édition et votre mode d'hébergement.
+3. Demandez à votre fournisseur ou à votre intégrateur, par écrit, la référence du certificat de la caisse et du FDM. Contrôlez-la sur la liste officielle.
+4. Fixez la date d'installation hors juillet-août, en tenant compte des délais des distributeurs.
+5. Si vous avez des développements spécifiques sur le POS, faites-les auditer avant la bascule.
+
+Les échéances 2028 et 2029 laissent plus de marge. Elles ne dispensent pas de lancer le contrôle dès maintenant. Une migration de version, un changement de matériel et une formation d'équipe ne se règlent pas en une semaine.
+
+Si votre caisse Odoo doit passer en version certifiée, notre équipe cadre la [migration de données](/migration/) et la bascule de version. Nous pouvons aussi relire votre configuration actuelle dans le cadre d'un [support Odoo](/support/). Pour parler de votre échéance, [contactez-nous](/contact-us/).
