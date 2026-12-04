@@ -1,0 +1,95 @@
+---
+title: "Peppol credit notes in Odoo: correct without duplicates"
+lang: "en"
+publishedAt: "2026-12-04"
+category: "Odoo"
+excerpt: "Peppol invoice sent to the wrong customer or with the wrong VAT? The steps in Odoo, the credit note format and the duplicates to avoid."
+---
+
+An invoice has gone out on Peppol. The next day, you spot the mistake: wrong customer, or VAT at 21% instead of 6%. You can no longer edit it. It has to be corrected with another structured document.
+
+This article describes the steps in Odoo, the format to follow and the mistakes that waste your accountant's time. We have already covered receiving invoices in "Outgoing Peppol: have your invoices arrived?". Here, we deal with corrections.
+
+## The rule: you don't edit, you cancel and reissue
+
+Since 1 January 2026, invoices between taxable persons established in Belgium must be electronic and structured. The official FAQ from the FPS Finance (einvoice.belgium.be) sets out the following principle. A document that amends a structured invoice and clearly refers to it is itself a structured invoice. It follows the same format as the original invoice. Credit notes and debit notes therefore also go out via Peppol.
+
+For the recipient, the logic is the same. They can no longer ask for the invoice they received to be "touched up". They contact the issuer, who issues a corrective document.
+
+## When a PDF is still tolerated
+
+There is one exception, and it is a narrow one. The same FAQ provides that, in 2026, a PDF credit note remains possible if the customer accepts it. It relies on Article 56, § 2, paragraph 4 of the VAT Code. This exception applies to an original invoice that was not structured. The official example is a PDF invoice from 2025 corrected in 2026.
+
+The table summarises the situation.
+
+| Original invoice | Credit note |
+|---|---|
+| Structured, sent via Peppol | Structured, via Peppol |
+| PDF from 2025 | PDF possible if the customer accepts it |
+| 2026 invoice made as a PDF | Case not covered by the official example: ask your accountant for advice |
+
+If in doubt, send the credit note via Peppol. If you issue it in structured form, the customer must accept it.
+
+A reminder: fines have applied since 1 April 2026. Under the Royal Decree of 8 July 2025, they amount to €1,500 for a first offence, €3,000 for a second and €5,000 thereafter. Correcting in the right format avoids opening a second problem.
+
+## The steps in Odoo, one by one
+
+1. **Open the original invoice** and check its Peppol status. It must have been sent, not just confirmed.
+2. **Click "Credit Note".** The label varies by version ("Add Credit Note" or "Reverse"). Always start from the invoice. A note created from scratch in the menu is not linked to any invoice. An Odoo forum thread states that it then does not appear on the sales order either.
+3. **Fill in the reason**, the date and the journal. Write a clear reason: "Invoice addressed to the wrong customer" or "Incorrect VAT rate". Your accountant will find it later.
+4. **Choose the option.** "Reverse" opens a draft credit note, which you can edit. This is the right choice for a partial correction. "Reverse and Create Invoice" validates the note, reconciles it with the original invoice and opens a new draft invoice.
+5. **Send the credit note via Peppol**, like an invoice. The "by Peppol" option is ticked in the sending window.
+6. **Correct and send the new invoice.**
+
+## Case 1: invoice sent to the wrong customer
+
+Use "Reverse and Create Invoice". The draft copies the data from the original, **including the wrong customer**. Replace it before validating. This is the most frequent mistake in this case.
+
+Also let the first recipient know. According to the official FAQ, as relayed by Cleero, they must reject an invoice that does not concern them. On your side, you issue the corrective document.
+
+## Case 2: wrong VAT
+
+Cancel in full, then reinvoice. This is the approach Nexbal presents for an incorrect VAT rate: a full credit note, then a new invoice.
+
+Two clarifications from the same guide:
+
+- if the invoice mixed several rates, break the credit note down by rate;
+- if you invoiced too little, that is not a credit note. You need a supplementary invoice.
+
+## Duplicates: where they come from
+
+Peppol does not detect duplicates, according to LPLG's Odoo guide. If two identical documents go out, two documents arrive. Here are the practical pitfalls.
+
+- **Resending instead of correcting.** A Belgian partner found that Odoo does not prevent you from resending the same invoice several times via Peppol without any warning. Their finding dates from the time of Odoo 17 and 18. Check the behaviour on your version before relying on it.
+- **Deleting the invoice.** An invoice that has already been sent exists on your customer's side. Deleting it on your side creates a discrepancy. A fix was proposed on Odoo's GitHub repository in November 2026 to block the deletion of sent documents. We have not seen it integrated into a stable version. The principle remains: issue a credit note or a debit note.
+- **The order that goes back to "To Invoice".** After a full refund, Odoo considers that the customer can be invoiced again. The sales order status goes back from "Fully Invoiced" to "To Invoice". If someone restarts invoicing from the order, you get a second invoice in addition to the one you have just redone. Use the draft invoice created by the correction.
+- **New invoice started before the credit note.** The two cross over, and the customer receives two valid invoices.
+
+## Reconciliation: the part people forget
+
+With "Reverse and Create Invoice", the credit note is reconciled with the original invoice. With "Reverse" alone, check it after validation. If the customer had already paid the incorrect invoice, the payment still has to be allocated: to the new invoice, or refunded.
+
+Nexbal lists among the common mistakes a credit note and an invoice left open in the customer account for lack of reconciliation. The aged receivables report then shows unpaid amounts that do not exist, and your automatic reminders go out wrongly.
+
+## What costs your accountant time
+
+Here are the mistakes we see coming back, based on the guides we consulted and our support experience:
+
+- a credit note without VAT when the original invoice included it;
+- an original invoice edited or deleted instead of being corrected with a credit note;
+- a credit note sent as a PDF for a Peppol invoice;
+- an empty reason, which forces the file to be reopened to understand what happened;
+- a credit note and an invoice that have not been reconciled.
+
+## Your checklist before clicking Send
+
+- The credit note is linked to the original invoice.
+- The format is the same as that of the original invoice: Peppol for a structured invoice.
+- The customer on the draft is the right one, and so is the VAT rate.
+- The credit note is reconciled with the original invoice.
+- The Peppol status of both documents does change to "Done".
+- No invoice has been deleted or resent "just to see".
+
+This last point ties in with our article on tracking sent documents. A status that stays stuck should be dealt with before you redo a document.
+
+If you would like to check these settings on your instance, or make your outgoing invoicing process more reliable, our [Odoo Support](/en/support/) team can do it with you. To adapt your correction templates or your pre-sending checks, also take a look at our [AI-assisted fixed-price development](/en/developpement-odoo-forfait/).
