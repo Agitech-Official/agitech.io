@@ -1,0 +1,95 @@
+---
+title: "Note de crédit Peppol dans Odoo : corriger sans doublon"
+lang: "fr"
+publishedAt: "2026-12-04"
+category: "Odoo"
+excerpt: "Facture Peppol au mauvais client ou avec une TVA erronée : les gestes dans Odoo, le format de la note de crédit et les doublons à éviter."
+---
+
+Une facture est partie sur Peppol. Le lendemain, vous voyez l'erreur : mauvais client, ou TVA à 21 % au lieu de 6 %. Vous ne pouvez plus la modifier. Il faut la corriger par un autre document structuré.
+
+Cet article décrit le geste dans Odoo, le format à respecter et les erreurs qui font perdre du temps à votre fiduciaire. Nous avons déjà parlé de la réception des factures dans « Peppol sortant : vos factures sont-elles arrivées ? ». Ici, on traite la correction.
+
+## La règle : on ne modifie pas, on annule et on refait
+
+Depuis le 1er janvier 2026, les factures entre assujettis établis en Belgique doivent être électroniques et structurées. La FAQ officielle du SPF Finances (einvoice.belgium.be) pose le principe suivant. Un document qui modifie une facture structurée et qui s'y réfère de façon claire est lui-même une facture structurée. Il suit le même format que la facture d'origine. Les notes de crédit et de débit partent donc aussi par Peppol.
+
+Pour le destinataire, la logique est la même. Il ne peut plus demander que la facture reçue soit « retouchée ». Il contacte l'émetteur, qui émet un document rectificatif.
+
+## Quand le PDF reste toléré
+
+Il y a une exception, et elle est étroite. La même FAQ prévoit que, en 2026, une note de crédit en PDF reste possible si le client l'accepte. Elle s'appuie sur l'article 56, § 2, alinéa 4 du Code de la TVA. Cette exception vise une facture initiale qui n'était pas structurée. L'exemple officiel est une facture PDF de 2025 corrigée en 2026.
+
+Le tableau résume la situation.
+
+| Facture d'origine | Note de crédit |
+|---|---|
+| Structurée, envoyée par Peppol | Structurée, par Peppol |
+| PDF de 2025 | PDF possible si le client l'accepte |
+| Facture de 2026 faite en PDF | Cas non couvert par l'exemple officiel : demandez l'avis de votre fiduciaire |
+
+Dans le doute, envoyez la note de crédit par Peppol. Si vous l'émettez en structuré, le client doit l'accepter.
+
+Rappel : les amendes s'appliquent depuis le 1er avril 2026. Selon l'arrêté royal du 8 juillet 2025, elles s'élèvent à 1 500 € pour une première infraction, 3 000 € pour la deuxième et 5 000 € ensuite. Corriger dans le bon format évite d'ouvrir un second sujet.
+
+## Les gestes dans Odoo, pas à pas
+
+1. **Ouvrez la facture d'origine** et vérifiez son statut Peppol. Elle doit avoir été envoyée, pas seulement confirmée.
+2. **Cliquez sur « Note de crédit »**. Le libellé varie selon la version (« Add Credit Note » ou « Reverse »). Partez toujours de la facture. Une note créée de zéro dans le menu n'est liée à aucune facture. Un fil du forum Odoo précise qu'elle ne remonte alors pas non plus sur la commande de vente.
+3. **Renseignez le motif**, la date et le journal. Écrivez un motif clair : « Facture adressée au mauvais client » ou « Taux de TVA erroné ». Votre fiduciaire le retrouvera.
+4. **Choisissez l'option.** « Reverse » ouvre une note de crédit en brouillon, que vous pouvez modifier. C'est le bon choix pour une correction partielle. « Reverse and Create Invoice » valide la note, la lettre avec la facture d'origine et ouvre une nouvelle facture en brouillon.
+5. **Envoyez la note de crédit via Peppol**, comme une facture. L'option « par Peppol » se coche dans la fenêtre d'envoi.
+6. **Corrigez et envoyez la nouvelle facture.**
+
+## Cas 1 : facture envoyée au mauvais client
+
+Passez par « Reverse and Create Invoice ». Le brouillon reprend les données de l'original, **y compris le mauvais client**. Remplacez-le avant de valider. C'est l'erreur la plus fréquente de ce cas.
+
+Prévenez aussi le premier destinataire. D'après la FAQ officielle, telle que la relaie Cleero, il doit refuser une facture qui ne le concerne pas. De votre côté, vous émettez le document rectificatif.
+
+## Cas 2 : TVA erronée
+
+Annulez en totalité, puis refacturez. C'est l'approche que présente Nexbal pour un mauvais taux de TVA : note de crédit intégrale, puis nouvelle facture.
+
+Deux précisions du même guide :
+
+- si la facture mélangeait plusieurs taux, ventilez la note de crédit par taux ;
+- si vous avez facturé trop peu, ce n'est pas une note de crédit. Il faut une facture complémentaire.
+
+## Les doublons : où ils naissent
+
+Peppol ne détecte pas les doublons, selon le guide Odoo de LPLG. Si deux documents identiques partent, deux documents arrivent. Voici les pièges concrets.
+
+- **Renvoyer au lieu de corriger.** Un partenaire belge a constaté qu'Odoo n'empêche pas de renvoyer la même facture plusieurs fois par Peppol sans avertissement. Son constat date de l'époque d'Odoo 17 et 18. Vérifiez le comportement sur votre version avant de vous y fier.
+- **Supprimer la facture.** Une facture déjà envoyée existe chez votre client. La supprimer chez vous crée un écart. Un correctif a été proposé sur le dépôt GitHub d'Odoo en novembre 2026 pour bloquer la suppression des documents envoyés. Nous ne l'avons pas vu intégré dans une version stable. Le principe reste : émettre une note de crédit ou de débit.
+- **La commande qui repasse « à facturer ».** Après un remboursement total, Odoo considère que le client peut être facturé à nouveau. Le statut de la commande de vente repasse de « Entièrement facturé » à « À facturer ». Si quelqu'un relance la facturation depuis la commande, vous obtenez une deuxième facture en plus de celle que vous venez de refaire. Utilisez la facture brouillon créée par la correction.
+- **Nouvelle facture lancée avant la note de crédit.** Les deux se croisent, et le client reçoit deux factures valides.
+
+## Le lettrage : la partie que l'on oublie
+
+Avec « Reverse and Create Invoice », la note de crédit est lettrée avec la facture d'origine. Avec « Reverse » seul, vérifiez-le après validation. Si le client avait déjà payé la facture erronée, le paiement reste à affecter : sur la nouvelle facture, ou à rembourser.
+
+Nexbal cite parmi les erreurs courantes la note de crédit et la facture laissées ouvertes dans le compte client, faute de lettrage. La balance âgée affiche alors des impayés qui n'existent pas, et vos relances automatiques partent à tort.
+
+## Ce qui coûte du temps à la fiduciaire
+
+Voici les erreurs que nous voyons revenir, d'après les guides consultés et notre pratique du support :
+
+- une note de crédit sans TVA alors que la facture d'origine en comportait ;
+- une facture d'origine modifiée ou supprimée au lieu d'être corrigée par une note de crédit ;
+- une note de crédit envoyée en PDF pour une facture Peppol ;
+- un motif vide, qui oblige à rouvrir le dossier pour comprendre ;
+- une note de crédit et une facture non lettrées.
+
+## Votre liste de contrôle avant de cliquer sur Envoyer
+
+- La note de crédit est liée à la facture d'origine.
+- Le format est le même que celui de la facture d'origine : Peppol pour une facture structurée.
+- Le client du brouillon est le bon, et le taux de TVA aussi.
+- La note de crédit est lettrée avec la facture d'origine.
+- Le statut Peppol des deux documents passe bien à « Fait ».
+- Aucune facture n'a été supprimée ni renvoyée « pour voir ».
+
+Ce dernier point rejoint notre article sur le suivi des envois. Un statut qui reste bloqué se traite avant de refaire un document.
+
+Si vous voulez vérifier ces réglages sur votre instance, ou fiabiliser le circuit de facturation sortante, notre équipe [Support Odoo](/support/) peut le faire avec vous. Pour adapter vos modèles de correction ou vos contrôles avant envoi, regardez aussi le [développement au forfait assisté par IA](/developpement-odoo-forfait/).
