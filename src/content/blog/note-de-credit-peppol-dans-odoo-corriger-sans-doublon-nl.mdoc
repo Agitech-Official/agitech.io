@@ -1,0 +1,95 @@
+---
+title: "Peppol-creditnota in Odoo: corrigeren zonder duplicaten"
+lang: "nl"
+publishedAt: "2026-12-04"
+category: "Odoo"
+excerpt: "Peppol-factuur aan de verkeerde klant of met foute btw: de stappen in Odoo, het formaat van de creditnota en de duplicaten die u moet vermijden."
+---
+
+Er is een factuur via Peppol verstuurd. De dag nadien merkt u de fout op: verkeerde klant, of 21 % btw in plaats van 6 %. U kunt de factuur niet meer wijzigen. U moet ze corrigeren met een ander gestructureerd document.
+
+Dit artikel beschrijft de handeling in Odoo, het formaat dat u moet respecteren en de fouten waarmee uw boekhouder tijd verliest. Over de ontvangst van facturen schreven we al in "Uitgaand Peppol: zijn uw facturen aangekomen?". Hier behandelen we de correctie.
+
+## De regel: u wijzigt niet, u annuleert en maakt opnieuw op
+
+Sinds 1 januari 2026 moeten facturen tussen in België gevestigde btw-plichtigen elektronisch en gestructureerd zijn. De officiële FAQ van de FOD Financiën (einvoice.belgium.be) stelt het volgende principe voorop. Een document dat een gestructureerde factuur wijzigt en er duidelijk naar verwijst, is zelf een gestructureerde factuur. Het volgt hetzelfde formaat als de oorspronkelijke factuur. Credit- en debetnota's worden dus ook via Peppol verstuurd.
+
+Voor de ontvanger geldt dezelfde logica. Hij kan niet meer vragen dat de ontvangen factuur wordt "aangepast". Hij neemt contact op met de uitgever, die een rechtzettend document opmaakt.
+
+## Wanneer een pdf nog wordt getolereerd
+
+Er is één uitzondering, en die is eng. Dezelfde FAQ voorziet dat in 2026 een creditnota in pdf mogelijk blijft als de klant ermee akkoord gaat. Ze steunt daarvoor op artikel 56, § 2, vierde lid van het Wetboek van de btw. Deze uitzondering geldt voor een oorspronkelijke factuur die niet gestructureerd was. Het officiële voorbeeld is een pdf-factuur uit 2025 die in 2026 wordt gecorrigeerd.
+
+De tabel vat de situatie samen.
+
+| Oorspronkelijke factuur | Creditnota |
+|---|---|
+| Gestructureerd, verstuurd via Peppol | Gestructureerd, via Peppol |
+| Pdf uit 2025 | Pdf mogelijk als de klant akkoord gaat |
+| Factuur van 2026 opgemaakt in pdf | Geval niet gedekt door het officiële voorbeeld: vraag het advies van uw boekhouder |
+
+Bij twijfel verstuurt u de creditnota via Peppol. Als u ze gestructureerd uitreikt, moet de klant ze aanvaarden.
+
+Ter herinnering: de boetes zijn van toepassing sinds 1 april 2026. Volgens het koninklijk besluit van 8 juli 2025 bedragen ze € 1.500 voor een eerste overtreding, € 3.000 voor de tweede en € 5.000 daarna. Door in het juiste formaat te corrigeren, vermijdt u dat er een tweede probleem bijkomt.
+
+## De stappen in Odoo, een voor een
+
+1. **Open de oorspronkelijke factuur** en controleer de Peppol-status. De factuur moet verstuurd zijn, niet enkel bevestigd.
+2. **Klik op "Creditnota"**. Het label verschilt naargelang de versie ("Add Credit Note" of "Reverse"). Vertrek altijd vanuit de factuur. Een creditnota die u van nul in het menu aanmaakt, is aan geen enkele factuur gekoppeld. Een draad op het Odoo-forum vermeldt dat ze dan ook niet terugkomt op de verkooporder.
+3. **Vul de reden**, de datum en het dagboek in. Schrijf een duidelijke reden: "Factuur aan de verkeerde klant gericht" of "Foutief btw-tarief". Uw boekhouder vindt ze dan makkelijk terug.
+4. **Kies de optie.** "Reverse" opent een creditnota in concept, die u nog kunt aanpassen. Dat is de juiste keuze voor een gedeeltelijke correctie. "Reverse and Create Invoice" valideert de creditnota, punt ze af met de oorspronkelijke factuur en opent een nieuwe factuur in concept.
+5. **Verstuur de creditnota via Peppol**, zoals een factuur. De optie "via Peppol" vinkt u aan in het verzendvenster.
+6. **Corrigeer en verstuur de nieuwe factuur.**
+
+## Geval 1: factuur naar de verkeerde klant verstuurd
+
+Kies "Reverse and Create Invoice". Het concept neemt de gegevens van het origineel over, **inclusief de verkeerde klant**. Vervang die voor u valideert. Dat is de meest voorkomende fout in dit geval.
+
+Verwittig ook de eerste ontvanger. Volgens de officiële FAQ, zoals Cleero ze weergeeft, moet hij een factuur weigeren die hem niet aanbelangt. U van uw kant maakt het rechtzettende document op.
+
+## Geval 2: foute btw
+
+Annuleer volledig en factureer daarna opnieuw. Dat is de aanpak die Nexbal voorstelt bij een verkeerd btw-tarief: een volledige creditnota, gevolgd door een nieuwe factuur.
+
+Twee verduidelijkingen uit dezelfde gids:
+
+- als de factuur meerdere tarieven combineerde, splitst u de creditnota per tarief op;
+- als u te weinig hebt aangerekend, is het geen creditnota. Dan hebt u een aanvullende factuur nodig.
+
+## Duplicaten: waar ze ontstaan
+
+Peppol detecteert geen duplicaten, volgens de Odoo-gids van LPLG. Als er twee identieke documenten vertrekken, komen er twee documenten aan. Dit zijn de concrete valkuilen.
+
+- **Opnieuw versturen in plaats van corrigeren.** Een Belgische partner stelde vast dat Odoo niet verhindert dat dezelfde factuur meermaals via Peppol wordt verstuurd, zonder enige waarschuwing. Die vaststelling dateert uit de tijd van Odoo 17 en 18. Controleer het gedrag op uw versie voor u erop vertrouwt.
+- **De factuur verwijderen.** Een reeds verstuurde factuur bestaat bij uw klant. Ze bij u verwijderen creëert een verschil. In november 2026 werd op de GitHub-repository van Odoo een correctie voorgesteld om het verwijderen van verstuurde documenten te blokkeren. We hebben die nog niet in een stabiele versie zien opduiken. Het principe blijft: een credit- of debetnota uitreiken.
+- **De bestelling die opnieuw "te factureren" wordt.** Na een volledige terugbetaling beschouwt Odoo dat de klant opnieuw gefactureerd kan worden. De status van de verkooporder gaat dan terug van "Volledig gefactureerd" naar "Te factureren". Als iemand de facturatie vanuit de bestelling opnieuw start, krijgt u een tweede factuur bovenop die u net hebt heropgemaakt. Gebruik de conceptfactuur die door de correctie is aangemaakt.
+- **Nieuwe factuur gestart vóór de creditnota.** Beide kruisen elkaar en de klant ontvangt twee geldige facturen.
+
+## Het afpunten: het onderdeel dat men vergeet
+
+Met "Reverse and Create Invoice" wordt de creditnota afgepunt met de oorspronkelijke factuur. Bij "Reverse" alleen controleert u dat na de validatie. Als de klant de foutieve factuur al had betaald, moet de betaling nog worden toegewezen: aan de nieuwe factuur, of terugbetaald.
+
+Nexbal noemt als veelvoorkomende fouten de creditnota en de factuur die bij gebrek aan afpunting open blijven staan op de klantenrekening. De ouderdomsbalans toont dan onbetaalde facturen die niet bestaan, en uw automatische aanmaningen vertrekken ten onrechte.
+
+## Waarmee de boekhouder tijd verliest
+
+Dit zijn de fouten die we geregeld zien terugkomen, op basis van de geraadpleegde gidsen en onze ervaring met support:
+
+- een creditnota zonder btw terwijl de oorspronkelijke factuur btw bevatte;
+- een oorspronkelijke factuur die werd gewijzigd of verwijderd in plaats van gecorrigeerd met een creditnota;
+- een creditnota die in pdf werd verstuurd voor een Peppol-factuur;
+- een lege reden, waardoor het dossier opnieuw geopend moet worden om het te begrijpen;
+- een creditnota en een factuur die niet zijn afgepunt.
+
+## Uw controlelijst voor u op Verzenden klikt
+
+- De creditnota is gekoppeld aan de oorspronkelijke factuur.
+- Het formaat is hetzelfde als dat van de oorspronkelijke factuur: Peppol voor een gestructureerde factuur.
+- De klant op het concept is de juiste, en het btw-tarief ook.
+- De creditnota is afgepunt met de oorspronkelijke factuur.
+- De Peppol-status van beide documenten staat netjes op "Voltooid".
+- Er werd geen enkele factuur verwijderd of "om te zien" opnieuw verstuurd.
+
+Dat laatste punt sluit aan bij ons artikel over de opvolging van verzendingen. Een status die blijft hangen, behandelt u voor u een document opnieuw opmaakt.
+
+Wilt u deze instellingen op uw instantie laten nakijken, of uw uitgaande facturatie betrouwbaarder maken? Ons team [Odoo Support](/nl/support/) doet dat graag samen met u. Om uw correctiesjablonen of uw controles vóór verzending aan te passen, bekijkt u ook onze [ontwikkeling tegen een vaste prijs, ondersteund door AI](/nl/developpement-odoo-forfait/).
