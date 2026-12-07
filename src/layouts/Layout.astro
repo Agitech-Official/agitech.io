@@ -256,11 +256,12 @@ const xDefault = hreflangs.find((a) => a.hreflang === 'fr')?.href ?? hreflangs[0
   const KEY = 'agi_utm';
   const query = new URLSearchParams(location.search);
   const data: Record<string, string> = {};
-  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']) {
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid']) {
     const v = query.get(k);
     if (v) data[k] = v.slice(0, 200);
   }
-  if (data.gclid) { data.utm_source ||= 'google'; data.utm_medium ||= 'cpc'; } // Google Ads auto-tagging
+  const adClick = data.gclid || data.gbraid || data.wbraid; // Google Ads auto-tagging
+  if (adClick) { data.utm_source ||= 'google'; data.utm_medium ||= 'cpc'; }
   let stored: Record<string, string> | null = null;
   try { stored = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
   if (!data.utm_source && !stored) {
@@ -271,9 +272,13 @@ const xDefault = hreflangs.find((a) => a.hreflang === 'fr')?.href ?? hreflangs[0
     data.utm_source = external ? host : 'direct';
     data.utm_medium = !external ? 'none' : /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant)\./.test(host) ? 'organic' : 'referral';
   }
-  const utm = data.utm_source ? { ...data, landing_page: location.pathname } : stored;
+  // Same wording as the "Lead Source" field in the CRM; left empty when the web can't tell.
+  const leadSource = adClick || /^(cpc|ppc|paid|paid[-_ ].+|display)$/i.test(data.utm_medium ?? '') ? 'Paid Ads'
+    : data.utm_medium === 'organic' ? 'Organic Search' : '';
+  const utm = data.utm_source ? { ...data, lead_source: leadSource, landing_page: location.pathname } : stored;
   try { sessionStorage.setItem(KEY, JSON.stringify(utm)); } catch {}
 
+  // Capture phase: the fields are in place before the form's own submit handler reads it.
   document.addEventListener('submit', (e) => {
     const form = e.target as HTMLFormElement;
     if (!form.action.startsWith('https://formspree.io/')) return;
