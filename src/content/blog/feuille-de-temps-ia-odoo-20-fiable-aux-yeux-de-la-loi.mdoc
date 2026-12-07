@@ -1,0 +1,131 @@
+---
+title: "Feuille de temps IA Odoo 20 : fiable aux yeux de la loi ?"
+lang: "fr"
+publishedAt: "2026-12-07"
+category: "Odoo"
+excerpt: "Le pré-remplissage de l'assistant Odoo 20 suffit-il comme preuve du temps de travail ? Test sur trois critères : preuve, correction, traçabilité."
+---
+
+Odoo 20 sait remplir une feuille de temps à votre place. Reste une question de dirigeant : si l'inspection sociale ou un travailleur conteste les heures, ce brouillon fait-il preuve ?
+
+Réponse courte : pas seul. Voici le test, et la limite entre « suffisant » et « risqué ».
+
+## Une mise à jour sur la date
+
+Nous avons annoncé l'obligation au 1er janvier 2027. Ce n'est plus tenable. 
+Le 17 novembre 2026, le ministre de l'Emploi a indiqué que cette échéance n'est pas exacte, et la loi n'est ni adoptée ni publiée.
+ 
+On ne sait pas encore de combien de temps la mise en œuvre sera reportée.
+
+
+Deux points restent solides :
+
+- 
+Un suivi existe déjà dans certains cas, par exemple pour les temps partiels qui s'écartent de leur horaire, ou pour les horaires flottants.
+
+- 
+Le critère européen ne change pas : aucune pointeuse n'est exigée, mais le système doit être objectif, fiable et accessible.
+
+
+Ne confondez donc pas report et abandon. Le texte reste en préparation, et le critère de fiabilité s'applique déjà dans un litige.
+
+## Ce que fait vraiment l'assistant d'Odoo 20
+
+Odoo 20 est sorti 
+le 24 septembre 2026 à Odoo Experience, à Bruxelles
+. L'assistant de feuilles de temps y est décrit ainsi dans la documentation officielle :
+
+- 
+il surveille l'activité de l'ordinateur et du navigateur via ActivityWatch pour générer des suggestions de lignes
+ ;
+- 
+ces suggestions s'appuient sur des règles, sur les événements de calendrier et sur le planning Odoo, puis sont rattachées à des projets et tâches
+ ;
+- 
+les règles reposent sur des expressions régulières
+.
+
+Deux nuances comptent pour la suite. D'abord, c'est de la correspondance de règles, avec peu de « magie » : l'étiquette « IA » ne dit pas que le résultat est vérifié. Ensuite, 
+les nouveautés Timesheets d'Odoo 20, dont l'assistant, sont réservées à l'édition Enterprise.
+
+
+Autre point. 
+Les données brutes restent sur le poste, et seules les feuilles de temps acceptées sont enregistrées dans Odoo.
+ C'est bon pour la vie privée. Pour la preuve, c'est un angle mort : dans Odoo, vous gardez la ligne validée, pas l'activité qui l'a produite. C'est notre lecture, pas une affirmation d'Odoo.
+
+## Le test en trois critères
+
+### 1. Preuve : mesure-t-on du temps réellement presté ?
+
+C'est le critère le plus fragile. 
+SD Worx prévient qu'un enregistrement automatique fondé sur la seule base de l'horaire ne suffit pas : il doit refléter le temps réellement presté.
+
+
+L'assistant puise en partie dans le calendrier et le planning. Une réunion planifiée n'est pas une réunion tenue. Et il ne voit que l'écran : le déplacement chez un client, l'atelier, l'appel sur le parking, la pause lui échappent. 
+Les activités plus courtes qu'une durée minimale sont ignorées
+, ce qui est pratique pour un brouillon, mais pas pour une mesure complète.
+
+### 2. Correction : qui peut modifier, et quand ?
+
+Un système fiable permet de corriger, sans qu'on puisse réécrire l'histoire. Dans Odoo, 
+un guide indique que la validation des feuilles de temps impose le passage Soumis puis Approuvé et empêche de modifier une feuille approuvée.
+ C'est une bonne base. Vérifiez-la sur votre propre base avant de la citer à un inspecteur : une source tierce ne remplace pas un test.
+
+Posez aussi la question des droits. 
+Le niveau « Utilisateur : toutes les feuilles » peut valider celles des autres.
+ Qui, chez vous, détient ce droit ? Et une correction faite après coup par le manager est-elle visible ?
+
+### 3. Traçabilité : peut-on reconstituer l'historique ?
+
+Ce que vous devez pouvoir montrer : qui a saisi quoi, quand, qui a corrigé, et si la ligne vient d'une suggestion ou d'une saisie manuelle. Nous n'avons trouvé aucune source officielle qui garantisse que la ligne conserve l'origine de la suggestion. Ne l'affirmez pas à un client ou à un inspecteur sans l'avoir vérifié sur votre version.
+
+Ajoutez l'accessibilité : le travailleur doit consulter ses heures. Prévoyez aussi la durée de conservation. 
+Les règles actuelles sur les horaires flottants et le temps partiel, ainsi que le projet de loi, retiennent 5 ans.
+
+
+## Quand le pré-remplissage suffit
+
+Il suffit comme **outil de confort**, pas comme **système d'enregistrement**. Concrètement :
+
+- Il sert la facturation et la rentabilité par projet, pas la preuve de la durée de travail. 
+Odoo Attendance enregistre la présence ; Odoo Timesheet suit le temps par projet.
+
+- Un système distinct enregistre la présence réelle (début, fin, pauses selon le niveau de détail retenu), et l'assistant remplit seulement la répartition par projet.
+- Le salarié valide chaque jour, pas en fin de mois.
+- Les corrections passent par un circuit d'approbation, avec des droits limités.
+
+Dans ce montage, le brouillon de l'IA nourrit la ventilation du temps, et la preuve de la durée vient d'ailleurs.
+
+## Quand il vous expose
+
+Trois situations à risque :
+
+1. **Le pré-remplissage est votre seul enregistrement.** Les heures seraient alors déduites d'une activité d'écran, d'un calendrier ou d'un planning. C'est précisément ce qu'une contestation attaquera.
+2. **Vos équipes travaillent hors ordinateur.** Ouvriers, techniciens, commerciaux itinérants : l'assistant ne les voit pas. 
+Un suivi limité aux heures facturables ne couvre qu'une partie de la journée : tout le temps de travail doit être enregistré.
+
+3. **Les validations se font en bloc, à la semaine ou au mois.** Une feuille acceptée en vitesse n'est plus ce que le travailleur a réellement fait, et elle ne vaut pas mieux qu'un tableur rempli de mémoire.
+
+Un point d'attention hors preuve : installer un traceur d'activité sur les postes ne se décrète pas. 
+Une information et une consultation sont requises avant tout nouvel outil d'enregistrement.
+ Vérifiez le cadre avec votre secrétariat social et votre conseiller RGPD.
+
+## Ce qui reste flou
+
+Le niveau de détail attendu n'est pas tranché. 
+Partena indique qu'il n'y aurait pas d'obligation générale d'enregistrer chaque heure de début et de fin ni chaque pause séparément.
+ D'autres éditeurs parlent de début et de fin par jour. 
+Le Conseil national du travail relève par ailleurs que l'avant-projet exclut de nombreuses catégories de travailleurs.
+ Le texte final tranchera. D'ici là, calez votre système sur le critère le plus strict.
+
+## Checklist avant le prochain trimestre
+
+- Séparez la présence (preuve) et le projet (analyse).
+- Activez la validation des feuilles de temps et limitez les droits de correction.
+- Testez : modifiez une ligne validée, puis regardez ce qu'Odoo trace.
+- Listez les équipes que l'assistant ne voit pas, et prévoyez un autre mode de saisie pour elles.
+- Faites valider le dispositif par votre secrétariat social.
+
+Un pré-remplissage utile reste un brouillon. Le défendre devant un contrôle suppose un système d'enregistrement derrière.
+
+Si vous voulez tester ce montage sur votre base Odoo 20, notre équipe [Support Odoo](/support/) peut vous aider à le vérifier. Pour une configuration sur mesure des feuilles de temps et des présences, voyez notre page [Implémentation Odoo](/odoo-erp/).
