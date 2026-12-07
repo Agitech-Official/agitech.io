@@ -250,6 +250,40 @@ const xDefault = hreflangs.find((a) => a.hreflang === 'fr')?.href ?? hreflangs[0
     btn.setAttribute('aria-expanded', String(!!open));
   }));
 </script>
+<script>
+  // Lead source for the Odoo CRM: remember where the visit came from (kept for this tab only)
+  // and add it as hidden fields to every Formspree form when it is sent.
+  const KEY = 'agi_utm';
+  const query = new URLSearchParams(location.search);
+  const data: Record<string, string> = {};
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid']) {
+    const v = query.get(k);
+    if (v) data[k] = v.slice(0, 200);
+  }
+  if (data.gclid) { data.utm_source ||= 'google'; data.utm_medium ||= 'cpc'; } // Google Ads auto-tagging
+  let stored: Record<string, string> | null = null;
+  try { stored = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
+  if (!data.utm_source && !stored) {
+    // No campaign tag: use the referring site, otherwise it is a direct visit.
+    let host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch {}
+    const external = host && host !== location.hostname.replace(/^www\./, '');
+    data.utm_source = external ? host : 'direct';
+    data.utm_medium = !external ? 'none' : /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant)\./.test(host) ? 'organic' : 'referral';
+  }
+  const utm = data.utm_source ? { ...data, landing_page: location.pathname } : stored;
+  try { sessionStorage.setItem(KEY, JSON.stringify(utm)); } catch {}
+
+  document.addEventListener('submit', (e) => {
+    const form = e.target as HTMLFormElement;
+    if (!form.action.startsWith('https://formspree.io/')) return;
+    for (const [name, value] of Object.entries(utm ?? {})) {
+      const input = (form.querySelector(`input[name="${name}"]`) ??
+        form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name }))) as HTMLInputElement;
+      input.value = value;
+    }
+  }, true);
+</script>
 {includeContactScripts && (
   <script is:inline define:vars={{ rdvThankYouPath }}>
     // Calendly is a heavy third-party script only needed once the visitor reaches the
