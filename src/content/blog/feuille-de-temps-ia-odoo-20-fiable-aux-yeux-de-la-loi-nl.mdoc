@@ -1,0 +1,93 @@
+---
+title: "AI-tijdsregistratie in Odoo 20: juridisch betrouwbaar?"
+lang: "nl"
+publishedAt: "2026-12-07"
+category: "Odoo"
+excerpt: "Is de voorinvulling van de Odoo 20-assistent voldoende bewijs van arbeidstijd? Test op drie criteria: bewijs, correctie en traceerbaarheid."
+---
+
+Odoo 20 kan uw timesheet voor u invullen. Voor een bedrijfsleider blijft er een vraag over: als de sociale inspectie of een werknemer de gepresteerde uren betwist, geldt dit concept dan als bewijs?
+
+Het korte antwoord: niet op zichzelf. Hieronder vindt u de test en de grens tussen 'voldoende' en 'riskant'.
+
+## Een update over de datum
+
+We kondigden de verplichting aan op 1 januari 2027. Die datum is niet langer houdbaar. Op 17 november 2026 liet de minister van Werk weten dat deze deadline niet correct is, en de wet is noch goedgekeurd noch gepubliceerd.
+
+Het is nog niet duidelijk hoelang de uitvoering wordt uitgesteld.
+
+Twee punten blijven overeind:
+
+- In bepaalde gevallen bestaat er al een registratie, bijvoorbeeld voor deeltijdse werknemers die afwijken van hun uurrooster of bij vlottende uurroosters.
+- Het Europese criterium verandert niet: er is geen prikklok vereist, maar het systeem moet objectief, betrouwbaar en toegankelijk zijn.
+
+Verwar uitstel dus niet met afstel. De tekst blijft in voorbereiding, en het betrouwbaarheidscriterium geldt nu al in een geschil.
+
+## Wat de assistent van Odoo 20 echt doet
+
+Odoo 20 verscheen op 24 september 2026 tijdens Odoo Experience in Brussel. De timesheetassistent wordt in de officiële documentatie als volgt beschreven:
+
+- Hij volgt de activiteit van de computer en de browser via ActivityWatch om suggesties voor tijdsregels te genereren.
+- Deze suggesties zijn gebaseerd op regels, op agenda-afspraken en op de Odoo-planning, en worden vervolgens gekoppeld aan projecten en taken.
+- De regels berusten op reguliere expressies.
+
+Twee nuances zijn belangrijk voor het vervolg. Ten eerste gaat het om het toepassen van regels, met weinig 'magie': het label 'AI' betekent niet dat het resultaat gecontroleerd is. Ten tweede zijn de nieuwigheden van Odoo 20 voor Timesheets, waaronder de assistent, voorbehouden aan de Enterprise-editie.
+
+Nog een punt: de ruwe gegevens blijven op de werkpost en enkel de aanvaarde timesheets worden in Odoo opgeslagen. Dat is gunstig voor de privacy. Voor het bewijs is het een blinde vlek: in Odoo bewaart u de gevalideerde regel, maar niet de activiteit die eraan voorafging. Dat is onze lezing, geen bewering van Odoo.
+
+## De test in drie criteria
+
+### 1. Bewijs: meet men effectief gepresteerde tijd?
+
+Dit is het meest kwetsbare criterium. SD Worx waarschuwt dat een automatische registratie die enkel op het uurrooster is gebaseerd, niet volstaat: ze moet de effectief gepresteerde tijd weergeven.
+
+De assistent put deels uit de agenda en de planning. Een geplande vergadering is niet hetzelfde als een vergadering die heeft plaatsgevonden. Bovendien ziet hij enkel het scherm: de verplaatsing naar een klant, het werk in de werkplaats, het telefoongesprek op de parking en de pauze ontsnappen eraan. Activiteiten die korter zijn dan een minimumduur worden genegeerd. Dat is handig voor een concept, maar niet voor een volledige meting.
+
+### 2. Correctie: wie mag wijzigen, en wanneer?
+
+Een betrouwbaar systeem laat correcties toe, zonder dat men de geschiedenis kan herschrijven. Volgens een gids voor Odoo vereist de validatie van timesheets de stappen Ingediend en vervolgens Goedgekeurd, en kan een goedgekeurde timesheet niet meer worden gewijzigd. Dat is een goede basis. Controleer dit in uw eigen database voordat u het aan een inspecteur voorlegt: een bron van derden vervangt geen test.
+
+Stel ook de vraag over de rechten. Het niveau 'Gebruiker: alle timesheets' kan de timesheets van anderen valideren. Wie heeft dit recht bij u? En is een achteraf door de manager doorgevoerde correctie zichtbaar?
+
+### 3. Traceerbaarheid: kan de historiek worden gereconstrueerd?
+
+U moet kunnen aantonen wie wat wanneer heeft ingevoerd, wie heeft gecorrigeerd en of de regel afkomstig is van een suggestie of van een manuele invoer. We vonden geen enkele officiële bron die garandeert dat de regel de oorsprong van de suggestie bewaart. Beweer dat dus niet tegenover een klant of een inspecteur zonder het in uw versie te hebben gecontroleerd.
+
+Voeg daar de toegankelijkheid aan toe: de werknemer moet zijn uren kunnen raadplegen. Voorzie ook een bewaartermijn. De huidige regels voor vlottende uurroosters en deeltijdse arbeid, evenals het wetsontwerp, hanteren 5 jaar.
+
+## Wanneer voorinvulling volstaat
+
+Ze volstaat als **gemaksinstrument**, niet als **registratiesysteem**. Concreet:
+
+- Ze dient voor de facturatie en de rentabiliteit per project, niet als bewijs van de arbeidsduur. Odoo Attendance registreert de aanwezigheid; Odoo Timesheet volgt de tijd per project.
+- Een apart systeem registreert de reële aanwezigheid (begin, einde en pauzes volgens het gekozen detailniveau), en de assistent vult enkel de verdeling per project in.
+- De werknemer valideert elke dag, niet aan het einde van de maand.
+- Correcties verlopen via een goedkeuringscircuit, met beperkte rechten.
+
+In deze opzet voedt het AI-concept de verdeling van de tijd, en komt het bewijs van de arbeidsduur uit een andere bron.
+
+## Wanneer het u blootstelt
+
+Drie risicosituaties:
+
+1. **De voorinvulling is uw enige registratie.** De uren zouden dan worden afgeleid uit schermactiviteit, een agenda of een planning. Precies dat zal bij een betwisting worden aangevallen.
+2. **Uw teams werken buiten de computer.** Arbeiders, technici, rondtrekkende commerciële medewerkers: de assistent ziet hen niet. Een registratie die beperkt blijft tot factureerbare uren dekt slechts een deel van de werkdag: de volledige arbeidstijd moet worden geregistreerd.
+3. **Validaties gebeuren in bulk, per week of per maand.** Een snel aanvaarde timesheet geeft niet meer weer wat de werknemer werkelijk heeft gedaan, en is niet méér waard dan een spreadsheet die uit het hoofd is ingevuld.
+
+Een aandachtspunt los van het bewijs: een activiteitentracker op de werkposten installeert u niet zomaar. Vóór elk nieuw registratie-instrument zijn informatie en raadpleging vereist. Controleer het kader met uw sociaal secretariaat en uw GDPR-adviseur.
+
+## Wat nog onduidelijk blijft
+
+Het verwachte detailniveau is nog niet vastgelegd. Partena stelt dat er geen algemene verplichting zou zijn om elk begin- en einduur en elke pauze afzonderlijk te registreren. Andere aanbieders spreken van begin en einde per dag. De Nationale Arbeidsraad merkt bovendien op dat het voorontwerp heel wat categorieën van werknemers uitsluit. De definitieve tekst zal de knoop doorhakken. Stem uw systeem tot dan af op het strengste criterium.
+
+## Checklist voor het volgende kwartaal
+
+- Scheid de aanwezigheid (bewijs) van het project (analyse).
+- Activeer de validatie van timesheets en beperk de correctierechten.
+- Test: wijzig een gevalideerde regel en kijk vervolgens wat Odoo bijhoudt.
+- Maak een lijst van de teams die de assistent niet ziet en voorzie voor hen een andere invoermethode.
+- Laat de opzet valideren door uw sociaal secretariaat.
+
+Een nuttige voorinvulling blijft een concept. Om ze bij een controle te kunnen verdedigen, hebt u een registratiesysteem nodig.
+
+Wilt u deze opzet testen in uw Odoo 20-database? Ons team van [Odoo Support](/nl/support/) helpt u graag bij de controle. Voor een configuratie op maat van timesheets en aanwezigheden verwijzen we u naar onze pagina [Odoo-implementatie](/nl/odoo-erp/).
