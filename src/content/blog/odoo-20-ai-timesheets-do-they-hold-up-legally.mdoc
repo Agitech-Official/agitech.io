@@ -1,0 +1,131 @@
+---
+title: "Odoo 20 AI Timesheets: Do They Hold Up Legally?"
+lang: "en"
+publishedAt: "2026-12-07"
+category: "Odoo"
+excerpt: "Does Odoo 20's assistant pre-filling count as proof of working time? We test it on three criteria: proof, correction and traceability."
+---
+
+Odoo 20 can fill in a timesheet for you. That leaves a question for any business owner: if the social inspectorate or a worker disputes the hours, does this draft count as evidence?
+
+The short answer: not on its own. Here is the test, and the line between "sufficient" and "risky".
+
+## An update on the date
+
+We announced the obligation for 1 January 2027. That is no longer tenable. 
+On 17 November 2026, the Minister for Employment said that this deadline is not accurate, and the law has been neither adopted nor published.
+ 
+It is not yet known how long implementation will be postponed.
+
+
+Two points remain solid:
+
+- 
+Monitoring already exists in some cases, for example for part-time workers who deviate from their schedule, or for floating schedules.
+
+- 
+The European criterion does not change: no time clock is required, but the system must be objective, reliable and accessible.
+
+
+So do not confuse postponement with abandonment. The text is still in preparation, and the reliability criterion already applies in a dispute.
+
+## What the Odoo 20 assistant actually does
+
+Odoo 20 was released 
+on 24 September 2026 at Odoo Experience, in Brussels
+. The official documentation describes the timesheet assistant as follows:
+
+- 
+it monitors computer and browser activity via ActivityWatch to generate suggested lines
+;
+- 
+these suggestions draw on rules, calendar events and the Odoo planning, and are then linked to projects and tasks
+;
+- 
+the rules are based on regular expressions
+.
+
+Two nuances matter for what follows. First, this is rule matching, with little "magic": the "AI" label does not mean the result has been verified. Second, 
+the new Timesheets features in Odoo 20, including the assistant, are reserved for the Enterprise edition.
+
+
+Another point. 
+The raw data stays on the workstation, and only accepted timesheets are recorded in Odoo.
+ That is good for privacy. For evidence, it is a blind spot: in Odoo, you keep the validated line, not the activity that produced it. This is our reading, not a statement from Odoo.
+
+## The three-criteria test
+
+### 1. Proof: does it measure time actually worked?
+
+This is the most fragile criterion. 
+SD Worx warns that automatic recording based solely on the schedule is not enough: it must reflect the time actually worked.
+
+
+The assistant draws partly on the calendar and the planning. A scheduled meeting is not a meeting that took place. And it only sees the screen: travel to a client, the workshop, the phone call in the car park and breaks all escape it. 
+Activities shorter than a minimum duration are ignored
+, which is handy for a draft, but not for a complete measurement.
+
+### 2. Correction: who can edit, and when?
+
+A reliable system allows corrections without letting anyone rewrite history. In Odoo, 
+one guide states that timesheet validation requires the Submitted then Approved steps and prevents an approved timesheet from being edited.
+ That is a good foundation. Check it on your own database before citing it to an inspector: a third-party source is no substitute for a test.
+
+Also ask about access rights. 
+The "User: all timesheets" level can validate other people's timesheets.
+ Who in your company holds this right? And is a correction made after the fact by the manager visible?
+
+### 3. Traceability: can the history be reconstructed?
+
+You must be able to show who entered what and when, who corrected it, and whether the line comes from a suggestion or from manual entry. We found no official source guaranteeing that the line keeps track of the suggestion it came from. Do not claim this to a client or an inspector without having checked it on your version.
+
+Add accessibility: workers must be able to view their own hours. Also plan for the retention period. 
+The current rules on floating schedules and part-time work, as well as the draft law, specify 5 years.
+
+
+## When pre-filling is enough
+
+It is enough as a **convenience tool**, not as a **recording system**. In practice:
+
+- It serves invoicing and profitability by project, not proof of working time. 
+Odoo Attendance records presence; Odoo Timesheet tracks time by project.
+
+- A separate system records actual presence (start, end and breaks, depending on the level of detail chosen), and the assistant only fills in the breakdown by project.
+- Employees validate every day, not at month end.
+- Corrections go through an approval workflow, with restricted rights.
+
+In this set-up, the AI draft feeds the breakdown of time, and the proof of duration comes from elsewhere.
+
+## When it exposes you
+
+Three risk situations:
+
+1. **Pre-filling is your only record.** Hours would then be inferred from screen activity, a calendar or a planning. That is precisely what a dispute will attack.
+2. **Your teams work away from a computer.** Manual workers, technicians, travelling sales staff: the assistant cannot see them. 
+Tracking limited to billable hours covers only part of the day: all working time must be recorded.
+
+3. **Validations are done in bulk, weekly or monthly.** A timesheet accepted in a hurry no longer reflects what the worker actually did, and it is worth no more than a spreadsheet filled in from memory.
+
+One point of caution that has nothing to do with evidence: installing an activity tracker on workstations cannot simply be imposed. 
+Information and consultation are required before any new recording tool is introduced.
+ Check the framework with your social secretariat and your GDPR adviser.
+
+## What remains unclear
+
+The expected level of detail has not been settled. 
+Partena says there would be no general obligation to record every start and end time or each break separately.
+ Other providers talk about a start and an end per day. 
+The National Labour Council also notes that the preliminary draft excludes many categories of workers.
+ The final text will settle the matter. Until then, build your system around the strictest criterion.
+
+## Checklist before next quarter
+
+- Separate presence (proof) from project (analysis).
+- Enable timesheet validation and restrict correction rights.
+- Test it: edit a validated line, then see what Odoo traces.
+- List the teams the assistant cannot see, and plan another way for them to record their time.
+- Have your social secretariat validate the set-up.
+
+Useful pre-filling is still a draft. Defending it in an inspection requires a recording system behind it.
+
+If you would like to test this set-up on your Odoo 20 database, our [Odoo Support](/en/support/) team can help you check it. For a tailored configuration of timesheets and attendance, see our [Odoo Implementation](/en/odoo-erp/) page.
