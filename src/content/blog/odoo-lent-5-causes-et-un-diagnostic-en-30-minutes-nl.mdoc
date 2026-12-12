@@ -1,0 +1,83 @@
+---
+title: "Odoo traag: 5 oorzaken en een diagnose in 30 minuten"
+lang: "nl"
+publishedAt: "2026-12-12"
+category: "Odoo"
+excerpt: "Server, workers, PostgreSQL, module of geplande taak? Een diagnoseschema van 30 minuten voordat u een audit of extra hardware betaalt."
+---
+
+Uw teams zeggen: "Odoo is traag." Uw dienstverlener stelt een grotere server voor, of een audit. Stel vóór u tekent één vraag: traag voor wie, waar en op welk uur?
+
+Het antwoord wijst naar de juiste oorzaak. De ene oorzaak lost u op bij de hostingpartij, de andere bij de ontwikkelaar. Een fout antwoord laat u betalen voor de verkeerde oplossing.
+
+## De 5 oorzaken en hun kenmerken
+
+De technische bronnen over dit onderwerp komen overeen. Odoo is niet van nature traag: de traagheid komt meestal voort uit de configuratie, uit enkele trage queries of uit maatwerkcode. Hieronder staan de vijf verdachten, met het symptoom dat hen verraadt.
+
+**1. Een te krap gedimensioneerde server.** Alles is traag, de hele dag door. Wanneer de workers en PostgreSQL meer geheugen opeisen dan de server heeft, begint die te swappen en vertraagt alles. Een trage of gedeelde schijf heeft hetzelfde effect op de database. Dit is een hostingkwestie.
+
+**2. Verkeerd ingestelde workers.** Workers zijn de processen die de aanvragen verwerken. Elke worker verwerkt slechts één aanvraag tegelijk. Zijn er te weinig, dan vormen de aanvragen een wachtrij. Elke aanvraag is op zich snel, maar moet op haar beurt wachten, en de processor blijft vaak werkloos terwijl de gebruikers wachten. Zonder instellingen draait Odoo in "threaded" modus, in één enkel proces. Ook dit is een kwestie van hosting en configuratie.
+
+**3. PostgreSQL met de standaardinstellingen.** Een geciteerd geval: 128 MB buffergeheugen op een server met 16 GB RAM, waardoor de database bijna bij elke aanvraag van schijf leest. Een andere variant: na verloop van maanden zwellen de tabellen ver boven hun eigenlijke gegevens uit en vertragen de queries. Een traag scherm is vaak een scherm dat gegroeid is, met een ontbrekende index.
+
+**4. Een maatwerkmodule.** Slechts één scherm is traag, of de traagheid is opgedoken na een installatie. De klassieke fout is code die de database bevraagt per record. Bij 1.000 bestellingen betekent dat één query om ze op te lijsten, en daarna nog één extra query per gekoppelde partner. Deze code valt niet op in een demodatabase. Ze komt pas aan het licht met uw echte volumes.
+
+**5. Een geplande taak midden op de dag.** Keert de traagheid op een vast uur terug, kijk dan hier. De geplande acties (e-mailwachtrij, terugkerende facturen, imports vanuit andere systemen) strijden samen met uw gebruikers om de processor en de database. Ze naar de avond verplaatsen is vaak een eenvoudige wijziging van het tijdstip.
+
+Een haastig geschreven module, met of zonder AI, vormt een risico voor oorzaak 4 en oorzaak 5. Odoo oordeelt niet over de auteur van de code, het voert uit wat men het geeft. De remedie is in beide gevallen dezelfde: test de code met productievolumes, niet met een demodatabase.
+
+## Het diagnoseschema in 30 minuten
+
+U hoeft geen technicus te zijn. U hebt goede vragen nodig.
+
+### Minuut 0 tot 10: de traagheid omschrijven
+
+Noteer samen met uw teams:
+
+- **Welk scherm?** Een traag scherm of rapport wijst naar een query of naar maatwerkcode. Wanneer alles traag is, wijst dat naar de resources of de configuratie.
+- **Op welk uur?** De hele dag, of op een vast uur?
+- **Sinds wanneer?** Na de installatie van een module, een versie-upgrade, de komst van nieuwe gebruikers?
+
+Een eenvoudige vuistregel voor de planning: een recent geïnstalleerde module is de eerste verdachte.
+
+### Minuut 10 tot 15: de geplande taken nakijken
+
+Ga in Odoo naar Instellingen, Technisch, Geplande acties. Zoek de taken die om de paar minuten draaien en veel records raken. Vergelijk hun uren met die van de vertragingen. Komt dat overeen, dan hebt u oorzaak 5 gevonden.
+
+### Minuut 15 tot 30: drie metingen eisen van de dienstverlener
+
+Vraag ze schriftelijk aan. Een serieuze dienstverlener levert ze binnen een dag.
+
+1. **De responstijd per sleutelscherm.** Kies vijf schermen die uw teams voortdurend gebruiken: offerte, orderbevestiging, factuur, voorraadfiche, contactenlijst. Vraag de gemeten tijd op een rustig moment en op een drukker moment. Is alleen het drukke moment slecht, dan gaat het om capaciteit. Zijn beide slecht, dan ligt het aan de code of aan de database.
+2. **De trage queries.** PostgreSQL registreert ze niet uit zichzelf: de parameter log_min_duration_statement staat standaard uit, en niemand weet wat er aansleept zolang niemand zich beklaagt. Ook de extensie pg_stat_statements is nodig. Die is het nuttigst voor de Odoo-database en staat standaard uit. Gerangschikt volgens totale tijd toont ze wat de database werkelijk belast, niet wat men vermoedde. Een registratiedrempel van één seconde is gebruikelijk in de handleidingen. Waarschuw ook dat het herstarten van PostgreSQL even alle verbindingen verbreekt: doe dat buiten de werkuren.
+3. **De servergrafieken tijdens de trage uren.** Geheugen, swap, processor, en het aantal workers in verhouding tot uw gelijktijdige gebruikers. De regel van Odoo, zoals weergegeven in een recente handleiding: één worker per 6 gelijktijdige gebruikers, en maximaal (processors × 2) + 1. Vraag ook of het logbestand workers toont die herstart zijn wegens overschrijding van het geheugen. Dat is af en toe normaal, maar het is een probleem als het om de paar minuten gebeurt.
+
+### Kiezen tussen code en server
+
+Odoo heeft een ingebouwde profiler, die u in de ontwikkelaarsmodus kunt activeren. Hij registreert de uitgevoerde SQL-queries en de uitvoeringssporen. Hij toont of de tijd naar Python of naar SQL gaat. Is alles traag terwijl de SQL-tijd laag is, kijk dan naar de workers. Is de Python-tijd hoog, dan ligt het probleem bij de berekening of het rapport, en dus bij de code.
+
+Een valkuil: laat het logbestand met alle queries niet actief in productie. Het kan de schijf vullen en de server blokkeren.
+
+## Wie betaalt wat: hosting, ontwikkeling of versie
+
+| Wat u vaststelt | Waarschijnlijke oorzaak | Valt onder |
+|---|---|---|
+| Alles traag, swap, herstarte workers | Server, workers | Hosting |
+| Traag tijdens piekuren, afzonderlijke queries snel | Aantal workers | Hosting |
+| Traag op een vast uur | Geplande taak | Configuratie, soms ontwikkeling |
+| Slechts één scherm traag | Module, berekend veld, ontbrekende index | Ontwikkeling |
+| Traag na maanden gebruik | PostgreSQL, opgezwollen tabellen | Hosting en database |
+
+Betaal niet voor hardware bij een probleem in de code. Een trage query, een ontbrekende index, een zware taak of inefficiënte code blijven traag op een krachtigere machine. Betaal omgekeerd ook niet voor een herschrijving als de server te weinig geheugen heeft.
+
+Wat de versie betreft: onze lezing is dat ze zelden de directe oorzaak van traagheid is. Een migratie heeft haar eigen redenen, onder meer de ondersteuning. Ze vervangt de meting niet. Als de bottleneck een geplande taak of een module is, neemt de nieuwe versie die mee.
+
+Een laatste punt, dat vaak vergeten wordt. De ERP kan traag lijken terwijl ze wacht op het antwoord van een externe dienst. Vervoerder, betaling, webshop: vraag of de trage schermen een derde partij aanroepen.
+
+## Wat u op het einde moet hebben
+
+Een schriftelijk antwoord op drie vragen: welke laag is de oorzaak, welke meting bewijst dat, en wie lost het op en voor hoeveel. Krijgt u een prijsofferte voordat de eerste vraag beantwoord is, wacht dan af.
+
+Laat vervolgens continu meten. Een traagheid die niet opgevolgd wordt, komt terug.
+
+Wilt u zien wat continue opvolging voor uw instantie kan betekenen, bekijk dan ons aanbod [Hosting & Monitoring](/nl/hosting-monitoring/). Wijst de meting naar een module, dan omvatten onze [ontwikkelingen aan een vaste prijs, ondersteund door AI](/nl/developpement-odoo-forfait/) tests op realistische volumes.
