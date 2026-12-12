@@ -1,0 +1,131 @@
+---
+title: "Odoo lent : 5 causes et un diagnostic en 30 minutes"
+lang: "fr"
+publishedAt: "2026-12-12"
+category: "Odoo"
+excerpt: "Serveur, workers, PostgreSQL, module ou tâche planifiée ? Une grille de diagnostic en 30 minutes avant de payer un audit ou du matériel."
+---
+
+Vos équipes disent « Odoo est lent ». Votre prestataire propose un serveur plus gros, ou un audit. Avant de signer, posez une question : lent pour qui, où, et à quelle heure ?
+
+La réponse oriente vers la bonne cause. Une cause se règle chez l'hébergeur, une autre chez le développeur. Une mauvaise réponse vous fait payer le mauvais.
+
+## Les 5 causes, et leur signature
+
+Les sources techniques du sujet convergent. Odoo n'est pas lent par nature : 
+la lenteur vient d'ordinaire de la configuration, de quelques requêtes lentes ou de code sur mesure.
+ Voici les cinq suspects, avec le symptôme qui les trahit.
+
+**1. Un serveur sous-dimensionné.** Tout est lent, toute la journée. 
+Quand les workers et PostgreSQL réclament plus de mémoire que le serveur n'en a, il se met à swapper et tout ralentit.
+ Un disque lent ou partagé produit le même effet sur la base de données. C'est un sujet d'hébergement.
+
+**2. Des workers mal réglés.** Les workers sont les processus qui traitent les requêtes. 
+Chacun ne traite qu'une requête à la fois.
+ S'il y en a trop peu, les requêtes font la queue. 
+Chaque requête est rapide en soi, mais elle attend son tour, et le processeur reste souvent inactif pendant que les utilisateurs patientent.
+ 
+Sans réglage, Odoo tourne en mode « threaded », dans un seul processus.
+ C'est aussi de l'hébergement et de la configuration.
+
+**3. PostgreSQL laissé à ses réglages par défaut.** Un cas cité : 
+128 Mo de mémoire tampon sur un serveur de 16 Go de RAM, et la base lit sur disque presque à chaque requête.
+ Autre variante : 
+avec les mois, les tables gonflent bien au-delà de leurs données et les requêtes ralentissent.
+ L'écran lent est souvent un écran qui a grossi, avec un index manquant.
+
+**4. Un module sur mesure.** Un seul écran est lent, ou la lenteur est apparue après une installation. L'erreur classique est le code qui interroge la base une fois par enregistrement. 
+Avec 1 000 commandes, cela fait une requête pour les lister, puis une de plus pour chaque partenaire lié.
+ Ce code ne se voit pas sur une base de démonstration. Il apparaît avec vos vrais volumes.
+
+**5. Une tâche planifiée en pleine journée.** Si la lenteur revient à heure fixe, regardez ici. 
+Les actions planifiées (file d'e-mails, factures récurrentes, imports depuis d'autres systèmes) se disputent le processeur et la base avec vos utilisateurs.
+ Le déplacer à la soirée est souvent un simple changement d'horaire.
+
+Un module écrit à la hâte, avec ou sans IA, est un risque pour la cause 4 et la cause 5. Odoo ne juge pas l'auteur du code, il exécute ce qu'on lui donne. La parade est la même dans les deux cas : 
+tester le code avec des volumes de production, pas avec une base de démonstration.
+
+
+## La grille de diagnostic en 30 minutes
+
+Vous n'avez pas besoin d'être technicien. Vous avez besoin de bonnes questions.
+
+### Minutes 0 à 10 : qualifier la lenteur
+
+Notez, avec vos équipes :
+
+- **Quel écran ?** 
+Un écran ou un rapport lent pointe vers une requête ou du code sur mesure. Tout lent pointe vers les ressources ou la configuration.
+
+- **À quelle heure ?** Toute la journée, ou à heure fixe ?
+- **Depuis quand ?** Après une installation de module, une montée de version, l'arrivée de nouveaux utilisateurs ?
+
+Une règle simple pour le planning : un module récemment installé est le premier suspect.
+
+### Minutes 10 à 15 : regarder les tâches planifiées
+
+Dans Odoo, allez dans Paramètres, Technique, Actions planifiées. 
+Cherchez les tâches qui tournent toutes les quelques minutes et touchent beaucoup d'enregistrements.
+ Comparez leurs horaires avec ceux des ralentissements. Si ça colle, vous tenez la cause 5.
+
+### Minutes 15 à 30 : exiger trois mesures du prestataire
+
+Demandez-les par écrit. Un prestataire sérieux les sort en une journée.
+
+1. **Le temps de réponse par écran clé.** Choisissez cinq écrans que vos équipes utilisent tout le temps : devis, confirmation de commande, facture, fiche stock, liste de contacts. Demandez le temps mesuré à un moment calme et à un moment chargé. Si seul le moment chargé est mauvais, c'est de la capacité. Si les deux sont mauvais, c'est du code ou de la base.
+2. **Les requêtes lentes.** PostgreSQL ne les enregistre pas d'office : 
+le paramètre log_min_duration_statement est désactivé par défaut, et personne ne sait ce qui traîne tant que quelqu'un ne se plaint pas.
+ Il faut aussi l'extension pg_stat_statements, qui 
+est la plus utile pour la base Odoo et est désactivée par défaut.
+ Classée par temps total, 
+elle montre ce qui charge réellement la base, pas ce qu'on devinait.
+ Un seuil d'enregistrement d'une seconde est courant dans les guides. Prévenez que 
+redémarrer PostgreSQL coupe brièvement toutes les connexions : à faire hors des heures de travail.
+
+3. **Les graphiques serveur aux heures de lenteur.** Mémoire, swap, processeur, et le nombre de workers par rapport à vos utilisateurs simultanés. La règle d'Odoo, rapportée par un guide récent : 
+un worker pour 6 utilisateurs simultanés, et au plus (processeurs × 2) + 1.
+ Demandez aussi si le journal montre des workers redémarrés pour dépassement de mémoire. 
+C'est normal de temps en temps, et c'est un problème si cela arrive toutes les quelques minutes.
+
+
+### Pour trancher entre code et serveur
+
+Odoo intègre un profileur, activable en mode développeur. 
+Il enregistre les requêtes SQL exécutées et les traces d'exécution.
+ 
+Il montre si le temps part en Python ou en SQL.
+ Si tout est lent alors que le temps SQL est faible, 
+regardez du côté des workers.
+ Si le temps Python est élevé, le calcul ou le rapport est en cause, donc le code.
+
+Un piège : ne laissez pas le journal de toutes les requêtes activé en production. 
+Il peut remplir le disque et bloquer le serveur.
+
+
+## Qui paie quoi : hébergement, développement ou version
+
+| Ce que vous observez | Cause probable | Relève de |
+|---|---|---|
+| Tout lent, swap, workers redémarrés | Serveur, workers | Hébergement |
+| Lent aux heures de pointe, requêtes individuellement rapides | Nombre de workers | Hébergement |
+| Lent à heure fixe | Tâche planifiée | Configuration, parfois développement |
+| Un seul écran lent | Module, champ calculé, index manquant | Développement |
+| Lent après des mois d'usage | PostgreSQL, tables gonflées | Hébergement et base |
+
+Ne payez pas de matériel pour un problème de code. 
+Une requête lente, un index manquant, une tâche lourde ou un code inefficace restent lents sur une machine plus puissante.
+ À l'inverse, ne payez pas une réécriture si le serveur manque de mémoire.
+
+Quant à la version : notre lecture est qu'elle est rarement la cause directe d'une lenteur. Une migration a ses propres raisons, notamment le support. Elle ne remplace pas la mesure. Si le goulot est une tâche planifiée ou un module, la nouvelle version l'emportera avec elle.
+
+Dernier point, souvent oublié. 
+L'ERP peut sembler lent alors qu'il attend la réponse d'un service externe.
+ Transporteur, paiement, boutique en ligne : demandez si les écrans lents appellent un tiers.
+
+## Ce que vous devez obtenir à la fin
+
+Une réponse écrite à trois questions : quelle couche est en cause, quelle mesure le prouve, qui corrige et pour combien. Si on vous propose un chiffrage avant d'avoir répondu à la première, attendez.
+
+Ensuite, faites mesurer en continu. Une lenteur qui n'est pas suivie revient.
+
+Si vous voulez voir ce qu'un suivi continu apporte sur votre instance, regardez notre offre [Hosting & Monitoring](/hosting-monitoring/). Si la mesure pointe vers un module, nos [développements au forfait assistés par IA](/developpement-odoo-forfait/) incluent des tests sur des volumes réalistes.
