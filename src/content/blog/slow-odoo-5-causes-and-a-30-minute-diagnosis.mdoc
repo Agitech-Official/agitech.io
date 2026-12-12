@@ -1,0 +1,86 @@
+---
+title: "Slow Odoo: 5 Causes and a 30-Minute Diagnosis"
+lang: "en"
+publishedAt: "2026-12-12"
+category: "Odoo"
+excerpt: "Server, workers, PostgreSQL, module or scheduled task? A 30-minute diagnostic grid to use before you pay for an audit or new hardware."
+---
+
+Your teams say "Odoo is slow". Your provider suggests a bigger server, or an audit. Before you sign anything, ask one question: slow for whom, where, and at what time?
+
+The answer points to the right cause. One cause is fixed by your hosting provider, another by your developer. A wrong answer means paying the wrong one.
+
+## The 5 causes, and their signatures
+
+The technical sources on the subject agree. Odoo is not slow by nature: slowness usually comes from configuration, a handful of slow queries or custom code. Here are the five suspects, with the symptom that gives each away.
+
+**1. An undersized server.** Everything is slow, all day long. When the workers and PostgreSQL demand more memory than the server has, it starts to swap and everything slows down. A slow or shared disk has the same effect on the database. This is a hosting issue.
+
+**2. Poorly tuned workers.** Workers are the processes that handle requests. Each one handles only one request at a time. If there are too few, requests queue up. Each request is quick in itself, but it waits its turn, and the processor often sits idle while users wait.
+
+Without tuning, Odoo runs in "threaded" mode, in a single process. This is also a hosting and configuration issue.
+
+**3. PostgreSQL left on its default settings.** One case cited: 128 MB of buffer memory on a server with 16 GB of RAM, so the database reads from disk on almost every query. Another variant: over the months, tables bloat well beyond their actual data and queries slow down. A slow screen is often a screen that has grown, with a missing index.
+
+**4. A custom module.** Only one screen is slow, or the slowness appeared after an installation. The classic mistake is code that queries the database once per record. With 1,000 orders, that means one query to list them, then one more for each linked partner. This code is invisible on a demo database. It shows up with your real volumes.
+
+**5. A scheduled task in the middle of the day.** If the slowness returns at a fixed time, look here. Scheduled actions (email queue, recurring invoices, imports from other systems) compete with your users for the processor and the database. Moving the task to the evening is often just a change of schedule.
+
+A module written in haste, with or without AI, is a risk for cause 4 and cause 5. Odoo does not judge who wrote the code; it runs whatever it is given. The safeguard is the same in both cases: test the code with production volumes, not with a demo database.
+
+## The 30-minute diagnostic grid
+
+You do not need to be a technician. You need good questions.
+
+### Minutes 0 to 10: characterise the slowness
+
+Note down, with your teams:
+
+- **Which screen?** A slow screen or report points to a query or custom code. Everything being slow points to resources or configuration.
+- **At what time?** All day, or at a fixed time?
+- **Since when?** After a module installation, a version upgrade, the arrival of new users?
+
+A simple rule for the timeline: a recently installed module is the first suspect.
+
+### Minutes 10 to 15: look at the scheduled tasks
+
+In Odoo, go to Settings, Technical, Scheduled Actions. Look for tasks that run every few minutes and touch a lot of records. Compare their schedules with the times of the slowdowns. If they match, you have found cause 5.
+
+### Minutes 15 to 30: demand three measurements from your provider
+
+Ask for them in writing. A serious provider can produce them within a day.
+
+1. **Response time per key screen.** Choose five screens your teams use all the time: quotation, order confirmation, invoice, stock record, contact list. Ask for the time measured at a quiet moment and at a busy moment. If only the busy moment is bad, it is a capacity problem. If both are bad, it is the code or the database.
+2. **Slow queries.** PostgreSQL does not log them by default: the log_min_duration_statement parameter is disabled by default, and nobody knows what is dragging until someone complains. You also need the pg_stat_statements extension, which is the most useful one for an Odoo database and is disabled by default. Ranked by total time, it shows what is really loading the database, not what you had guessed. A logging threshold of one second is common in guides. Warn people that restarting PostgreSQL briefly cuts all connections: do it outside working hours.
+
+3. **Server graphs during the slow periods.** Memory, swap, processor, and the number of workers compared with your concurrent users. The Odoo rule, as reported by a recent guide: one worker for every 6 concurrent users, and at most (processors × 2) + 1. Also ask whether the log shows workers being restarted for exceeding their memory limit. This is normal from time to time, and it is a problem if it happens every few minutes.
+
+### To decide between code and server
+
+Odoo includes a profiler, which can be enabled in developer mode. It records the SQL queries executed and the execution traces. It shows whether the time goes on Python or on SQL. If everything is slow while SQL time is low, look at the workers. If Python time is high, the computation or the report is at fault, and therefore the code.
+
+One pitfall: do not leave the log of all queries enabled in production. It can fill the disk and block the server.
+
+## Who pays for what: hosting, development or version
+
+| What you observe | Probable cause | Falls under |
+|---|---|---|
+| Everything slow, swap, workers restarted | Server, workers | Hosting |
+| Slow at peak times, individual queries fast | Number of workers | Hosting |
+| Slow at a fixed time | Scheduled task | Configuration, sometimes development |
+| Only one screen slow | Module, computed field, missing index | Development |
+| Slow after months of use | PostgreSQL, bloated tables | Hosting and database |
+
+Do not pay for hardware to fix a code problem. A slow query, a missing index, a heavy task or inefficient code stay slow on a more powerful machine. Conversely, do not pay for a rewrite if the server is short of memory.
+
+As for the version: our view is that it is rarely the direct cause of slowness. A migration has its own reasons, notably support. It does not replace measurement. If the bottleneck is a scheduled task or a module, the new version will carry it along.
+
+One last point, often overlooked. The ERP can seem slow when it is actually waiting for a reply from an external service. Carrier, payment, online shop: ask whether the slow screens call a third party.
+
+## What you should have at the end
+
+A written answer to three questions: which layer is at fault, which measurement proves it, and who fixes it and for how much. If someone offers you a quote before answering the first, wait.
+
+Then, have things measured continuously. Slowness that is not monitored comes back.
+
+If you would like to see what continuous monitoring can bring to your instance, take a look at our [Hosting & Monitoring](/en/hosting-monitoring/) offer. If the measurements point to a module, our [AI-assisted fixed-price developments](/en/developpement-odoo-forfait/) include tests on realistic volumes.
