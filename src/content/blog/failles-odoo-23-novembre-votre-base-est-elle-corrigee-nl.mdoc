@@ -1,0 +1,128 @@
+---
+title: "Odoo-kwetsbaarheden 23 november: is uw database gepatcht?"
+lang: "nl"
+publishedAt: "2026-12-15"
+category: "Odoo"
+excerpt: "Odoo meldde aanvallen op zelfgehoste servers. Controleer in 30 minuten of uw database blootstaat, afhankelijk van uw hosting."
+---
+
+Op 23 november stuurde Odoo een beveiligingsmelding naar zijn Enterprise-klanten en partners. 
+Ze draagt het referentienummer ODOO-SA-2026-11-23.
+ Ze behandelt twee kwetsbaarheden: CVE-2026-130028 en CVE-2026-130029.
+
+Het punt waarop u moet reageren: Odoo zegt op de hoogte te zijn van echte aanvallen. 
+Die richten zich op on-premise-implementaties, "including attacks carried out by automated adversarial AI agents".
+
+Er zijn drie weken verstreken. De vraag is niet langer of de melding bestaat, maar of uw database gepatcht is.
+
+## De twee kwetsbaarheden in het kort
+
+**CVE-2026-130028: SQL-injectie.** 
+Ze treft Odoo 16.0 en eerdere versies (CVSS 8,8). Een aangemelde gebruiker met leestoegang tot een betrokken model kan SQL uitvoeren.
+
+Een portaalaccount of een intern account volstaat.
+ Een portaalaccount is mogelijk een klant of een leverancier. 
+Met die SQL kunnen gegevens gelezen en gewijzigd worden.
+
+**CVE-2026-130029: opgeslagen XSS.** 
+Ze treft alle versies tot en met Odoo 20.0 (CVSS 7,1).
+
+Ze loopt via de HTML-sanitizer: Live Chat, forum, chatter, inkomende e-mails. Als Live Chat geactiveerd is, heeft de aanvaller geen account nodig.
+
+Een script wordt uitgevoerd in de browser van een andere gebruiker zodra de gemanipuleerde inhoud wordt weergegeven.
+
+Beide kwetsbaarheden betreffen zowel Community als Enterprise.
+
+Een kanttekening: openbare bronnen zijn het niet eens over de ondergrens van de eerste kwetsbaarheid. Sommige spreken van 16.0 en eerdere versies, andere van 13.0 tot 16.0. Enkel de volledige melding is doorslaggevend. Die is voorbehouden aan Enterprise-abonnees en partners.
+
+## De controle in 30 minuten
+
+### Minuut 0 tot 5: waar draait uw Odoo?
+
+Bekijk het webadres. Er zijn drie gevallen:
+
+- **Odoo Online.** Een adres op .odoo.com.
+- **Odoo.sh.** Een adres op .odoo.sh.
+- **Een eigen server of een server bij een dienstverlener.** Al de rest: interne machine, VPS, Docker, externe hostingpartij.
+
+### Minuut 5 tot 10: Odoo Online en Odoo.sh
+
+Odoo Online en Odoo.sh zijn al gepatcht.
+ Voor Odoo.sh is er één controle. 
+Als u een revisie hebt vastgezet, schakel dan over naar de laatste officiële revisie.
+
+Controleer ook of de productiebranch opnieuw is gebuild met een revisie van na 23 november.
+
+Als u op Odoo Online zit, hoeft u zelf niets te doen.
+
+### Minuut 10 tot 25: zelfgehoste server
+
+In dit geval staat u bloot aan het risico. U moet drie gegevens verzamelen: de exacte versie, de datum van de laatste update van de code en de aanwezigheid van de patch.
+
+**Versie 17 tot 20.** De SQL-injectie geldt niet voor u. 
+De XSS-kwetsbaarheid wel.
+ U hebt recente code nodig, gevolgd door een herstart. 
+Voor Odoo 18 zit de correctie in de builds vanaf 21 november 2026.
+ Let op bij Docker. 
+Het duurde enkele dagen voordat de correctie in de officiële Docker-image terechtkwam, die veel installaties gebruiken.
+ Een image die een maand geleden is opgehaald, is dus niet noodzakelijk gepatcht. Controleer de aanmaakdatum ervan en maak de container vervolgens opnieuw aan.
+
+**Versie 16.** U hebt twee dingen nodig. 
+De laatste openbare revisie van 16.0 verhelpt de XSS. De SQL-correctie volgt daarna, via de patch uit de melding.
+
+**Versie 15 of ouder.** U hebt de patch uit de melding nodig voor de SQL-injectie. Voor de XSS 
+bestaat er geen correctie: de oplossing bestaat erin lxml te laten draaien met libxml2 2.10.0 of recenter.
+ Controleer de versie die effectief wordt geladen, niet die welke op papier staat.
+
+Voor een versie ouder dan 13 geeft een communautaire tool aan 
+dat er voor geen van beide kwetsbaarheden een correctie bestaat: isoleren en migreren.
+ Beschouw deze informatie als een signaal dat u met de volledige melding moet bevestigen.
+
+### Minuut 25 tot 30: zoek naar sporen
+
+Een server die vandaag gepatcht is, kan gisteren aangevallen zijn. Laat de toegangslogs sinds 23 november nalezen. 
+De melding bevat een lijst met indicatoren, en er bestaan communautaire tools om ze in de logs op te sporen.
+ Als u iets vindt, behandel het dan als een incident: wachtwoorden wijzigen, portaalaccounts nakijken, gegevens controleren.
+
+## Waarom een versie 16 een risico wordt
+
+Een oudere Odoo loopt niet alleen achter op het vlak van functies. Ze valt ook buiten het normale correctiecircuit. Daar zijn drie concrete redenen voor.
+
+**De correctie komt niet meer via de update.** 
+Voor 16.0 en oudere versies zit de SQL-correctie in een patch uit de volledige melding, niet in een nieuwe openbare installer. Een gewone git pull of een pakketupdate volstaat niet.
+ Als niemand de melding leest, patcht niemand.
+
+**De dekking is onvolledig.** Voor versie 14 
+merken de ontwikkelaars van een communautaire fork op dat Odoo geen enkele XSS-correctie heeft gepubliceerd.
+ De SQL-patch moest voor hun commit met de hand opnieuw worden gemaakt. Elk bedrijf dat op 14 blijft, hangt af van iemand die de correcties aanpast.
+
+**De officiële status.** 
+Versie 16.0 en de voorgaande maken geen deel meer uit van de versies die Odoo onderhoudt.
+ De volgende meldingen zullen hetzelfde pad volgen, of helemaal geen pad.
+
+De kost van een migratie is te becijferen. Die van een blootgestelde klantendatabase ook, maar pas achteraf.
+
+## De vraag aan uw dienstverlener
+
+Stel ze schriftelijk, met deze vier onderdelen:
+
+1. **Wie past de beveiligingspatches toe op mijn server?** U, wij of niemand?
+2. **Wanneer?** Binnen welke termijn na een melding van Odoo? Een dag, een week, bij de volgende onderhoudscyclus?
+3. **Hebt u de melding van 23 november toegepast?** Vraag naar de datum, de versie en het bewijs (revisie of builddatum).
+4. **Hebt u gezocht naar sporen van misbruik?** En wat hebt u gevonden?
+
+Een dienstverlener die antwoordt "het draait" zonder datum, geeft geen antwoord. Als uw Odoo bij een derde wordt gehost, 
+eis dan een schriftelijke bevestiging van de hostingpartij.
+
+Een organisatorisch punt: voorzie vóór elke patch 
+een terugvalmogelijkheid. Maak een back-up van de database en de filestore, en noteer de huidige revisie.
+ 
+Test bij modules op maat eerst op een kopie in een testomgeving.
+
+## Wat u deze week kunt beslissen
+
+- **Odoo Online of Odoo.sh up-to-date:** niets te doen, noteer de datum van de controle.
+- **Zelfgehoste versie 17 tot 20:** code bijwerken en herstarten, vandaag nog.
+- **Versie 16 of ouder:** nu de patch uit de melding toepassen, daarna een gedateerd migratieplan opstellen. De patch lost de urgentie op, niet het onderliggende probleem.
+
+Bij Agitech maakt de opvolging van de meldingen van Odoo deel uit van het hosting- en monitoringwerk. Wilt u weten hoe het met uw instance gesteld is? Het aanbod [Hosting & Monitoring](/nl/hosting-monitoring/) omvat het toepassen van patches. Voor een database in versie 16 of ouder kunt u de [datamigratie](/nl/migration/) bekijken of [contact met ons opnemen](/nl/contact-us/).
