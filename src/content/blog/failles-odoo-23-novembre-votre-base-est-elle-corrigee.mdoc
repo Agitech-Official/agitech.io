@@ -1,0 +1,136 @@
+---
+title: "Failles Odoo 23 novembre : votre base est-elle corrigée ?"
+lang: "fr"
+publishedAt: "2026-12-15"
+category: "Odoo"
+excerpt: "Odoo a signalé des attaques sur des serveurs auto-hébergés. Contrôlez en 30 minutes si votre base est exposée, selon votre hébergement."
+---
+
+Le 23 novembre, Odoo a envoyé un avis de sécurité à ses clients Enterprise et à ses partenaires. 
+Il porte la référence ODOO-SA-2026-11-23.
+ Il couvre deux failles, CVE-2026-130028 et CVE-2026-130029.
+
+Le point qui doit vous faire réagir : Odoo dit avoir connaissance d'attaques réelles. 
+Elles visent des déploiements sur site, "including attacks carried out by automated adversarial AI agents".
+
+
+Trois semaines ont passé. La question n'est plus de savoir si l'avis existe, mais si votre base est corrigée.
+
+## Les deux failles en clair
+
+**CVE-2026-130028 : injection SQL.** 
+Elle touche Odoo 16.0 et les versions antérieures (CVSS 8,8). Un utilisateur connecté qui a un accès en lecture à un modèle concerné peut exécuter du SQL.
+ 
+Un compte portail ou un compte interne suffit.
+ Un compte portail, c'est potentiellement un client ou un fournisseur. 
+Ce SQL peut lire et modifier les données.
+
+
+**CVE-2026-130029 : XSS stocké.** 
+Elle touche toutes les versions jusqu'à Odoo 20.0 (CVSS 7,1).
+ 
+Elle passe par le nettoyeur HTML : Live Chat, forum, chatter, emails entrants. Si le Live Chat est activé, l'attaquant n'a pas besoin de compte.
+ 
+Un script s'exécute dans le navigateur d'un autre utilisateur dès que le contenu piégé s'affiche.
+
+
+Les deux failles concernent Community et Enterprise.
+
+Une réserve : les sources publiques divergent sur la borne basse de la première faille. Certaines parlent de 16.0 et antérieures, d'autres de 13.0 à 16.0. Seul l'avis complet fait foi. Il est réservé aux abonnés Enterprise et aux partenaires.
+
+## Le contrôle en 30 minutes
+
+### Minutes 0 à 5 : où tourne votre Odoo ?
+
+Regardez l'adresse. Trois cas :
+
+- **Odoo Online.** Une adresse en .odoo.com.
+- **Odoo.sh.** Une adresse en .odoo.sh.
+- **Un serveur à vous ou chez un prestataire.** Tout le reste : machine interne, VPS, Docker, hébergeur tiers.
+
+### Minutes 5 à 10 : Odoo Online et Odoo.sh
+
+
+Odoo Online et Odoo.sh sont déjà corrigés.
+ Une seule vérification sur Odoo.sh. 
+Si vous avez figé une révision, passez à la dernière révision officielle.
+ 
+Vérifiez aussi que la branche de production a été reconstruite avec une révision postérieure au 23 novembre.
+
+
+Si vous êtes sur Odoo Online, il n'y a rien à faire de votre côté.
+
+### Minutes 10 à 25 : serveur auto-hébergé
+
+C'est le cas où vous êtes exposé. Trois informations à rassembler : la version exacte, la date de la dernière mise à jour du code, et la présence du patch.
+
+**Version 17 à 20.** L'injection SQL ne vous concerne pas. 
+Mais la faille XSS, oui.
+ Il faut un code récent, puis un redémarrage. 
+Pour Odoo 18, le correctif est dans les builds à partir du 21 novembre 2026.
+ Attention à Docker. 
+Le correctif a mis quelques jours à arriver dans l'image Docker officielle, que beaucoup d'installations utilisent.
+ Une image tirée il y a un mois n'est donc pas forcément corrigée. Vérifiez sa date de création, puis recréez le conteneur.
+
+**Version 16.** Il faut deux choses. 
+La dernière révision publique de la 16.0 corrige le XSS. Le correctif SQL vient ensuite, par le patch de l'avis.
+
+
+**Version 15 ou plus ancienne.** Il faut le patch de l'avis pour l'injection SQL. Pour le XSS, 
+il n'y a pas de correctif : la parade consiste à faire tourner lxml avec libxml2 2.10.0 ou plus récent.
+ Vérifiez la version réellement chargée, pas celle indiquée sur le papier.
+
+Pour une version antérieure à la 13, un outil communautaire indique 
+qu'il n'existe aucun correctif pour aucune des deux failles : isoler et migrer.
+ Prenez cette information comme un signal à confirmer avec l'avis complet.
+
+### Minutes 25 à 30 : cherchez des traces
+
+Un serveur corrigé aujourd'hui peut avoir été attaqué hier. Faites relire les journaux d'accès depuis le 23 novembre. 
+L'avis liste des indicateurs, et des outils communautaires existent pour les chercher dans les logs.
+ Si vous trouvez quelque chose, traitez-le comme un incident : changement des mots de passe, revue des comptes portail, vérification des données.
+
+## Pourquoi une version 16 devient un risque
+
+Un ancien Odoo n'est pas seulement en retard sur les fonctions. Il sort du circuit normal de correction. Trois raisons concrètes.
+
+**Le correctif n'arrive plus par la mise à jour.** 
+Pour la 16.0 et les versions plus anciennes, le correctif SQL se trouve dans un patch de l'avis complet, pas dans un nouvel installateur public. Un simple git pull ou une mise à jour de paquet ne suffit pas.
+ Si personne ne lit l'avis, personne ne patche.
+
+**La couverture est partielle.** Pour la version 14, 
+les développeurs d'un fork communautaire notent qu'Odoo n'a publié aucun correctif XSS.
+ Le patch SQL a dû être refait à la main pour leur commit. Chaque entreprise qui reste en 14 dépend de quelqu'un qui adapte les correctifs.
+
+**Le statut officiel.** 
+La version 16.0 et les précédentes ne font plus partie des versions maintenues par Odoo.
+ Les prochains avis suivront le même chemin, ou pas de chemin du tout.
+
+Le coût d'une migration se chiffre. Celui d'une base client exposée aussi, mais après coup.
+
+## La question à poser à votre prestataire
+
+Posez-la par écrit, avec ces quatre volets :
+
+1. **Qui applique les correctifs de sécurité sur mon serveur ?** Vous, nous, ou personne ?
+2. **Quand ?** Dans quel délai après un avis d'Odoo ? Un jour, une semaine, au prochain cycle de maintenance ?
+3. **Avez-vous appliqué l'avis du 23 novembre ?** Demandez la date, la version et la preuve (révision ou date de build).
+4. **Avez-vous cherché des traces d'exploitation ?** Et qu'avez-vous trouvé ?
+
+Un prestataire qui répond "ça tourne" sans date ne répond pas. Si votre Odoo est hébergé chez un tiers, 
+exigez une confirmation écrite de l'hébergeur.
+
+
+Un point d'organisation : avant tout patch, 
+prévoyez un retour en arrière. Sauvegardez la base et le filestore, et notez la révision actuelle.
+ 
+Avec des modules sur mesure, testez d'abord sur une copie de préproduction.
+
+
+## Ce que vous pouvez décider cette semaine
+
+- **Odoo Online ou Odoo.sh à jour :** rien à faire, notez la date de vérification.
+- **Version 17 à 20 auto-hébergée :** mise à jour du code et redémarrage, aujourd'hui.
+- **Version 16 ou plus ancienne :** patch de l'avis maintenant, puis un plan de migration daté. Le patch règle l'urgence, pas le problème de fond.
+
+Chez Agitech, le suivi des avis d'Odoo fait partie du travail d'hébergement et de monitoring. Si vous voulez savoir où en est votre instance, l'offre [Hosting & Monitoring](/hosting-monitoring/) couvre l'application des correctifs. Pour une base en version 16 ou plus ancienne, regardez la [migration de données](/migration/) ou [contactez-nous](/contact-us/).
