@@ -1,0 +1,88 @@
+---
+title: "Odoo 23 November flaws: has your database been patched?"
+lang: "en"
+publishedAt: "2026-12-15"
+category: "Odoo"
+excerpt: "Odoo has reported attacks on self-hosted servers. Check in 30 minutes whether your database is exposed, depending on your hosting."
+---
+
+On 23 November, Odoo sent a security advisory to its Enterprise customers and its partners. It carries the reference ODOO-SA-2026-11-23. It covers two flaws, CVE-2026-130028 and CVE-2026-130029.
+
+The point that should prompt you to act: Odoo says it is aware of real attacks. They target on-premise deployments, "including attacks carried out by automated adversarial AI agents".
+
+Three weeks have passed. The question is no longer whether the advisory exists, but whether your database has been patched.
+
+## The two flaws in plain terms
+
+**CVE-2026-130028: SQL injection.** It affects Odoo 16.0 and earlier versions (CVSS 8.8). A logged-in user with read access to an affected model can run SQL. A portal account or an internal account is enough. A portal account could well belong to a customer or a supplier. This SQL can read and modify data.
+
+**CVE-2026-130029: stored XSS.** It affects all versions up to Odoo 20.0 (CVSS 7.1). It goes through the HTML sanitiser: Live Chat, forum, chatter, incoming emails. If Live Chat is enabled, the attacker does not need an account. A script runs in another user's browser as soon as the booby-trapped content is displayed.
+
+Both flaws affect Community and Enterprise.
+
+One caveat: public sources disagree on the lower bound of the first flaw. Some say 16.0 and earlier, others say 13.0 to 16.0. Only the full advisory is authoritative, and it is restricted to Enterprise subscribers and partners.
+
+## The 30-minute check
+
+### Minutes 0 to 5: where is your Odoo running?
+
+Look at the address. There are three cases:
+
+- **Odoo Online.** An address ending in .odoo.com.
+- **Odoo.sh.** An address ending in .odoo.sh.
+- **Your own server, or one run by a provider.** Everything else: in-house machine, VPS, Docker, third-party host.
+
+### Minutes 5 to 10: Odoo Online and Odoo.sh
+
+Odoo Online and Odoo.sh are already patched. There is just one check to make on Odoo.sh. If you pinned a revision, move to the latest official revision. Also check that the production branch has been rebuilt with a revision dated after 23 November.
+
+If you are on Odoo Online, there is nothing for you to do.
+
+### Minutes 10 to 25: self-hosted server
+
+This is the case where you are exposed. There are three pieces of information to gather: the exact version, the date of the last code update, and whether the patch is present.
+
+**Version 17 to 20.** The SQL injection does not affect you. The XSS flaw does. You need up-to-date code, then a restart. For Odoo 18, the fix is in builds from 21 November 2026 onwards. Beware of Docker. The fix took a few days to reach the official Docker image, which many installations use. An image pulled a month ago is therefore not necessarily patched. Check its creation date, then recreate the container.
+
+**Version 16.** You need two things. The latest public revision of 16.0 fixes the XSS. The SQL fix comes separately, through the advisory's patch.
+
+**Version 15 or older.** You need the advisory's patch for the SQL injection. For the XSS, there is no fix: the workaround is to run lxml with libxml2 2.10.0 or newer. Check the version actually loaded, not the one stated on paper.
+
+For versions older than 13, a community tool indicates that no fix exists for either flaw: isolate and migrate. Treat this as a signal to be confirmed against the full advisory.
+
+### Minutes 25 to 30: look for traces
+
+A server patched today may have been attacked yesterday. Have the access logs reviewed from 23 November onwards. The advisory lists indicators, and community tools exist to search for them in the logs. If you find anything, treat it as an incident: change passwords, review portal accounts, verify the data.
+
+## Why a version 16 is becoming a risk
+
+An old Odoo is not just behind on features. It falls out of the normal patching process. There are three concrete reasons.
+
+**The fix no longer arrives through updates.** For 16.0 and older versions, the SQL fix is in a patch from the full advisory, not in a new public installer. A simple git pull or a package update is not enough. If nobody reads the advisory, nobody patches.
+
+**Coverage is partial.** For version 14, the developers of a community fork note that Odoo has published no XSS fix. The SQL patch had to be redone by hand for their commit. Every company that stays on 14 depends on someone adapting the fixes.
+
+**The official status.** Version 16.0 and earlier are no longer among the versions maintained by Odoo. Future advisories will follow the same path, or no path at all.
+
+The cost of a migration can be calculated. So can the cost of an exposed customer database, but only after the fact.
+
+## The question to put to your service provider
+
+Put it in writing, covering these four points:
+
+1. **Who applies security patches to my server?** You, us, or nobody?
+2. **When?** Within what timeframe after an Odoo advisory? One day, one week, at the next maintenance cycle?
+3. **Have you applied the 23 November advisory?** Ask for the date, the version and proof (revision or build date).
+4. **Have you looked for traces of exploitation?** And what did you find?
+
+A provider who answers "it's running" without a date has not answered. If your Odoo is hosted by a third party, demand written confirmation from the host.
+
+A point on organisation: before any patch, plan for a rollback. Back up the database and the filestore, and note the current revision. If you have custom modules, test on a pre-production copy first.
+
+## What you can decide this week
+
+- **Odoo Online or Odoo.sh up to date:** nothing to do, just note the date of verification.
+- **Self-hosted version 17 to 20:** update the code and restart, today.
+- **Version 16 or older:** apply the advisory's patch now, then draw up a dated migration plan. The patch deals with the urgent issue, not the underlying problem.
+
+At Agitech, tracking Odoo advisories is part of our hosting and monitoring work. If you want to know where your instance stands, the [Hosting & Monitoring](/en/hosting-monitoring/) offer covers the application of patches. For a database on version 16 or older, take a look at [data migration](/en/migration/) or [contact us](/en/contact-us/).
