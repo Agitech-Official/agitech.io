@@ -1,0 +1,129 @@
+---
+title: "Upgrade naar Odoo 20: gratis of op uw kosten?"
+lang: "nl"
+publishedAt: "2026-12-16"
+category: "Odoo"
+excerpt: "Odoo migreert standaard en Studio gratis, uw maatwerkmodules niet. Lees deze tabel vóór u tekent, met richtbudgetten per situatie."
+---
+
+Met Odoo Enterprise 
+is de upgrade van de database gratis, inclusief hulp bij de correcties
+. Wat niet gratis is, is alles wat u aan de database hebt toegevoegd. Een database met maatwerkcode kan niet worden geüpgraded zolang die code niet bestaat voor de doelversie.
+
+Voor u een migratieofferte tekent, moet u dus weten wie wat betaalt. Hieronder vindt u de verdeling, gevolgd door richtbudgetten.
+
+## Wie doet wat: de tabel
+
+De dienstverlening van Odoo dekt 
+de standaardapplicaties, de Studio-aanpassingen (zolang Studio geïnstalleerd blijft en het abonnement actief is) en de ontwikkelingen onder een onderhoudscontract voor aanpassingen
+. De rest wordt als volgt verdeeld.
+
+| Inbegrepen bij Enterprise | Ten laste van u | Te begroten |
+|---|---|---|
+| **Standaardapplicaties**: conversie van de database en hulp bij het corrigeren van afwijkingen | Acceptatietest op de testkopie, scherm per scherm | Over het algemeen niets |
+| **Studio**: velden, weergaven, automatiseringen, zolang Studio geïnstalleerd is en het abonnement actief | Het resultaat nakijken op de kopie, in het bijzonder de rapporten | Niets, tenzij u Studio-logica naar code verplaatst: 
+dan wordt het een maatwerkmodule, buiten de dienstverlening van Odoo
+ |
+| **Maatwerkmodules** (intern team of dienstverlener): enkel als ze onder een onderhoudscontract voor aanpassingen vallen | Het onderhoudscontract, of de portering zelf. 
+Zonder portering blokkeren ze de upgrade
+ | De portering van elke module naar versie 20, inclusief de bijhorende bestanden met toegangsrechten |
+| **Modules van derden** (App Store, OCA): enkel als de uitgever ze onderhoudt | Nagaan of er een versie 20 bestaat voor u gaat plannen | Portering of vervanging als die er niet is |
+| **Connectoren en externe automatiseringen**: 
+het risico zit vooral in het delta: maatwerkmodules, integraties, velden buiten het standaardschema
+ | De cron-scripts en de Make- of Zapier-automatiseringen inventariseren | Aanpassing en test van elke gegevensstroom |
+| **Gegevens**: enkel technische conversie | Het opschonen van de gegevens en instellingen | Het opschonen, als u het uitbesteedt |
+| **Opleiding, hosting, editie**: 
+niet gedekt: opleiding, wijziging van editie of van hosting
+ | De opleiding van de gebruikers voor de nieuwe schermen | Een wijziging van hosting, als die aan het project gekoppeld is |
+
+Nog iets: 
+overstappen van Community naar Enterprise is geen versie-upgrade in de zin van Odoo
+. Die overstap wordt apart begroot.
+
+## Waarom Odoo 20 zwaar doorweegt op maatwerkmodules
+
+
+Odoo 20 is uitgebracht op 24 september 2026
+. Voor maatwerkcode betreft de zwaarste wijziging de beveiliging. 
+ir.model.access en ir.rule bestaan niet meer. Eén enkel model, ir.access, vervangt ze.
+
+
+Concreet:
+
+- 
+Een module die het oude rechtenbestand of een ir.rule-record behoudt, mislukt bij de installatie.
+
+- De toegangsregels per record zitten nu in hetzelfde bestand als de rechten per model. 
+Een oude ir.rule wordt een regel met een domein.
+
+- Een door Odoo aangeleverd script converteert de oude bestanden. 
+U moet de geconverteerde rechten en hun domeinen alsnog nalezen.
+
+
+De valkuil merkt u pas bij gebruik, niet bij de installatie. 
+Toegekende rechten worden opgeteld, beperkingen stapelen zich op, en een regel zonder groep beperkt de toegang. Een model met enkel regels zonder groep geeft aan niemand toegang.
+ Een module kan dus perfect installeren en toch onbruikbaar blijven. Alleen een acceptatietest met echte gebruikersprofielen brengt dat aan het licht.
+
+Andere wijzigingen raken de connectoren. Een technische gids merkt bijvoorbeeld op dat 
+het package odoo.osv verdwenen is
+, waardoor elke module die het importeert niet meer laadt. Dezelfde gids meldt ook dat 
+base_vat en base_iban verdwenen zijn
+, omdat hun functies naar de kern zijn verhuisd. Een module die ervan afhangt, is niet meer installeerbaar. Voor hosting buiten Odoo.sh 
+vraagt Odoo 20 minimaal Python 3.12 en PostgreSQL 16
+.
+
+## Richtbudgetten, geval per geval
+
+Deze cijfers komen van Franse dienstverleners en zijn in 2026 gepubliceerd, niet van Agitech. Ze geven een grootteorde, geen offerte. Exclusief licenties.
+
+| Geval | Grootteorde | Bron |
+|---|---|---|
+| Audit voor u zich engageert (1 tot 3 dagen) | 
+€ 700 tot € 3.300 excl. btw
+ | Krafter |
+| Database dicht bij de standaard, tot 20 gebruikers | 
+ongeveer € 2.000 tot € 5.000
+ | Drakkar |
+| Beperkte scope | 
+€ 2.000 tot € 8.000
+ | Jaikin |
+| Volledige database | 
+€ 8.000 tot € 25.000
+ of 
+€ 8.000 tot € 30.000 excl. btw
+ | Jaikin, Krafter |
+| Maatwerkmodules en integraties van derden | 
+€ 10.000 tot € 20.000
+ | Drakkar |
+| Meer dan 20 maatwerkmodules | 
+ongeveer € 55.000 en twee tot drie maanden werk
+ | Drakkar |
+
+De verschillen zijn groot omdat de prijs de code volgt, niet het team. 
+De kostprijs van een migratie is evenredig met de hoeveelheid maatwerk, niet met het aantal gebruikers.
+ Nog een richtpunt: een maatwerkmodule moet voor elke versie worden aangepast, 
+vaak tegen een kostprijs die vergelijkbaar is met die van de initiële ontwikkeling
+.
+
+Het budget houdt niet op bij de migratie. Een dienstverlener raamt het onderhoud van de code op 
+8 tot 12 % van het ontwikkelbudget per jaar
+. Een onderhoudscontract voor aanpassingen bij Odoo is de andere weg. Vergelijk beide voor u kiest.
+
+## Na te gaan voor u tekent
+
+1. **De inventaris.** Vraag de lijst van maatwerkmodules, modules van derden en connectoren, met hun auteur. Zonder inventaris is de offerte een brede vork.
+2. **Het doel 20.0.** Een draad op het Odoo-forum van ongeveer twee maanden geleden vermeldde dat 
+de weg naar versie 20 stapsgewijs openging, met als doel eind december of januari
+. Andere gidsen beschrijven de procedure als beschikbaar. Controleer in uw Odoo.sh-project of op upgrade.odoo.com of 20.0 wordt aangeboden voor uw hosting.
+3. **De parallelle planning.** Odoo raadt aan om de geüpgradede testdatabase aan te vragen terwijl de code wordt geport. De portering bepaalt de datum van de overschakeling, niet Odoo.
+4. **De acceptatietest van de rechten.** Voorzie een test per gebruikersprofiel op elke maatwerkmodule. Neem die op in de offerte.
+5. **De eigenaars van de code.** Als een vorige dienstverlener uw modules in handen heeft, regel dan de toegang tot de code voor u over migratie praat.
+6. **De tijdsfactor.** 
+Odoo 17 is in september 2026 uit de standaardondersteuning gegaan
+. Een database die nog op 17 draait, blijft migreerbaar, maar hoe langer u wacht, hoe groter de kloof tussen de versies wordt.
+
+## Samengevat
+
+De standaard en Studio zitten in het abonnement. Maatwerkmodules, connectoren, het opschonen van gegevens en de opleiding komen op uw factuur. Odoo 20 voegt daar de herwerking van de rechtenbestanden van elke module aan toe. Eis een begrote inventaris, module per module, geen globaal forfait.
+
+Wenst u die raming voor uw database? Ons team [Datamigratie](/nl/migration/) kan vertrekken van een inventaris van uw modules. Voor de portering en de acceptatietest van de maatwerkcode kunt u ook onze [ontwikkeling tegen vaste prijs met AI-ondersteuning](/nl/developpement-odoo-forfait/) raadplegen.
