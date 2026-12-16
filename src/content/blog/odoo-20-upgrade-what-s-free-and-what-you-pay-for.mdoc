@@ -1,0 +1,129 @@
+---
+title: "Odoo 20 upgrade: what's free and what you pay for"
+lang: "en"
+publishedAt: "2026-12-16"
+category: "Odoo"
+excerpt: "Odoo upgrades standard apps and Studio for free. Your custom modules, no. Read this table before signing, with benchmark budgets."
+---
+
+With Odoo Enterprise, 
+the database upgrade is free, including help with fixes
+. What is not free is everything you have added to the database. A database with custom code cannot be upgraded until that code exists for the target version.
+
+Before signing a migration quote, you therefore need to know who pays for what. Here is the split, followed by benchmark budgets.
+
+## Who does what: the table
+
+Odoo's service covers 
+standard applications, Studio customisations (as long as Studio remains installed and the subscription is active) and developments covered by a customisation maintenance contract
+. The rest is divided as follows.
+
+| Included with Enterprise | At your expense | To be costed |
+|---|---|---|
+| **Standard applications**: database conversion and help fixing discrepancies | Acceptance testing on the test copy, screen by screen | Usually nothing |
+| **Studio**: fields, views, automations, as long as Studio is installed and the subscription is active | Checking the result on the copy, especially reports | Nothing, unless you move Studio logic into code: 
+it then becomes a custom module, outside Odoo's service
+ |
+| **Custom modules** (in-house team or provider): only if they are covered by a customisation maintenance contract | The maintenance contract, or the porting itself. 
+Without porting, they block the upgrade
+ | Porting each module to version 20, including its access rights files |
+| **Third-party modules** (App Store, OCA): only if the publisher maintains them | Checking that a version 20 exists before planning | Porting or replacement if it does not exist |
+| **External connectors and automations**: 
+the risk is concentrated in the delta: custom modules, integrations, fields outside the standard schema
+ | Listing the cron scripts and the Make or Zapier automations | Adapting and testing each flow |
+| **Data**: technical conversion only | Cleaning up data and settings | The clean-up, if you delegate it |
+| **Training, hosting, edition**: 
+not covered: training, change of edition or hosting
+ | Training users on the new screens | A change of hosting, if it is tied to the project |
+
+One more point: 
+moving from Community to Enterprise is not a version upgrade in Odoo's sense
+. That move is costed separately.
+
+## Why Odoo 20 weighs on custom modules
+
+
+Odoo 20 was released on 24 September 2026
+. For custom code, the heaviest change concerns security. 
+ir.model.access and ir.rule no longer exist. A single model, ir.access, replaces them.
+
+
+In practice:
+
+- 
+A module that keeps the old access rights file, or an ir.rule record, fails at installation.
+
+- Record-level access rules move into the same file as model-level rights. 
+An old ir.rule becomes a line with a domain.
+
+- A script supplied by Odoo converts the old files. 
+You still need to review the converted rights and their domains.
+
+
+The trap shows up in use, not at installation. 
+Granted rights add up, restrictions accumulate, and a line without a group restricts access. A model that has only lines without a group opens access to nobody.
+ A module can therefore install and still be unusable. Only acceptance testing with real user profiles will detect it.
+
+Other changes affect connectors. One technical guide notes, for example, that 
+the odoo.osv package has disappeared
+, which prevents any module that imports it from loading. It also points out that 
+base_vat and base_iban have disappeared
+, their functions having moved into the core. A module that depends on them can no longer be installed. For hosting outside Odoo.sh, 
+Odoo 20 requires Python 3.12 and PostgreSQL 16 at minimum
+.
+
+## Benchmark budgets, case by case
+
+These figures come from French providers and were published in 2026; they are not Agitech's. They give an order of magnitude, not a quote. Excluding licences.
+
+| Case | Order of magnitude | Source |
+|---|---|---|
+| Audit before committing (1 to 3 days) | 
+€700 to €3,300 excl. VAT
+ | Krafter |
+| Database close to standard, up to 20 users | 
+around €2,000 to €5,000
+ | Drakkar |
+| Limited scope | 
+€2,000 to €8,000
+ | Jaikin |
+| Full database | 
+€8,000 to €25,000
+ or 
+€8,000 to €30,000 excl. VAT
+ | Jaikin, Krafter |
+| Custom modules and third-party integrations | 
+€10,000 to €20,000
+ | Drakkar |
+| More than 20 custom modules | 
+around €55,000 and two to three months of work
+ | Drakkar |
+
+The ranges are wide because the price follows the code, not the team. 
+The cost of a migration is proportional to the volume of custom work, not to the number of users.
+ Another benchmark: a custom module has to be adapted for each version, 
+often at a cost comparable to its initial development
+.
+
+The budget does not end with the migration. One provider estimates the upkeep of the code at 
+8 to 12% of the development budget per year
+. A customisation maintenance contract with Odoo is the other route. Compare the two before choosing.
+
+## What to check before signing
+
+1. **The inventory.** Ask for the list of custom modules, third-party modules and connectors, with their authors. Without an inventory, the quote is a wide range.
+2. **The 20.0 target.** An Odoo forum thread from about two months ago indicated that 
+the route to 20 was opening in stages, with a target of late December or January
+. Other guides describe the procedure as available. Check on your Odoo.sh project or on upgrade.odoo.com that 20.0 is offered for your hosting.
+3. **A parallel schedule.** Odoo recommends requesting the upgraded test database while the code is being ported. The porting sets the go-live date, not Odoo.
+4. **Access rights testing.** Plan a test per user profile on each custom module. Include it in the quote.
+5. **Code ownership.** If a former provider holds your modules, sort out access to the code before talking about migration.
+6. **The time factor.** 
+Odoo 17 left standard support in September 2026
+. A database still on 17 can be migrated, but the longer you wait, the bigger the version gap to catch up on.
+
+## In summary
+
+Standard apps and Studio are in the subscription. Custom modules, connectors, data clean-up and training are on your bill. Odoo 20 adds to that bill the rework of each module's access rights files. Insist on a costed inventory, module by module, not a global fixed price.
+
+If you would like this costing for your database, our [Data migration](/en/migration/) team can start from an inventory of your modules. For porting and testing custom code, see also our [AI-assisted fixed-price development](/en/developpement-odoo-forfait/).
