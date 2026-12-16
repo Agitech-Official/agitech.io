@@ -1,0 +1,129 @@
+---
+title: "Montée de version Odoo 20 : gratuit ou à votre charge ?"
+lang: "fr"
+publishedAt: "2026-12-16"
+category: "Odoo"
+excerpt: "Odoo migre gratuitement le standard et Studio. Vos modules maison, non. Voici le tableau à lire avant de signer, avec des budgets repères."
+---
+
+Avec Odoo Enterprise, 
+la mise à niveau de la base est gratuite, aide aux corrections comprise
+. Ce qui n'est pas gratuit, c'est tout ce que vous avez ajouté à la base. Une base avec du code maison ne peut pas être mise à niveau tant que ce code n'existe pas pour la version cible.
+
+Avant de signer un devis de migration, il faut donc savoir qui paie quoi. Voici le partage, puis des budgets repères.
+
+## Qui fait quoi : le tableau
+
+Le service d'Odoo couvre 
+les applications standard, les personnalisations Studio (tant que Studio reste installé et l'abonnement actif) et les développements sous contrat de maintenance des personnalisations
+. Le reste se répartit ainsi.
+
+| Inclus avec Enterprise | À votre charge | À chiffrer |
+|---|---|---|
+| **Applications standard** : conversion de la base et aide pour corriger les écarts | Recette sur la copie de test, écran par écran | Rien en général |
+| **Studio** : champs, vues, automatisations, tant que Studio est installé et l'abonnement actif | Vérifier le résultat sur la copie, en particulier les rapports | Rien, sauf si vous déplacez de la logique Studio vers du code : 
+cela devient un module maison, hors service d'Odoo
+ |
+| **Modules maison** (équipe interne ou prestataire) : seulement s'ils sont sous contrat de maintenance des personnalisations | Le contrat de maintenance, ou le portage lui-même. 
+Sans portage, ils bloquent la mise à niveau
+ | Le portage de chaque module vers la version 20, y compris ses fichiers de droits |
+| **Modules tiers** (App Store, OCA) : seulement si l'éditeur les maintient | Vérifier qu'une version 20 existe avant de planifier | Portage ou remplacement si elle n'existe pas |
+| **Connecteurs et automatisations externes** : 
+le risque se concentre sur le delta : modules maison, intégrations, champs hors schéma standard
+ | Lister les scripts cron et les automatisations Make ou Zapier | Adaptation et test de chaque flux |
+| **Données** : conversion technique uniquement | Le nettoyage des données et des réglages | Le nettoyage, si vous le déléguez |
+| **Formation, hébergement, édition** : 
+non couverts : formation, changement d'édition ou d'hébergement
+ | La formation des utilisateurs aux nouveaux écrans | Un changement d'hébergement, s'il est lié au projet |
+
+Autre point : 
+passer de Community à Enterprise n'est pas une montée de version au sens d'Odoo
+. Ce passage se chiffre à part.
+
+## Pourquoi Odoo 20 pèse sur les modules maison
+
+
+Odoo 20 est sorti le 24 septembre 2026
+. Pour le code maison, le changement le plus lourd concerne la sécurité. 
+ir.model.access et ir.rule n'existent plus. Un seul modèle, ir.access, les remplace.
+
+
+Concrètement :
+
+- 
+Un module qui garde l'ancien fichier de droits, ou un enregistrement ir.rule, échoue à l'installation.
+
+- Les règles d'accès par enregistrement passent dans le même fichier que les droits par modèle. 
+Une ancienne ir.rule devient une ligne avec un domaine.
+
+- Un script fourni par Odoo convertit les anciens fichiers. 
+Il faut quand même relire les droits convertis et leurs domaines.
+
+
+Le piège se voit à l'usage, pas à l'installation. 
+Les droits accordés s'additionnent, les restrictions se cumulent, et une ligne sans groupe restreint l'accès. Un modèle qui n'a que des lignes sans groupe n'ouvre l'accès à personne.
+ Un module peut donc s'installer et rester inutilisable. Seule une recette avec de vrais profils d'utilisateurs le détecte.
+
+D'autres changements touchent les connecteurs. Un guide technique relève par exemple que 
+le package odoo.osv a disparu
+, ce qui empêche le chargement de tout module qui l'importe. Il signale aussi que 
+base_vat et base_iban ont disparu
+, leurs fonctions étant passées dans le noyau. Un module qui en dépend n'est plus installable. Pour un hébergement hors Odoo.sh, 
+Odoo 20 demande Python 3.12 et PostgreSQL 16 au minimum
+.
+
+## Les budgets repères, cas par cas
+
+Ces chiffres viennent de prestataires français publiés en 2026, pas d'Agitech. Ils donnent un ordre de grandeur, pas un devis. Hors licences.
+
+| Cas | Ordre de grandeur | Source |
+|---|---|---|
+| Audit avant de s'engager (1 à 3 jours) | 
+700 à 3 300 € HT
+ | Krafter |
+| Base proche du standard, jusqu'à 20 utilisateurs | 
+environ 2 000 à 5 000 €
+ | Drakkar |
+| Périmètre court | 
+2 000 à 8 000 €
+ | Jaikin |
+| Base complète | 
+8 000 à 25 000 €
+ ou 
+8 000 à 30 000 € HT
+ | Jaikin, Krafter |
+| Modules maison et intégrations tierces | 
+10 000 à 20 000 €
+ | Drakkar |
+| Plus de 20 modules maison | 
+environ 55 000 € et deux à trois mois de travail
+ | Drakkar |
+
+Les écarts sont grands parce que le prix suit le code, pas l'équipe. 
+Le coût d'une migration est proportionnel au volume de spécifique, pas au nombre d'utilisateurs.
+ Autre repère : un module maison doit être adapté à chaque version, 
+souvent pour un coût comparable à son développement initial
+.
+
+Le budget ne s'arrête pas à la migration. Un prestataire estime l'entretien du code à 
+8 à 12 % du budget de développement par an
+. Un contrat de maintenance des personnalisations côté Odoo est l'autre voie. Comparez les deux avant de choisir.
+
+## À vérifier avant de signer
+
+1. **L'inventaire.** Demandez la liste des modules maison, tiers et connecteurs, avec leur auteur. Sans inventaire, le devis est une fourchette large.
+2. **La cible 20.0.** Un fil du forum Odoo, d'il y a environ deux mois, indiquait que 
+la voie vers la 20 s'ouvrait par étapes, avec une cible fin décembre ou janvier
+. D'autres guides décrivent la procédure comme disponible. Vérifiez sur votre projet Odoo.sh ou sur upgrade.odoo.com que 20.0 est proposée pour votre hébergement.
+3. **Le calendrier en parallèle.** Odoo recommande de demander la base de test mise à niveau pendant que le code est porté. Le portage fixe la date de bascule, pas Odoo.
+4. **La recette des droits.** Prévoyez un test par profil utilisateur sur chaque module maison. Chiffrez-le dans le devis.
+5. **Les propriétaires du code.** Si un ancien prestataire détient vos modules, réglez l'accès au code avant de parler de migration.
+6. **Le facteur temps.** 
+Odoo 17 est sorti du support standard en septembre 2026
+. Une base encore en 17 reste migrable, mais plus vous attendez, plus l'écart de versions à rattraper grandit.
+
+## En résumé
+
+Le standard et Studio sont dans l'abonnement. Les modules maison, les connecteurs, le nettoyage et la formation sont sur votre facture. Odoo 20 ajoute à cette facture la reprise des fichiers de droits de chaque module. Exigez un inventaire chiffré module par module, pas un forfait global.
+
+Si vous voulez ce chiffrage pour votre base, notre équipe [Migration de données](/migration/) peut partir d'un inventaire de vos modules. Pour le portage et la recette du code maison, voyez aussi notre [développement au forfait assisté par IA](/developpement-odoo-forfait/).
