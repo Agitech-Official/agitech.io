@@ -1,0 +1,102 @@
+---
+title: "Migrating to Odoo: Go Live on 1 April or 1 July"
+lang: "en"
+publishedAt: "2026-12-18"
+category: "Odoo"
+excerpt: "Leaving WinBooks, Exact Online or Yuki for Odoo: switch on 1 April or 1 July, what to carry over, what to archive, and your accountant's role."
+---
+
+You are leaving WinBooks, Exact Online or Yuki for Odoo. At this stage you don't have to choose a tool, only a date. If you fix it in January, you keep time to prepare. Otherwise, you switch whenever the project happens to be ready, which is often the wrong moment.
+
+An accounting switchover follows the accounting calendar, not the IT project calendar.
+
+## The rule: never in the middle of a quarter
+
+The Odoo documentation is clear: the end of the financial year is the simplest option, because it reduces the data to transfer. A Belgian comparison published by Doo says the same thing in VAT terms: you migrate at the end of a VAT period or an annual closing, never mid-quarter.
+
+Quarters start on 1 January, April, July and October. Quarterly returns are reserved for companies with turnover below 2.5 million euros excluding VAT. Above that, you file monthly and can switch on the 1st of any month.
+
+1 January 2027 is too close: only a few working days remain to decide, configure and test. That leaves 1 April and 1 July.
+
+## 1 April or 1 July: how to decide
+
+**Choose 1 April if:**
+- your financial year starts on 1 April, or you can shift it;
+- you want to finish before the summer and the holidays;
+- your accountant is available in March and April.
+
+**Choose 1 July if:**
+- your financial year starts on 1 July;
+- the project also covers sales, purchasing or stock, and not just accounting;
+- you want two test cycles rather than one.
+
+One point to settle with your accountant: if your financial year follows the calendar year, switching mid-year has a consequence. The annual accounts will rely on two tools, or you will load the cumulative balances into Odoo, including the profit and loss accounts, as at the switchover date. It can be done. It must be decided before the switchover, not in December.
+
+## The schedule for a 1 April go-live
+
+- **January**: decision, accountant's agreement, choice of version. Odoo 20 was released on 24 September 2026. Odoo 19 remains supported until September 2028, according to the announced date. For a new project, we would rather target Odoo 20, unless a module you depend on is not ready. We confirm this during scoping.
+- **February**: configuration (chart of accounts, taxes, journals, fiscal positions) and a first full import on a copy.
+- **March**: second dry-run import on the end-of-February balance. User training. Bank connection and Peppol.
+- **1 April**: new invoices and payments go through Odoo.
+- **April**: the accountant closes the first quarter in the old tool. The Q1 VAT return is also filed from there, before the end of April (check the exact deadline on the FPS Finance calendar). You then load the final balance, reconcile it, and lock the period.
+
+For a 1 July go-live, shift everything by three months. The logic stays the same: the VAT for the quarter that is ending is closed in the old tool.
+
+## What we carry over
+
+Not much, but it has to be exact.
+
+- **The chart of accounts.** We build a mapping table between your old accounts and the Odoo ones before any import.
+- **The opening balance.** It goes through a dedicated miscellaneous operations journal. An Odoo forum guide recommends naming it after the old tool, for example WinBooks. Odoo provides an import template for this.
+- **Partners.** Customers and suppliers, with VAT number, addresses and bank details.
+- **Open items.** Every open customer and supplier invoice, with its original number and due date. The balance of the receivables account must equal open invoices minus open credit notes. The same applies to suppliers.
+- **Bank balances.** With bank synchronisation, Odoo retrieves the opening balance itself. On Odoo 20, recent guides specify that entries affecting a bank account must come from bank transactions. So do not load this balance as a manual entry. Confirm it on your test database.
+- **Stock and fixed assets**, if you manage them: their value must match the balance.
+
+The suspense accounts used during the import must be at zero at the end. The Odoo documentation asks you to check that they are cleared, then remove them from the reports.
+
+Before posting, have the accountant sign off the opening balance. Once it is validated, lock the period using Odoo's lock dates.
+
+## What we archive
+
+The detailed journals of past years do not need to be brought into Odoo. For correct accounting, you need the balances at the switchover date and the open invoices. The history remains readable outside Odoo.
+
+We therefore archive general ledgers, balances by financial year and supporting documents as exports (PDF and spreadsheet) stored in a secure space. Retention periods matter: since 1 January 2023, tax and VAT documents must be kept for ten years. The Code of Economic Law refers to seven years for accounting books. Keeping them for ten years covers both regimes.
+
+Before terminating the old tool, check the end-of-contract conditions and read-only access after shutdown. Exact Online, Yuki and WinBooks all allow you to export accounting data, partners and documents. Do the full export before the subscription ends, not after.
+
+## The accountant stays on their own tool: three options
+
+This is the real question, and it is settled before the date.
+
+**1. The accountant moves to Odoo.** This is the best situation. A single source of truth, no double entry. They need suitable access and half a day to get to grips with it.
+
+**2. The accountant stays on Exact, and Exact becomes the official accounting.** Odoo handles sales, stock and purchase invoices. Polynome describes this scenario: the accountant keeps their habits, and purchase invoices arrive via a connector from Exact. This is the hybrid option.
+
+**3. Odoo is the accounting, but the accountant receives it through exports.** They take the balance and journals into their own tool for the annual accounts. It works, but they gain little from it and may refuse.
+
+## Hybrid Exact + Odoo: yes, with three rules
+
+The hybrid option is legitimate. A comparison from a Belgian provider points out that you choose Exact when an external accountant already works in it.
+
+It holds up under three conditions:
+
+- **One invoice numbering source per flow.** If Odoo issues sales invoices, Exact does not re-enter them.
+- **One master for VAT.** The party that files the return is the one that holds the entries.
+- **One Peppol entry point.** Peppol has been mandatory for Belgian domestic B2B since January 2026. Both Exact and Odoo can send and receive it. Decide who receives purchase invoices, and check the procedure for changing access point.
+
+The hybrid suits a stage of one or two quarters. Keep it as a long-term solution only if your accountant will not move.
+
+## When not to migrate
+
+If your services company has three to ten people and its real problem is data entry, Yuki remains a very good choice, according to Doo. In that case, functionality does not justify the migration. You switch when accounting software becomes too limiting for sales, stock, projects or purchasing.
+
+## To do in January
+
+1. Fix the date: 1 April or 1 July.
+2. Obtain the accountant's written agreement on the chosen option.
+3. Request three exports: balance, open customer balances, open supplier balances.
+4. Check that these three exports agree with each other.
+5. List the contracts to terminate and their notice periods.
+
+To scope the data migration and the switchover date with us, see our [Data Migration](/en/migration/) page. If you want to see the Odoo project as a whole, the [Odoo Implementation](/en/odoo-erp/) page presents our approach.
