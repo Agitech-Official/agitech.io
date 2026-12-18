@@ -1,0 +1,102 @@
+---
+title: "Migrer vers Odoo : bascule au 1er avril ou 1er juillet"
+lang: "fr"
+publishedAt: "2026-12-18"
+category: "Odoo"
+excerpt: "Quitter WinBooks, Exact Online ou Yuki pour Odoo : bascule au 1er avril ou 1er juillet, ce qu'on reprend, ce qu'on archive, et le comptable."
+---
+
+Vous quittez WinBooks, Exact Online ou Yuki pour Odoo. Vous n'avez pas à choisir un outil à cette étape, seulement une date. Si vous la fixez en janvier, vous gardez le temps de préparer. Sinon, vous basculez quand le projet est prêt, donc souvent au mauvais moment.
+
+Une bascule comptable se cale sur le calendrier de la comptabilité, pas sur celui du projet informatique.
+
+## La règle : jamais au milieu d'un trimestre
+
+La documentation Odoo est claire : la fin de l'exercice est l'option la plus simple, parce qu'elle réduit les données à transférer. Un comparatif belge publié par Doo dit la même chose en termes de TVA : on migre à la fin d'une période TVA ou d'une clôture annuelle, jamais en plein trimestre.
+
+Les trimestres commencent les 1er janvier, avril, juillet et octobre. Les déclarations trimestrielles sont réservées aux entreprises sous 2,5 millions d'euros de chiffre d'affaires HTVA. Au-dessus, vous déclarez chaque mois et vous pouvez basculer au 1er de n'importe quel mois.
+
+Le 1er janvier 2027 est trop proche : il reste quelques jours ouvrables pour décider, paramétrer et tester. Restent le 1er avril et le 1er juillet.
+
+## 1er avril ou 1er juillet : comment trancher
+
+**Choisissez le 1er avril si :**
+- votre exercice commence le 1er avril, ou vous pouvez le décaler ;
+- vous voulez finir avant l'été et les congés ;
+- votre comptable est disponible en mars et en avril.
+
+**Choisissez le 1er juillet si :**
+- votre exercice commence le 1er juillet ;
+- le projet touche aussi les ventes, les achats ou le stock, et pas seulement la comptabilité ;
+- vous voulez deux cycles de tests plutôt qu'un.
+
+Un point à régler avec votre comptable : si votre exercice suit l'année civile, une bascule en cours d'exercice a une conséquence. Les comptes annuels s'appuieront sur deux outils, ou vous chargerez dans Odoo les soldes cumulés, y compris les comptes de résultat, à la date de bascule. C'est faisable. Cela se décide avant la bascule, pas en décembre.
+
+## Le rétroplanning pour un 1er avril
+
+- **Janvier** : décision, accord du comptable, choix de la version. Odoo 20 est sorti le 24 septembre 2026. Odoo 19 reste supporté jusqu'en septembre 2028, selon la date annoncée. Pour un nouveau projet, on cible plutôt Odoo 20, sauf si un module dont vous dépendez n'est pas prêt. On valide cela au cadrage.
+- **Février** : configuration (plan comptable, taxes, journaux, fiscal positions) et premier import complet sur une copie.
+- **Mars** : deuxième import à blanc sur le solde de fin février. Formation des utilisateurs. Raccordement bancaire et Peppol.
+- **1er avril** : les nouvelles factures et les paiements passent dans Odoo.
+- **Avril** : le comptable clôture le premier trimestre dans l'ancien outil. La déclaration TVA du T1 s'y dépose aussi, avant la fin avril (vérifiez l'échéance exacte sur le calendrier du SPF Finances). Vous chargez ensuite le solde définitif, vous le rapprochez, puis vous verrouillez.
+
+Pour un 1er juillet, décalez tout de trois mois. Gardez la même logique : la TVA du trimestre qui s'achève se clôture dans l'ancien outil.
+
+## Ce qu'on reprend
+
+Peu de choses, mais il faut qu'elles soient exactes.
+
+- **Le plan comptable.** On construit une table de correspondance entre vos anciens comptes et ceux d'Odoo avant tout import.
+- **La balance d'ouverture.** Elle passe par un journal d'opérations diverses dédié. Un guide du forum Odoo conseille de lui donner le nom de l'ancien outil, par exemple WinBooks. Odoo fournit un modèle d'import pour cela.
+- **Les tiers.** Clients et fournisseurs, avec numéro de TVA, adresses et coordonnées bancaires.
+- **Les encours.** Chaque facture client et fournisseur ouverte, avec son numéro d'origine et son échéance. Le solde du compte clients doit égaler les factures ouvertes moins les notes de crédit ouvertes. Idem pour les fournisseurs.
+- **Les soldes de banque.** Avec la synchronisation bancaire, Odoo récupère le solde de départ lui-même. Sur Odoo 20, des guides récents précisent que les écritures touchant un compte bancaire doivent venir de transactions bancaires. Ne chargez donc pas ce solde en écriture manuelle. Confirmez-le sur votre base de test.
+- **Le stock et les immobilisations**, si vous les gérez : leur valeur doit correspondre à la balance.
+
+Les comptes d'attente utilisés pendant l'import doivent être à zéro à la fin. La documentation Odoo demande de vérifier qu'ils sont soldés, puis de les sortir des rapports.
+
+Avant de poster, faites signer la balance d'ouverture par le comptable. Après sa validation, verrouillez la période avec les dates de verrouillage d'Odoo.
+
+## Ce qu'on archive
+
+Les journaux détaillés des années passées n'ont pas besoin d'entrer dans Odoo. Pour une comptabilité correcte, il faut les soldes à la date de bascule et les factures ouvertes. L'historique reste lisible en dehors d'Odoo.
+
+On archive donc les grands livres, les balances par exercice et les pièces, sous forme d'exports (PDF et tableur) rangés dans un espace sécurisé. La durée de conservation compte : depuis le 1er janvier 2023, les documents fiscaux et TVA se conservent dix ans. Le Code de droit économique parle de sept ans pour les livres comptables. Conserver dix ans couvre les deux régimes.
+
+Avant de résilier l'ancien outil, vérifiez les conditions de fin de contrat et l'accès en lecture après l'arrêt. Exact Online, Yuki et WinBooks permettent d'exporter les données comptables, les tiers et les documents. Faites l'export complet avant la fin de l'abonnement, pas après.
+
+## Le comptable reste sur son outil : trois options
+
+C'est la vraie question, et elle se règle avant la date.
+
+**1. Le comptable passe sur Odoo.** C'est la meilleure situation. Une seule source de vérité, pas de double saisie. Il lui faut un accès adapté et une demi-journée de prise en main.
+
+**2. Le comptable reste sur Exact, et Exact devient la comptabilité officielle.** Odoo gère ventes, stock et factures d'achat. Polynome décrit ce scénario : le comptable garde ses habitudes, les factures d'achat arrivent via un connecteur depuis Exact. C'est l'option hybride.
+
+**3. Odoo est la comptabilité, mais le comptable la reçoit par exports.** Il reprend la balance et les journaux dans son outil pour les comptes annuels. Cela marche, mais il y gagne peu et risque de refuser.
+
+## Hybride Exact + Odoo : oui, avec trois règles
+
+L'option hybride est légitime. Un comparatif d'un acteur belge rappelle qu'on choisit Exact quand un comptable externe y travaille déjà.
+
+Elle tient à trois conditions :
+
+- **Un seul numéroteur de factures par flux.** Si Odoo émet les ventes, Exact ne les ressaisit pas.
+- **Un seul maître pour la TVA.** Le tiers qui dépose la déclaration est celui qui tient les écritures.
+- **Un seul point d'entrée Peppol.** Peppol est obligatoire pour le B2B domestique belge depuis janvier 2026. Exact comme Odoo savent l'envoyer et le recevoir. Décidez qui reçoit les factures d'achat, et vérifiez la procédure de changement de point d'accès.
+
+L'hybride convient comme étape de un ou deux trimestres. Gardez-le comme solution durable seulement si votre comptable n'en bougera pas.
+
+## Quand ne pas migrer
+
+Si votre entreprise de services compte de trois à dix personnes et que son vrai souci est la saisie, Yuki reste un très bon choix, selon Doo. Dans ce cas, la fonctionnalité ne justifie pas la migration. On bascule quand la comptabilité devient trop à l'étroit pour les ventes, le stock, les projets ou les achats.
+
+## À faire en janvier
+
+1. Fixer la date : 1er avril ou 1er juillet.
+2. Obtenir l'accord écrit du comptable sur l'option retenue.
+3. Demander trois exports : balance, soldes clients ouverts, soldes fournisseurs ouverts.
+4. Vérifier que ces trois exports concordent entre eux.
+5. Lister les contrats à résilier et leurs préavis.
+
+Pour cadrer la migration des données et la date de bascule avec nous, consultez notre page [Migration de données](/migration/). Si vous voulez voir le projet Odoo dans son ensemble, la page [Implémentation Odoo](/odoo-erp/) présente notre approche.
