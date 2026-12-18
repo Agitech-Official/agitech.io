@@ -1,0 +1,102 @@
+---
+title: "Migreren naar Odoo: overstap op 1 april of 1 juli"
+lang: "nl"
+publishedAt: "2026-12-18"
+category: "Odoo"
+excerpt: "Van WinBooks, Exact Online of Yuki naar Odoo: overstap op 1 april of 1 juli, wat u overneemt, wat u archiveert en de rol van uw boekhouder."
+---
+
+U stapt van WinBooks, Exact Online of Yuki over naar Odoo. In deze fase hoeft u geen tool te kiezen, enkel een datum. Legt u die in januari vast, dan houdt u tijd om alles voor te bereiden. Zo niet, dan schakelt u over wanneer het project klaar is, en dat is vaak op het slechtste moment.
+
+Een boekhoudkundige overstap volgt de kalender van de boekhouding, niet die van het IT-project.
+
+## De regel: nooit midden in een kwartaal
+
+De Odoo-documentatie is duidelijk: het einde van het boekjaar is de eenvoudigste optie, omdat er dan minder gegevens moeten worden overgedragen. Een Belgische vergelijking van Doo zegt hetzelfde vanuit het oogpunt van de btw: u migreert op het einde van een btw-periode of een jaarafsluiting, nooit midden in een kwartaal.
+
+De kwartalen beginnen op 1 januari, 1 april, 1 juli en 1 oktober. Driemaandelijkse aangiftes zijn voorbehouden aan ondernemingen met een omzet onder 2,5 miljoen euro excl. btw. Daarboven doet u maandelijks aangifte en kunt u overstappen op de eerste dag van eender welke maand.
+
+1 januari 2027 is te dichtbij: er blijven nog enkele werkdagen over om te beslissen, te configureren en te testen. Blijven dus 1 april en 1 juli over.
+
+## 1 april of 1 juli: hoe kiest u?
+
+**Kies 1 april als:**
+- uw boekjaar op 1 april begint, of u het kunt verschuiven;
+- u voor de zomer en de vakantieperiode klaar wilt zijn;
+- uw boekhouder beschikbaar is in maart en april.
+
+**Kies 1 juli als:**
+- uw boekjaar op 1 juli begint;
+- het project ook de verkoop, de aankoop of de voorraad omvat, en niet enkel de boekhouding;
+- u liever twee testrondes hebt dan één.
+
+Een punt om met uw boekhouder af te stemmen: als uw boekjaar samenvalt met het kalenderjaar, heeft een overstap tijdens het boekjaar een gevolg. De jaarrekening zal dan op twee tools steunen, of u laadt in Odoo de gecumuleerde saldi, inclusief de resultatenrekeningen, op de datum van de overstap. Dat is haalbaar. Dit moet echter vóór de overstap beslist worden, niet in december.
+
+## De terugplanning voor 1 april
+
+- **Januari**: beslissing, akkoord van de boekhouder, keuze van de versie. Odoo 20 is uitgekomen op 24 september 2026. Odoo 19 wordt ondersteund tot september 2028, volgens de aangekondigde datum. Voor een nieuw project mikt u bij voorkeur op Odoo 20, tenzij een module waarvan u afhankelijk bent nog niet klaar is. Dat valideren we tijdens de afbakening van het project.
+- **Februari**: configuratie (rekeningschema, belastingen, dagboeken, fiscal positions) en een eerste volledige import op een kopie.
+- **Maart**: tweede proefimport op basis van het saldo einde februari. Opleiding van de gebruikers. Bankkoppeling en Peppol.
+- **1 april**: de nieuwe facturen en betalingen lopen via Odoo.
+- **April**: de boekhouder sluit het eerste kwartaal af in de oude tool. De btw-aangifte van Q1 wordt daar ook ingediend, vóór het einde van april (controleer de exacte deadline in de kalender van de FOD Financiën). Daarna laadt u het definitieve saldo, stemt u het af en vergrendelt u de periode.
+
+Voor een overstap op 1 juli schuift u alles drie maanden op. Hou dezelfde logica aan: de btw van het kwartaal dat eindigt, wordt afgesloten in de oude tool.
+
+## Wat u overneemt
+
+Weinig, maar het moet exact zijn.
+
+- **Het rekeningschema.** Vóór elke import maakt u een correspondentietabel tussen uw oude rekeningen en die van Odoo.
+- **De openingsbalans.** Die verloopt via een specifiek dagboek diverse bewerkingen. Een gids op het Odoo-forum raadt aan om dat dagboek te noemen naar de oude tool, bijvoorbeeld WinBooks. Odoo biedt hiervoor een importsjabloon aan.
+- **De relaties.** Klanten en leveranciers, met btw-nummer, adressen en bankgegevens.
+- **De openstaande posten.** Elke openstaande verkoop- en aankoopfactuur, met het oorspronkelijke nummer en de vervaldatum. Het saldo van de klantenrekening moet gelijk zijn aan de openstaande facturen min de openstaande kredietnota's. Hetzelfde geldt voor de leveranciers.
+- **De banksaldi.** Met de bankkoppeling haalt Odoo het beginsaldo zelf op. Recente gidsen voor Odoo 20 vermelden dat boekingen op een bankrekening afkomstig moeten zijn van banktransacties. Laad dit saldo dus niet in via een manuele boeking. Bevestig dit in uw testdatabase.
+- **De voorraad en de vaste activa**, als u die beheert: hun waarde moet overeenkomen met de balans.
+
+De tussenrekeningen die tijdens de import worden gebruikt, moeten op het einde op nul staan. De Odoo-documentatie vraagt om te controleren of ze afgepunt zijn en ze vervolgens uit de rapporten te halen.
+
+Laat de openingsbalans door de boekhouder ondertekenen voordat u ze boekt. Na zijn validatie vergrendelt u de periode met de vergrendeldata van Odoo.
+
+## Wat u archiveert
+
+De gedetailleerde dagboeken van voorbije jaren hoeven niet in Odoo te worden ingevoerd. Voor een correcte boekhouding zijn de saldi op de datum van de overstap en de openstaande facturen nodig. De historiek blijft leesbaar buiten Odoo.
+
+U archiveert dus de grootboeken, de balansen per boekjaar en de stukken in de vorm van exports (pdf en spreadsheet) die u in een beveiligde ruimte bewaart. De bewaartermijn is belangrijk: sinds 1 januari 2023 moeten fiscale en btw-documenten tien jaar worden bewaard. Het Wetboek van economisch recht spreekt van zeven jaar voor de boekhoudkundige stukken. Tien jaar bewaren dekt beide regelingen.
+
+Controleer vóór u de oude tool opzegt de voorwaarden bij einde contract en de leestoegang na de stopzetting. Met Exact Online, Yuki en WinBooks kunt u de boekhoudgegevens, de relaties en de documenten exporteren. Doe de volledige export vóór het einde van het abonnement, niet erna.
+
+## De boekhouder blijft op zijn tool: drie opties
+
+Dit is de echte vraag, en ze wordt vóór de datum geregeld.
+
+**1. De boekhouder stapt over op Odoo.** Dit is de beste situatie. Eén enkele bron van waarheid, geen dubbele ingave. Hij heeft een aangepaste toegang nodig en een halve dag om het systeem onder de knie te krijgen.
+
+**2. De boekhouder blijft op Exact, en Exact wordt de officiële boekhouding.** Odoo beheert verkoop, voorraad en aankoopfacturen. Polynome beschrijft dit scenario: de boekhouder behoudt zijn gewoontes en de aankoopfacturen komen via een connector vanuit Exact binnen. Dit is de hybride optie.
+
+**3. Odoo is de boekhouding, maar de boekhouder krijgt ze via exports.** Hij neemt de balans en de dagboeken over in zijn tool voor de jaarrekening. Dat werkt, maar hij heeft er weinig aan en kan weigeren.
+
+## Hybride Exact + Odoo: ja, met drie regels
+
+De hybride optie is legitiem. Een vergelijking van een Belgische speler herinnert eraan dat men voor Exact kiest wanneer een externe boekhouder er al mee werkt.
+
+Ze houdt stand onder drie voorwaarden:
+
+- **Eén enkele factuurnummering per stroom.** Als Odoo de verkoopfacturen uitgeeft, voert Exact ze niet opnieuw in.
+- **Eén enkele meester voor de btw.** Wie de aangifte indient, is ook degene die de boekingen bijhoudt.
+- **Eén enkel Peppol-toegangspunt.** Peppol is verplicht voor binnenlandse B2B in België sinds januari 2026. Zowel Exact als Odoo kunnen het verzenden en ontvangen. Beslis wie de aankoopfacturen ontvangt en controleer de procedure om van toegangspunt te veranderen.
+
+De hybride aanpak is geschikt als overgangsfase van een of twee kwartalen. Hou ze enkel aan als duurzame oplossing als uw boekhouder niet van tool zal veranderen.
+
+## Wanneer u beter niet migreert
+
+Als uw dienstverlenend bedrijf drie tot tien medewerkers telt en uw echte zorg de ingave van de boekingen is, blijft Yuki volgens Doo een uitstekende keuze. In dat geval rechtvaardigt de functionaliteit de migratie niet. U stapt over wanneer de boekhouding te krap wordt voor verkoop, voorraad, projecten of aankopen.
+
+## Te doen in januari
+
+1. De datum vastleggen: 1 april of 1 juli.
+2. Het schriftelijk akkoord van de boekhouder over de gekozen optie verkrijgen.
+3. Drie exports opvragen: balans, openstaande klantensaldi, openstaande leverancierssaldi.
+4. Controleren of die drie exports met elkaar overeenstemmen.
+5. De op te zeggen contracten en hun opzegtermijnen oplijsten.
+
+Om de gegevensmigratie en de overstapdatum samen met ons af te bakenen, raadpleegt u onze pagina [Gegevensmigratie](/nl/migration/). Wilt u het Odoo-project in zijn geheel bekijken, dan zet de pagina [Odoo-implementatie](/nl/odoo-erp/) onze aanpak uiteen.
