@@ -1,0 +1,133 @@
+---
+title: "EUDR 2026: link your lots to due diligence in Odoo"
+lang: "en"
+publishedAt: "2026-12-23"
+category: "Odoo"
+excerpt: "EUDR: confirm your role and deadline, then set up the lots, fields and checks in Odoo that let you retrieve your reference numbers."
+---
+
+The EU Deforestation Regulation (EUDR) arrives in a week. The practical question is simple. An inspector points to a lot in your warehouse: can you find the due diligence statement that covers it?
+
+## Are you affected?
+
+Seven commodities are covered: 
+cattle, cocoa, coffee, oil palm, rubber, soya and wood,
+along with some of their derived products. The list is set out in Annex I, 
+classified by customs code (Combined Nomenclature).
+So start from your codes, not from the trade names of your items.
+
+This list was revised in July 2026. Newcomers, such as soluble coffee, 
+have until 30 December 2027.
+Check the up-to-date version before classifying your products.
+
+In Belgium, 
+the FPS Public Health
+acts as the competent authority.
+
+## Importer or downstream operator?
+
+Your role is determined flow by flow. A single company may import its green coffee and buy its packaging from a European supplier.
+
+**You are an operator** if you are the first to place the product on the EU market, or if you export it. The importer is the classic case. The due diligence statement is your responsibility, as is the risk assessment that precedes it. At customs, 
+its reference number goes with code C716.
+Warn your customs agent: without a valid code and number, 
+the goods remain blocked.
+
+**You are downstream** if you process or resell products that are already covered. Since the December 2025 revision, 
+no new statement has to be submitted at this stage.
+You still have a record-keeping duty:
+
+- identify your suppliers and your business customers, 
+including their contact details;
+- note the statement reference numbers 
+when your supplier is itself an operator;
+- keep all of this 
+for at least five years.
+
+Companies larger than medium-sized have additional obligations. They must 
+register in the European information system.
+Where there is a substantiated concern, they must also 
+verify that due diligence has been carried out.
+
+The direct consequence: ask each relevant supplier what its role is. The answer determines whether you need to obtain a reference number.
+
+## 30 December 2026 or 30 June 2027?
+
+**30 December 2026** applies to large and medium-sized companies. **30 June 2027** is reserved for micro and small companies 
+that were already of that size on 31 December 2024.
+
+The exception concerns wood. If your product already fell under the former EU Timber Regulation, 
+the December 2026 date applies, even to a small business.
+
+As for size, a small company does not exceed at least two of these three thresholds: 
+a balance sheet total of 5 million euros, net turnover of 10 million euros and an average of 50 employees.
+Do not use the Belgian thresholds: 
+only those in the EU Accounting Directive count.
+
+A word of caution. If you are a micro or small company operating downstream or as a trader, do not take June 2027 for granted. Interpretations differ, and one European Commission page places 
+downstream operators and traders of all sizes in December 2026.
+Have your case confirmed. In the meantime, prepare for the earlier date.
+
+## In Odoo: four things to plan for
+
+### 1. Product and supplier records
+
+On the product, add an "EUDR applicable" indicator, the commodity, the customs code and the application date. On the supplier, record its role for that flow: operator or downstream operator.
+
+Without this sorting, the check at goods receipt will be triggered everywhere, or nowhere.
+
+### 2. Lot tracking
+
+Enable tracking by lot on the relevant items. Odoo lets you 
+assign lot numbers as soon as goods are received.
+For additional information, version 20 offers 
+properties that can be added from the lot record.
+
+Watch out for existing stock. Switching an item to lot tracking does not give a number to 
+items already on the shelves.
+Plan a stock count to bring them into the system.
+
+### 3. The statement reference number
+
+This is the heart of the matter. A simple text field on the lot is enough if each lot corresponds to a single reference number.
+
+Reality is often less tidy. One internal lot may group several incoming shipments. One statement may cover several lots. In that case, we advise a separate "statement" object, linked to the lots and receipts. This is a targeted development, with:
+
+- the reference number;
+- the supplier that sent it;
+- the date the information was received;
+- the attached documents;
+- the lots covered.
+
+One rule to follow: do not put the reference number on the product record. It changes from one supply to the next.
+
+### 4. The check at goods receipt
+
+The Quality app (Enterprise edition) lets you define control points on receipts. When set per lot, they generate 
+a check for each number.
+
+The question put to the warehouse operative should be short: has the expected reference number been entered?
+
+A manually validated check is still only a declaration by the user. To prevent a receipt from being validated without a reference number, plan a specific rule. Also define what happens next: quarantine, who is notified and the follow-up deadline.
+
+## The test to run before 30 December
+
+Take a recent customer delivery containing a relevant product. Trace it back to the lot, then to the receipt, the supplier and the reference number. Odoo can display 
+a lot's journey, from purchase to delivery.
+The reference number, however, will only appear if you have planned where to record it.
+
+Then do the reverse: start from a reference number and list the customers who received the goods.
+
+If you are short of time, proceed in this order:
+
+1. List the relevant products by customs code.
+2. Establish your role and deadline for each flow.
+3. Ask your suppliers for their reference numbers and roles.
+4. Record the reference number at goods receipt, even with a simple solution.
+5. Then automate blocking rules and multiple links.
+
+An ERP does not carry out due diligence for you. It does not assess the origin of a plot of land just because a field has been filled in. It lets you prove which information goes with which goods.
+
+## Further reading
+
+If your lots or receipts are not yet structured in Odoo, see our [Odoo implementation](/en/odoo-erp/) page. For a "statement" object or a block at goods receipt on an existing database, we offer [AI-assisted fixed-price development](/en/developpement-odoo-forfait/).
