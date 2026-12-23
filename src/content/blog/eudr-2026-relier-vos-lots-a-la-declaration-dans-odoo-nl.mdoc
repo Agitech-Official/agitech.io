@@ -1,0 +1,143 @@
+---
+title: "EUDR 2026: uw loten koppelen aan de verklaring in Odoo"
+lang: "nl"
+publishedAt: "2026-12-23"
+category: "Odoo"
+excerpt: "EUDR: bepaal uw rol en deadline, en voorzie in Odoo de loten, velden en controles waarmee u uw referentienummers terugvindt."
+---
+
+De Europese ontbossingsverordening (EUDR) komt er over een week aan. De praktische vraag is eenvoudig. Een controleur wijst een lot aan in uw magazijn: vindt u de zorgvuldigheidsverklaring terug die dat lot dekt?
+
+## Valt u onder de verordening?
+
+Zeven grondstoffen worden geviseerd: 
+runderen, cacao, koffie, palmolie, rubber, soja en hout
+, samen met een deel van de afgeleide producten. De lijst staat in bijlage I, 
+ingedeeld volgens douanecode (gecombineerde nomenclatuur)
+. Vertrek dus van uw codes, niet van de handelsnaam van uw artikelen.
+
+Die lijst werd in juli 2026 herzien. Nieuwkomers, zoals oploskoffie, 
+hebben tijd tot 30 december 2027
+. Controleer de meest recente versie voor u uw producten indeelt.
+
+In België treedt 
+de FOD Volksgezondheid
+ op als bevoegde autoriteit.
+
+## Importeur of downstreamspeler?
+
+Uw rol wordt per goederenstroom bepaald. Eenzelfde onderneming kan haar groene koffie zelf invoeren en haar verpakkingen bij een Europese leverancier kopen.
+
+**U bent marktdeelnemer** als u het product als eerste in de Unie in de handel brengt, of als u het uitvoert. Dat is het klassieke geval van de importeur. De zorgvuldigheidsverklaring is dan uw verantwoordelijkheid, samen met de analyse die eraan voorafgaat. Bij de douane 
+hoort het referentienummer bij de code C716
+. Verwittig uw douaneaangever: zonder geldige code en geldig nummer 
+blijven de goederen geblokkeerd
+.
+
+**U bent een downstreamspeler** als u producten verwerkt of doorverkoopt die al gedekt zijn. Sinds de herziening van december 2025 
+moet in dit stadium geen nieuwe verklaring meer worden ingediend
+. U houdt wel een registratieplicht:
+
+- uw leveranciers en professionele klanten identificeren, 
+inclusief hun contactgegevens
+;
+- de referentienummers van de verklaringen noteren 
+wanneer uw leverancier zelf marktdeelnemer is
+;
+- alles 
+minstens vijf jaar
+ bewaren.
+
+Ondernemingen die groter zijn dan "middelgroot" hebben bijkomende verplichtingen. Ze moeten 
+zich registreren in het Europese informatiesysteem
+. Bij gegronde bezorgdheid moeten ze ook 
+nagaan of de passende zorgvuldigheid wel degelijk is uitgevoerd
+.
+
+Dat heeft een rechtstreeks gevolg: vraag elke betrokken leverancier wat zijn rol is. Zijn antwoord bepaalt of u een referentienummer moet krijgen.
+
+## 30 december 2026 of 30 juni 2027?
+
+**30 december 2026** geldt voor grote en middelgrote ondernemingen. **30 juni 2027** is voorbehouden aan micro- en kleine ondernemingen 
+die op 31 december 2024 al die omvang hadden
+.
+
+De uitzondering betreft hout. Viel uw product al onder de vroegere Europese houtverordening, dan 
+geldt de datum van december 2026, ook voor een kleine structuur
+.
+
+Wat de omvang betreft: een kleine onderneming blijft voor minstens twee van deze drie drempels onder de grens: 
+5 miljoen euro balanstotaal, 10 miljoen netto-omzet, gemiddeld 50 werknemers
+. Gebruik niet de Belgische drempels: 
+alleen die van de Europese boekhoudrichtlijn tellen
+.
+
+Eén punt vraagt voorzichtigheid. Bent u een micro- of kleine onderneming die downstream of in de handel actief is, beschouw juni 2027 dan niet als verworven. De interpretaties lopen uiteen, en een pagina van de Commissie plaatst 
+downstreamspelers en handelaars van elke omvang in december 2026
+. Laat uw situatie bevestigen. Bereid u intussen voor op de eerste datum.
+
+## In Odoo: vier zaken om te voorzien
+
+### 1. De product- en leveranciersfiches
+
+Voeg op het product een indicator "onderworpen aan de EUDR" toe, samen met de grondstof, de douanecode en de toepassingsdatum. Registreer bij de leverancier zijn rol voor die stroom: marktdeelnemer of downstreamspeler.
+
+Zonder die selectie wordt de ontvangstcontrole overal geactiveerd, of nergens.
+
+### 2. De traceerbaarheid per lot
+
+Activeer de opvolging per lot voor de betrokken artikelen. In Odoo kunt u 
+de lotnummers al bij de ontvangst toekennen
+. Voor bijkomende informatie biedt versie 20 
+eigenschappen die u vanuit de lotfiche kunt toevoegen
+.
+
+Let op met de bestaande voorraad. Wanneer u een artikel op lotopvolging zet, krijgen de 
+stuks die al in het rek liggen
+ daarmee nog geen nummer. Voorzie een inventaris om die voorraad over te nemen.
+
+### 3. Het referentienummer van de verklaring
+
+Dit is de kern van de zaak. Een eenvoudig tekstveld op het lot volstaat als elk lot met één enkel referentienummer overeenstemt.
+
+De realiteit is vaak minder overzichtelijk. Een intern lot kan meerdere aanvoeren bundelen. Een verklaring kan meerdere loten dekken. In dat geval raden wij een afzonderlijk object "verklaring" aan, gekoppeld aan de loten en de ontvangsten. Dat is een gerichte ontwikkeling, met:
+
+- het referentienummer;
+- de leverancier die het heeft doorgegeven;
+- de datum waarop u de informatie ontving;
+- de bijgevoegde documenten;
+- de gedekte loten.
+
+Eén regel moet u respecteren: zet het referentienummer niet op de productfiche. Het verandert van de ene bevoorrading tot de andere.
+
+### 4. De controle bij ontvangst
+
+Met de app Kwaliteit (Enterprise-editie) kunt u controlepunten op ontvangsten instellen. Als u ze per lot configureert, genereren ze 
+een controle voor elk nummer
+.
+
+De vraag aan de magazijnier moet kort zijn: is het verwachte referentienummer ingegeven?
+
+Een manueel gevalideerde controle blijft louter een verklaring van de gebruiker. Wilt u verhinderen dat een ontvangst zonder referentienummer wordt gevalideerd, voorzie dan een specifieke regel. Leg ook vast wat er daarna gebeurt: quarantaine, wie verwittigd wordt en binnen welke termijn er wordt opgevolgd.
+
+## De test die u vóór 30 december moet doen
+
+Neem een recente levering aan een klant met een betrokken product. Ga terug naar het lot, vervolgens naar de ontvangst, de leverancier en het referentienummer. Odoo kan 
+het traject van een lot tonen, van aankoop tot levering
+. Het referentienummer verschijnt echter alleen als u een plaats hebt voorzien om het te registreren.
+
+Leg daarna de omgekeerde weg af: vertrek van een referentienummer en maak een lijst van de beleverde klanten.
+
+Hebt u nog maar weinig tijd, werk dan in deze volgorde:
+
+1. De betrokken producten oplijsten volgens douanecode.
+2. Uw rol en deadline bepalen voor elke stroom.
+3. De referentienummers en rollen opvragen bij uw leveranciers.
+4. Het referentienummer bij ontvangst ingeven, ook al is het met een eenvoudige oplossing.
+5. Daarna de blokkeringen en meervoudige koppelingen automatiseren.
+
+Een ERP voert de passende zorgvuldigheid niet in uw plaats uit. Het beoordeelt de herkomst van een perceel niet omdat er een veld is ingevuld. Het stelt u wel in staat te bewijzen welke informatie bij welke goederen hoort.
+
+## Meer weten
+
+Zijn uw loten of ontvangsten nog niet gestructureerd in Odoo, bekijk dan onze pagina over [Odoo-implementatie](/nl/odoo-erp/). Voor een object "verklaring" of een blokkering bij ontvangst in een bestaande database bieden wij [AI-ondersteunde ontwikkeling tegen een vaste prijs](/nl/developpement-odoo-forfait/) aan.
