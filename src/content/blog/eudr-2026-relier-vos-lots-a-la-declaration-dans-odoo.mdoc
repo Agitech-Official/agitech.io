@@ -1,0 +1,143 @@
+---
+title: "EUDR 2026 : relier vos lots à la déclaration dans Odoo"
+lang: "fr"
+publishedAt: "2026-12-23"
+category: "Odoo"
+excerpt: "EUDR : déterminez votre rôle et votre échéance, puis préparez dans Odoo les lots, champs et contrôles qui retrouvent vos références."
+---
+
+Le règlement européen contre la déforestation (EUDR) arrive dans une semaine. La question pratique est simple. Un contrôleur désigne un lot dans votre entrepôt : retrouvez-vous la déclaration de diligence raisonnée qui le couvre ?
+
+## Êtes-vous concerné ?
+
+Sept matières sont visées : 
+bovins, cacao, café, huile de palme, caoutchouc, soja et bois
+, avec une partie de leurs produits dérivés. La liste se trouve à l'annexe I, 
+classée par code douanier (nomenclature combinée)
+. Partez donc de vos codes, pas du nom commercial de vos articles.
+
+Cette liste a été revue en juillet 2026. Les nouveaux venus, comme le café soluble, 
+ont jusqu'au 30 décembre 2027
+. Vérifiez la version à jour avant de classer vos produits.
+
+En Belgique, c'est 
+le SPF Santé publique
+ qui fait office d'autorité compétente.
+
+## Importateur ou acteur en aval ?
+
+Votre rôle se détermine flux par flux. Une même entreprise peut importer son café vert et acheter ses emballages chez un fournisseur européen.
+
+**Vous êtes opérateur** si vous êtes le premier à mettre le produit sur le marché de l'Union, ou si vous l'exportez. C'est le cas classique de l'importateur. La déclaration de diligence raisonnée vous incombe, avec l'analyse qui la précède. En douane, 
+son numéro de référence accompagne le code C716
+. Prévenez votre déclarant : sans code ni numéro valables, 
+la marchandise reste bloquée
+.
+
+**Vous êtes en aval** si vous transformez ou revendez des produits déjà couverts. Depuis la révision de décembre 2025, 
+aucune nouvelle déclaration n'est à déposer à ce stade
+. Il vous reste un devoir de registre :
+
+- identifier vos fournisseurs et vos clients professionnels, 
+coordonnées comprises
+ ;
+- noter les références des déclarations 
+lorsque votre fournisseur est lui-même opérateur
+ ;
+- conserver le tout 
+au moins cinq ans
+.
+
+Les entreprises plus grandes que « moyennes » ont des obligations en plus. Elles doivent 
+s'inscrire dans le système d'information européen
+. En cas de préoccupation étayée, il leur faut aussi 
+vérifier que la diligence a bien été faite
+.
+
+Conséquence directe : demandez à chaque fournisseur concerné quel est son rôle. Sa réponse détermine si vous devez obtenir une référence.
+
+## 30 décembre 2026 ou 30 juin 2027 ?
+
+Le **30 décembre 2026** vaut pour les grandes et moyennes entreprises. Le **30 juin 2027** est réservé aux micro et petites entreprises 
+qui avaient déjà cette taille au 31 décembre 2024
+.
+
+L'exception concerne le bois. Si votre produit relevait déjà de l'ancien règlement européen sur le bois, 
+la date de décembre 2026 s'applique, même à une petite structure
+.
+
+Pour la taille, une petite entreprise ne dépasse pas au moins deux de ces trois seuils : 
+5 millions d'euros de bilan, 10 millions de chiffre d'affaires net, 50 salariés en moyenne
+. N'utilisez pas les seuils belges : 
+seuls ceux de la directive comptable européenne comptent
+.
+
+Un point de prudence. Si vous êtes une micro ou petite entreprise en aval ou dans le négoce, ne tenez pas juin 2027 pour acquis. Les lectures divergent, et une page de la Commission place 
+les acteurs en aval et commerçants de toute taille en décembre 2026
+. Faites confirmer votre cas. Entre-temps, préparez-vous pour la première date.
+
+## Dans Odoo : quatre choses à prévoir
+
+### 1. Les fiches produits et fournisseurs
+
+Ajoutez sur le produit un indicateur « soumis à l'EUDR », la matière, le code douanier et la date d'application. Sur le fournisseur, enregistrez son rôle pour ce flux : opérateur ou acteur en aval.
+
+Sans ce tri, le contrôle à la réception se déclenchera partout, ou nulle part.
+
+### 2. Le suivi par lot
+
+Activez le suivi par lot sur les articles concernés. Odoo permet 
+d'attribuer les numéros de lot dès la réception
+. Pour des informations supplémentaires, la version 20 propose 
+des propriétés à ajouter depuis la fiche du lot
+.
+
+Attention au stock existant. Passer un article en suivi par lot ne donne pas un numéro aux 
+pièces déjà en rayon
+. Prévoyez un inventaire de reprise.
+
+### 3. La référence de déclaration
+
+C'est le cœur du sujet. Un simple champ texte sur le lot suffit si chaque lot correspond à une seule référence.
+
+La réalité est souvent moins propre. Un lot interne peut regrouper plusieurs arrivages. Une déclaration peut couvrir plusieurs lots. Dans ce cas, nous conseillons un objet « déclaration » distinct, relié aux lots et aux réceptions. C'est un développement ciblé, avec :
+
+- le numéro de référence ;
+- le fournisseur qui l'a transmis ;
+- la date de réception de l'information ;
+- les documents joints ;
+- les lots couverts.
+
+Une règle à respecter : ne mettez pas la référence sur la fiche produit. Elle change d'un approvisionnement à l'autre.
+
+### 4. Le contrôle à la réception
+
+L'application Qualité (édition Enterprise) permet de définir des points de contrôle sur les réceptions. Réglés par lot, ils génèrent 
+une vérification pour chaque numéro
+.
+
+La question posée au magasinier doit être courte : la référence attendue est-elle encodée ?
+
+Un contrôle validé à la main reste déclaratif. Pour empêcher la validation d'une réception sans référence, prévoyez une règle spécifique. Définissez aussi la suite : mise en quarantaine, personne prévenue, délai de relance.
+
+## Le test à faire avant le 30 décembre
+
+Prenez une livraison client récente contenant un produit concerné. Remontez au lot, puis à la réception, au fournisseur et à la référence. Odoo sait afficher 
+le parcours d'un lot, de l'achat à la livraison
+. La référence, elle, n'apparaîtra que si vous avez prévu où l'enregistrer.
+
+Faites ensuite le chemin inverse : partez d'une référence et listez les clients livrés.
+
+S'il vous reste peu de temps, procédez dans cet ordre :
+
+1. Lister les produits concernés par code douanier.
+2. Fixer votre rôle et votre échéance pour chaque flux.
+3. Demander les références et les rôles à vos fournisseurs.
+4. Encoder la référence à la réception, même avec une solution simple.
+5. Automatiser ensuite les blocages et les liens multiples.
+
+Un ERP ne fait pas la diligence raisonnée à votre place. Il n'évalue pas l'origine d'une parcelle parce qu'un champ est rempli. Il vous permet de prouver quelle information accompagne quelle marchandise.
+
+## Pour aller plus loin
+
+Si vos lots ou vos réceptions ne sont pas encore structurés dans Odoo, voyez notre page [implémentation Odoo](/odoo-erp/). Pour un objet « déclaration » ou un blocage à la réception sur une base existante, nous proposons du [développement au forfait assisté par IA](/developpement-odoo-forfait/).
