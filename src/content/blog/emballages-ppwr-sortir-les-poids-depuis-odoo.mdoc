@@ -1,0 +1,121 @@
+---
+title: "Emballages PPWR : sortir les poids depuis Odoo"
+lang: "fr"
+publishedAt: "2026-12-25"
+category: "Transformation numérique"
+excerpt: "Déclaration emballages 2026 : structurez Odoo pour sortir les poids par matériau depuis vos flux réels avant le 28 février 2027."
+---
+
+Votre ERP sait ce que vous avez livré, à qui et où. Sait-il combien de carton, de plastique ou de verre est parti avec ?
+
+Si la réponse se trouve dans un fichier Excel reconstitué chaque mois de février, c'est le moment de changer de méthode.
+
+## Ce qui presse
+
+Pour Fost Plus (emballages ménagers) comme pour Valipac (industriels et commerciaux), 
+la date butoir des données 2026 tombe le 28 février 2027
+.
+
+Le règlement européen PPWR ajoute une couche. Depuis le 12 août 2026, la notion belge de responsable d'emballages cède la place à celle de « producteur ». Fabricants, importateurs et distributeurs peuvent porter ce rôle, selon le flux.
+
+Ne comptez plus sur le petit volume pour passer à côté. D'après la présentation commune de Fost Plus et Valipac, 
+le plancher des 300 kg a disparu en Belgique
+ avec le PPWR. Pour les mois antérieurs, vérifiez votre situation avec eux.
+
+## 2026, une année à deux régimes
+
+La Commission interrégionale de l'emballage [annonce une coupure](https://www.ivcie.be/en/packaging-and-packaging-waste-regulation-ppwr-important-change-for-responsible-companies-from-12-august-2026/) : 
+l'ancien responsable couvre la période qui se clôt le 11 août, le nouveau producteur prend le relais le 12
+.
+
+Attention toutefois. Pour les emballages industriels, la [FAQ de Valipac](https://www.valipac.be/en/faq/) 
+conseille de garder les règles de l'ancienne directive sur toute l'année 2026, le PPWR pouvant attendre la déclaration suivante
+.
+
+Ne tranchez donc pas seul. Demandez à votre organisme quelle règle s'applique à vos flux. Et gardez la date de chaque mouvement, pour pouvoir calculer dans les deux cas.
+
+Deux autres changements touchent vos données :
+
+- Chez Valipac, le plastique 
+se déclinera en huit catégories au lieu de trois
+.
+- Chez Fost Plus, certains produits comme 
+les dosettes de café ou les sachets de thé comptent comme emballages à partir du 12 août
+.
+
+## Ce qu'Odoo standard contient, et ce qu'il ne dit pas
+
+Odoo propose des champs qui ressemblent à ce que vous cherchez. Il faut les lire correctement. Nous nous basons ici sur la version 19.
+
+Les « packagings » sont désormais 
+fusionnés avec les unités de mesure
+. Une caisse de plusieurs pièces indique une quantité vendue. Elle ne décrit pas la composition du carton.
+
+Les types de colis acceptent le 
+poids à vide
+ d'une boîte ou d'une palette. La documentation présente surtout cette fonction comme un outil de 
+calcul du poids pour les frais d'expédition
+.
+
+Dans la documentation que nous avons consultée, nous n'avons trouvé aucune déclaration Fost Plus ou Valipac prête à l'emploi. La structure est à ajouter.
+
+## La fiche qu'il vous faut
+
+Le principe : un article vendu porte une liste de composants d'emballage. Pour chaque composant, enregistrez au minimum :
+
+- le matériau et la catégorie de l'organisme ;
+- le poids à vide, par unité ;
+- le circuit : ménager ou industriel ;
+- le niveau : vente, regroupement ou transport ;
+- l'usage unique ou réutilisable ;
+- la quantité d'articles couverte par cet emballage ;
+- les dates de validité ;
+- la source du poids : fiche fournisseur ou pesée.
+
+Les dates de validité comptent. Si vous changez de bouteille en juin, les livraisons de mars doivent garder l'ancien poids.
+
+Le pays de destination ne se met pas sur la fiche article. Il vient de la livraison. Le circuit ménager ou industriel peut aussi varier selon le client : prévoyez une exception à ce niveau.
+
+## Nomenclature ou table séparée ?
+
+Si vous fabriquez et que l'emballage est consommé en stock, la nomenclature est un bon point de départ. Vous y retrouvez la bouteille, le bouchon et l'étiquette.
+
+Mais elle ne suffit pas toujours. Un importateur ou un distributeur n'a souvent aucune nomenclature. Et ce que la production consomme, rebuts compris, diffère de ce qui est mis sur le marché.
+
+Notre conseil : une table dédiée aux composants d'emballage, éventuellement alimentée par la nomenclature.
+
+## Partir des flux réels
+
+Calculez sur les livraisons validées, pas sur les devis ni sur les commandes. Déduisez les retours selon les règles de votre organisme.
+
+Puis traitez les cas qui faussent les totaux :
+
+- **Exportations.** Elles ne se traitent pas toutes pareil. Une vente à un consommateur d'un autre État membre 
+peut faire de vous un producteur dans ce pays
+.
+- **Importations pour votre usage.** Elles n'apparaissent pas dans vos ventes. Il faut partir des réceptions. Après le 12 août, la responsabilité 
+passe dans certains cas au fournisseur étranger
+.
+- **Colis et palettes.** Si votre entrepôt n'enregistre pas les colis utilisés, Odoo ne peut pas les deviner. Fixez une règle d'estimation, documentez-la et faites-la valider.
+- **Emballages réutilisables.** Isolez-les pour ne pas les compter comme de l'usage unique à chaque rotation.
+
+## Module existant ou développement spécifique
+
+L'Odoo Apps Store propose des modules tiers consacrés à la responsabilité des producteurs. Testez-les avec vos propres cas avant d'acheter : catégories belges, coupure d'août, retours, séparation ménager et industriel. Vérifiez aussi votre hébergement : Odoo Online n'accepte pas ces modules.
+
+Un développement spécifique se justifie si vos règles dépendent du client, si vos kits sont complexes ou si vous avez plusieurs sociétés. Gardez-le simple : une table, un calcul par période, un export contrôlable ligne par ligne.
+
+## Votre plan jusqu'au 28 février
+
+1. Confirmez votre statut et vos circuits auprès de Fost Plus ou Valipac.
+2. Classez les articles par volume livré et pesez d'abord les plus gros.
+3. Listez les articles sans donnée d'emballage. Un vide ne doit jamais compter comme un zéro.
+4. Appliquez les poids aux mouvements depuis le 1er janvier 2026.
+5. Rapprochez le résultat avec vos achats d'emballages et la déclaration précédente. Expliquez les écarts.
+6. Figez le calcul et archivez le détail.
+
+La déclaration n'est pas toute la conformité PPWR. La déclaration de conformité et la documentation technique des emballages sont des sujets distincts. Les données rassemblées ici vous aideront, mais ne les remplacent pas.
+
+## Et maintenant ?
+
+Faites un test cette semaine : prenez vos articles les plus vendus et demandez leur poids d'emballage par matériau. Si personne ne peut répondre depuis Odoo, vous savez par où commencer. Nous pouvons vous aider à cadrer la structure et, si nécessaire, à la construire en [développement au forfait assisté par IA](/developpement-odoo-forfait/) ou dans le cadre de votre [implémentation Odoo](/odoo-erp/).
