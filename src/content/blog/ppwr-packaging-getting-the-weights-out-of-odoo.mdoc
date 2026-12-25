@@ -1,0 +1,99 @@
+---
+title: "PPWR packaging: getting the weights out of Odoo"
+lang: "en"
+publishedAt: "2026-12-25"
+category: "Digital Transformation"
+excerpt: "2026 packaging declaration: set up Odoo to report weights by material from your actual flows before 28 February 2027."
+---
+
+Your ERP knows what you delivered, to whom and where. Does it know how much cardboard, plastic or glass went with it?
+
+If the answer lives in an Excel file pieced together every February, it's time to change your approach.
+
+## What's urgent
+
+For both Fost Plus (household packaging) and Valipac (industrial and commercial packaging), the deadline for 2026 data falls on 28 February 2027.
+
+The European PPWR regulation adds another layer. Since 12 August 2026, the Belgian concept of the packaging "responsible company" has given way to that of the "producer". Manufacturers, importers and distributors can all take on this role, depending on the flow.
+
+Don't count on low volumes to keep you out of scope any longer. According to the joint presentation by Fost Plus and Valipac, the 300 kg threshold has disappeared in Belgium with the PPWR. For the earlier months, check your position with them.
+
+## 2026, a year under two sets of rules
+
+The Interregional Packaging Commission [has announced a split](https://www.ivcie.be/en/packaging-and-packaging-waste-regulation-ppwr-important-change-for-responsible-companies-from-12-august-2026/): the former responsible company covers the period ending on 11 August, and the new producer takes over on the 12th.
+
+Be careful, though. For industrial packaging, [Valipac's FAQ](https://www.valipac.be/en/faq/) advises keeping to the rules of the old directive for the whole of 2026, as the PPWR can wait until the following declaration.
+
+So don't make that call on your own. Ask your compliance organisation which rule applies to your flows. And keep the date of every movement, so that you can run the calculation either way.
+
+Two other changes affect your data:
+
+- At Valipac, plastic will be broken down into eight categories instead of three.
+- At Fost Plus, certain products such as coffee pods or tea bags count as packaging from 12 August.
+
+## What standard Odoo includes, and what it doesn't tell you
+
+Odoo offers fields that look like what you're after. They need to be read correctly. We are basing this on version 19.
+
+"Packagings" are now merged with units of measure. A case containing several items indicates a quantity sold. It doesn't describe what the cardboard is made of.
+
+Package types accept the empty weight of a box or pallet. The documentation mainly presents this feature as a tool for calculating weight for shipping costs.
+
+In the documentation we consulted, we found no ready-to-use Fost Plus or Valipac declaration. You need to add the structure yourself.
+
+## The record you need
+
+The principle: each item sold carries a list of packaging components. For each component, record at least:
+
+- the material and the compliance organisation's category;
+- the empty weight, per unit;
+- the stream: household or industrial;
+- the level: sales, grouped or transport packaging;
+- whether it is single-use or reusable;
+- the quantity of items covered by this packaging;
+- the validity dates;
+- the source of the weight: supplier data sheet or weighing.
+
+Validity dates matter. If you switch bottles in June, March deliveries must keep the old weight.
+
+The destination country doesn't belong on the product record. It comes from the delivery. The household or industrial stream can also vary by customer, so allow for an exception at that level.
+
+## Bill of materials or separate table?
+
+If you manufacture and the packaging is consumed from stock, the bill of materials is a good starting point. That's where you'll find the bottle, the cap and the label.
+
+But it isn't always enough. An importer or distributor often has no bill of materials at all. And what production consumes, scrap included, differs from what is placed on the market.
+
+Our advice: a dedicated table for packaging components, possibly fed by the bill of materials.
+
+## Start from actual flows
+
+Base your calculation on validated deliveries, not on quotations or orders. Deduct returns according to your compliance organisation's rules.
+
+Then deal with the cases that distort the totals:
+
+- **Exports.** They aren't all treated the same way. A sale to a consumer in another Member State can make you a producer in that country.
+- **Imports for your own use.** They don't appear in your sales. You need to start from goods receipts. After 12 August, responsibility passes to the foreign supplier in certain cases.
+- **Parcels and pallets.** If your warehouse doesn't record the packages used, Odoo can't guess them. Set an estimation rule, document it and have it approved.
+- **Reusable packaging.** Keep it separate so that it isn't counted as single-use on every rotation.
+
+## Existing module or custom development
+
+The Odoo Apps Store offers third-party modules dedicated to producer responsibility. Test them against your own cases before buying: Belgian categories, the August split, returns, and the separation of household and industrial. Check your hosting too: Odoo Online doesn't accept these modules.
+
+Custom development is justified if your rules depend on the customer, if your kits are complex or if you have several companies. Keep it simple: one table, one calculation per period, and an export that can be checked line by line.
+
+## Your plan up to 28 February
+
+1. Confirm your status and streams with Fost Plus or Valipac.
+2. Rank items by volume delivered and weigh the biggest ones first.
+3. List the items with no packaging data. A blank must never count as zero.
+4. Apply the weights to movements since 1 January 2026.
+5. Reconcile the result with your packaging purchases and the previous declaration. Explain any discrepancies.
+6. Freeze the calculation and archive the details.
+
+The declaration isn't the whole of PPWR compliance. The declaration of conformity and the technical documentation for packaging are separate matters. The data gathered here will help you, but it doesn't replace them.
+
+## What next?
+
+Run a test this week: take your best-selling items and ask for their packaging weight by material. If nobody can answer from Odoo, you know where to start. We can help you scope the structure and, if necessary, build it through [AI-assisted fixed-price development](/en/developpement-odoo-forfait/) or as part of your [Odoo implementation](/en/odoo-erp/).
