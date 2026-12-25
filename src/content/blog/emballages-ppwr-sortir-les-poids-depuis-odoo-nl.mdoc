@@ -1,0 +1,99 @@
+---
+title: "PPWR en verpakkingen: haal de gewichten uit Odoo"
+lang: "nl"
+publishedAt: "2026-12-25"
+category: "Digitale transformatie"
+excerpt: "Verpakkingsaangifte 2026: richt Odoo zo in dat u vóór 28 februari 2027 de gewichten per materiaal uit uw werkelijke goederenstromen haalt."
+---
+
+Uw ERP weet wat u hebt geleverd, aan wie en waar. Weet het ook hoeveel karton, plastic of glas daarbij is meegegaan?
+
+Als het antwoord in een Excelbestand zit dat u elk jaar in februari opnieuw samenstelt, is het tijd om het anders aan te pakken.
+
+## Wat dringend is
+
+Zowel bij Fost Plus (huishoudelijke verpakkingen) als bij Valipac (industriële en commerciële verpakkingen) is 28 februari 2027 de uiterste datum voor de gegevens van 2026.
+
+De Europese PPWR-verordening voegt daar nog een laag aan toe. Sinds 12 augustus 2026 maakt het Belgische begrip 'verpakkingsverantwoordelijke' plaats voor dat van 'producent'. Fabrikanten, importeurs en distributeurs kunnen die rol opnemen, afhankelijk van de goederenstroom.
+
+Reken er niet langer op dat u met kleine volumes buiten schot blijft. Volgens de gezamenlijke presentatie van Fost Plus en Valipac is de ondergrens van 300 kg in België met de PPWR verdwenen. Controleer voor de voorgaande maanden uw situatie bij hen.
+
+## 2026, een jaar met twee regelingen
+
+De Interregionale Verpakkingscommissie [kondigt een opsplitsing aan](https://www.ivcie.be/en/packaging-and-packaging-waste-regulation-ppwr-important-change-for-responsible-companies-from-12-august-2026/): de vroegere verantwoordelijke dekt de periode tot en met 11 augustus, de nieuwe producent neemt vanaf 12 augustus over.
+
+Let wel op. Voor industriële verpakkingen raadt de [FAQ van Valipac](https://www.valipac.be/en/faq/) aan om voor heel 2026 de regels van de oude richtlijn te blijven toepassen, aangezien de PPWR kan wachten tot de volgende aangifte.
+
+Hak de knoop dus niet zelf door. Vraag aan uw organisme welke regel op uw goederenstromen van toepassing is. En bewaar de datum van elke beweging, zodat u in beide gevallen de berekening kunt maken.
+
+Twee andere wijzigingen hebben een impact op uw gegevens:
+
+- Bij Valipac wordt plastic opgesplitst in acht categorieën in plaats van drie.
+- Bij Fost Plus tellen bepaalde producten, zoals koffiepads of theezakjes, vanaf 12 augustus mee als verpakking.
+
+## Wat standaard Odoo bevat, en wat het niet vertelt
+
+Odoo biedt velden die lijken op wat u zoekt. U moet ze wel juist interpreteren. We baseren ons hier op versie 19.
+
+De 'verpakkingen' (packagings) zijn voortaan samengevoegd met de maateenheden. Een doos met meerdere stuks geeft een verkochte hoeveelheid aan. Ze beschrijft niet waaruit het karton bestaat.
+
+Bij de pakkettypes kunt u het leeggewicht van een doos of pallet invullen. De documentatie stelt deze functie vooral voor als een hulpmiddel om het gewicht voor de verzendkosten te berekenen.
+
+In de documentatie die we hebben geraadpleegd, vonden we geen kant-en-klare aangifte voor Fost Plus of Valipac. Die structuur moet u zelf toevoegen.
+
+## De fiche die u nodig hebt
+
+Het principe: aan elk verkocht artikel hangt een lijst met verpakkingscomponenten. Registreer voor elke component minstens:
+
+- het materiaal en de categorie van het organisme;
+- het leeggewicht per eenheid;
+- het circuit: huishoudelijk of industrieel;
+- het niveau: verkoop-, verzamel- of transportverpakking;
+- eenmalig of herbruikbaar;
+- het aantal artikelen dat in deze verpakking zit;
+- de geldigheidsdata;
+- de bron van het gewicht: fiche van de leverancier of eigen weging.
+
+De geldigheidsdata zijn belangrijk. Als u in juni van fles verandert, moeten de leveringen van maart het oude gewicht behouden.
+
+Het land van bestemming hoort niet op de artikelfiche thuis. Dat haalt u uit de levering. Ook het circuit, huishoudelijk of industrieel, kan per klant verschillen: voorzie op dat niveau een uitzondering.
+
+## Stuklijst of aparte tabel?
+
+Als u zelf produceert en de verpakking uit voorraad wordt verbruikt, is de stuklijst een goed vertrekpunt. U vindt er de fles, de dop en het etiket in terug.
+
+Maar ze volstaat niet altijd. Een importeur of distributeur heeft vaak geen enkele stuklijst. En wat de productie verbruikt, inclusief uitval, verschilt van wat op de markt wordt gebracht.
+
+Ons advies: een aparte tabel voor verpakkingscomponenten, eventueel gevoed vanuit de stuklijst.
+
+## Vertrek van de werkelijke goederenstromen
+
+Baseer uw berekening op de gevalideerde leveringen, niet op offertes of bestellingen. Trek de retours af volgens de regels van uw organisme.
+
+Behandel daarna de gevallen die de totalen vertekenen:
+
+- **Uitvoer.** Niet elke uitvoer wordt op dezelfde manier behandeld. Een verkoop aan een consument in een andere lidstaat kan van u een producent in dat land maken.
+- **Invoer voor eigen gebruik.** Die komt niet voor in uw verkopen. U moet vertrekken van de ontvangsten. Na 12 augustus gaat de verantwoordelijkheid in bepaalde gevallen over op de buitenlandse leverancier.
+- **Colli en pallets.** Als uw magazijn de gebruikte colli niet registreert, kan Odoo ze niet raden. Leg een schattingsregel vast, documenteer die en laat ze valideren.
+- **Herbruikbare verpakkingen.** Hou ze apart, zodat u ze niet bij elke rotatie als eenmalige verpakking meetelt.
+
+## Bestaande module of maatwerk
+
+De Odoo Apps Store biedt modules van derden aan rond producentenverantwoordelijkheid. Test ze met uw eigen praktijkgevallen voordat u koopt: Belgische categorieën, de opsplitsing in augustus, retours, het onderscheid tussen huishoudelijk en industrieel. Controleer ook uw hosting: Odoo Online aanvaardt deze modules niet.
+
+Maatwerk is verantwoord als uw regels van de klant afhangen, als uw kits complex zijn of als u meerdere vennootschappen hebt. Hou het eenvoudig: één tabel, een berekening per periode en een export die u lijn per lijn kunt controleren.
+
+## Uw plan tot 28 februari
+
+1. Laat uw statuut en uw circuits bevestigen door Fost Plus of Valipac.
+2. Rangschik de artikelen volgens geleverd volume en weeg eerst de grootste.
+3. Maak een lijst van de artikelen zonder verpakkingsgegevens. Een ontbrekende waarde mag nooit als nul tellen.
+4. Pas de gewichten toe op de bewegingen vanaf 1 januari 2026.
+5. Leg het resultaat naast uw aankopen van verpakkingen en de vorige aangifte. Verklaar de verschillen.
+6. Zet de berekening vast en archiveer de details.
+
+De aangifte is niet hetzelfde als volledige PPWR-conformiteit. De conformiteitsverklaring en de technische documentatie van de verpakkingen zijn aparte onderwerpen. De gegevens die u hier verzamelt, helpen u daarbij, maar vervangen ze niet.
+
+## En nu?
+
+Doe deze week de test: neem uw best verkochte artikelen en vraag het verpakkingsgewicht per materiaal op. Als niemand daarop kan antwoorden vanuit Odoo, weet u waar u moet beginnen. Wij kunnen u helpen om de structuur uit te tekenen en ze indien nodig te bouwen via [AI-ondersteunde ontwikkeling tegen een vaste prijs](/nl/developpement-odoo-forfait/) of als onderdeel van uw [Odoo-implementatie](/nl/odoo-erp/).
