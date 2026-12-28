@@ -1,0 +1,150 @@
+---
+title: "Data Act et hébergement ERP : testez votre sortie d'Odoo"
+lang: "fr"
+publishedAt: "2026-12-28"
+category: "Transformation numérique"
+excerpt: "Data Act au 12 janvier 2027 : testez la sortie de votre Odoo et séparez les frais interdits de ce qui reste à payer."
+---
+
+Dans quinze jours, une ligne doit disparaître des factures de départ. 
+Le 12 janvier 2027 marque la fin des frais de changement de fournisseur
+ pour les services de traitement de données.
+
+Cela ne veut pas dire que partir sera gratuit. Ni que ce sera simple. La bonne question pour un dirigeant : si nous devions quitter notre hébergeur ou notre fournisseur ERP, que récupérerions-nous, en combien de temps, et à quel prix ?
+
+## Êtes-vous concerné ?
+
+Le texte vise le cloud au sens large. D'après la FAQ de la Commission, 
+le logiciel en ligne en fait partie, tout comme l'infrastructure et les plateformes
+. La qualification s'apprécie toutefois 
+service par service
+. Un contrat ancien n'est pas à l'abri : 
+la date de signature, avant ou après septembre 2025, n'écarte pas les règles de changement
+.
+
+Il existe une exception pour le sur-mesure. Elle suppose un service dont 
+l'essentiel des fonctions, ou tous les composants, ont été développés pour un seul client
+, sans commercialisation à grande échelle. L'interdiction des frais ne joue alors pas, mais 
+l'export des données dans un format exploitable reste dû
+. Le prestataire qui invoque cette exception 
+doit l'annoncer avant la signature
+.
+
+À notre avis, un Odoo standard complété par quelques modules spécifiques ne ressemble pas à ce cas. Faites confirmer ce point pour votre contrat.
+
+## Trois colonnes à ne pas mélanger
+
+Jusqu'à l'échéance, un fournisseur peut encore facturer le changement, mais 
+seulement à hauteur de ses coûts liés à l'opération
+. Ensuite, plus rien pour les actions que le règlement impose, 
+transfert sortant des données inclus
+.
+
+| Interdit dès le 12 janvier 2027 | Prestation qui peut se payer | Engagement qui peut rester dû |
+|---|---|---|
+| Forfait de sortie | Adaptation de vos modules | Services courants jusqu'à la fin du contrat |
+| Facturation du transfert lié au départ | Reprise et nettoyage de données chez le nouveau prestataire | Pénalité proportionnée de résiliation anticipée |
+| Frais pour les actions de changement imposées par la loi | Aide demandée au-delà des obligations légales | Factures impayées |
+
+Deux nuances comptent. Un contrat à durée déterminée peut prévoir 
+une indemnité de départ anticipé, à condition qu'elle reste proportionnée
+. Et pour une aide supplémentaire, 
+le prix doit avoir été accepté par vous au préalable
+.
+
+Sur un devis de sortie, demandez donc une qualification ligne par ligne. Un « forfait de réversibilité » global ne permet pas de trancher.
+
+## Le test de sortie, sur votre propre Odoo
+
+### 1. La base
+
+Sur Odoo Online, l'administrateur 
+télécharge la sauvegarde depuis le gestionnaire de bases
+. Si le fichier est trop gros, 
+il faut passer par le support Odoo
+.
+
+Regardez surtout votre numéro de version. C'est le piège principal. Une version intermédiaire d'Odoo Online 
+ne tourne ni sur Odoo.sh ni sur votre serveur
+. Vous devez d'abord 
+monter vers la version majeure suivante, quitte à attendre sa sortie
+. Intégrez cette contrainte à votre calendrier et faites examiner son effet sur vos délais contractuels.
+
+Sur Odoo.sh, l'onglet des sauvegardes permet de 
+télécharger avec ou sans le filestore
+. Prenez la version avec.
+
+### 2. Le filestore
+
+Le filestore contient vos fichiers joints : factures en PDF, contrats, photos. Sans lui, la base restaurée s'ouvre, mais 
+les pièces jointes manquent
+.
+
+Sur un serveur que vous gérez, le gestionnaire de bases propose 
+un ZIP avec filestore ou un simple export SQL
+. Choisissez le ZIP. Puis restaurez-le sur une machine isolée, emails sortants, paiements et tâches planifiées neutralisés. Ouvrez des documents anciens et récents. Une sauvegarde jamais restaurée ne prouve rien.
+
+### 3. Les modules sur mesure
+
+Vos données sans le code qui les exploite, c'est une sortie à moitié faite. Vérifiez quatre points :
+
+- Où se trouve le code source, et qui a accès au dépôt ?
+- Le contrat vous donne-t-il le droit de le reprendre et de le faire maintenir par un autre ?
+- Quelles bibliothèques et quels connecteurs externes faut-il réinstaller ?
+- Qui détient les clés API, les noms de domaine et les certificats ?
+
+Le Data Act ne remplace pas une clause claire sur la propriété du code. Lisez la vôtre.
+
+Si vous reprenez l'hébergement d'un Odoo 20, contrôlez aussi le serveur cible : il lui faut 
+Python 3.12 à 3.14 et PostgreSQL 16 au minimum
+.
+
+### 4. Les délais
+
+Demandez à voir ces repères dans votre contrat :
+
+- **Préavis** : 
+deux mois constituent un plafond
+.
+- **Transition** : la bascule doit ensuite tenir en 
+30 jours calendrier
+.
+- **Cas techniquement impossible** : le fournisseur a 
+14 jours ouvrables pour le signaler et le justifier, avec une alternative limitée à sept mois
+.
+- **Prolongation** : de votre côté, vous pouvez 
+allonger la transition une fois
+.
+- **Récupération** : après la transition, vos données restent accessibles 
+au moins 30 jours
+, avant effacement.
+
+Chronométrez ensuite votre test : export, transfert, restauration, vérifications. Vous saurez combien de temps votre activité pourrait être gelée le jour de la bascule.
+
+### 5. Le contrat
+
+Cherchez l'inventaire de ce que vous pouvez emporter. La liste des 
+données et actifs numériques transférables doit être exhaustive
+. Les éventuelles exclusions liées aux secrets d'affaires du fournisseur doivent elles aussi y figurer, 
+sans freiner votre départ
+. Le contrat doit également engager le fournisseur à 
+soutenir votre stratégie de sortie
+.
+
+Séparez enfin vos contrats. Hébergeur, intégrateur et abonnement Odoo sont trois relations différentes. L'abonnement Odoo Enterprise 
+se reconduit automatiquement, sauf préavis écrit d'au moins 30 jours avant l'échéance
+. Et à son terme, 
+le droit d'utiliser la version Enterprise s'éteint immédiatement
+. Changer d'hébergeur en gardant Enterprise n'est donc pas la même chose que quitter Enterprise. Dans le second cas, prévoyez ce qui remplacera les fonctions perdues.
+
+## À faire avant le 12 janvier
+
+1. Notez votre type d'hébergement et votre version exacte.
+2. Téléchargez une sauvegarde complète et conservez-la en lieu sûr.
+3. Rassemblez contrats, échéances et préavis.
+4. Demandez par écrit à votre fournisseur ce qu'il facturera encore, et sur quelle base.
+5. Planifiez le test de restauration, avec un responsable et une date.
+
+Si vous partez maintenant, votre préavis peut courir au-delà du 12 janvier. Faites préciser par écrit quels frais s'appliquent, et à quelle date. En cas de désaccord sur la qualification ou le montant, prenez un avis juridique.
+
+Ce test vaut avec tous les fournisseurs, nous compris. Si vous voulez un regard technique sur votre sauvegarde ou votre hébergement, voyez notre page [Hosting & Monitoring](/hosting-monitoring/). Pour préparer un transfert ou une montée de version, consultez [Migration de données](/migration/).
