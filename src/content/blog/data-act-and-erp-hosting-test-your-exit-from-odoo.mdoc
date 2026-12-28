@@ -1,0 +1,92 @@
+---
+title: "Data Act and ERP hosting: test your exit from Odoo"
+lang: "en"
+publishedAt: "2026-12-28"
+category: "Digital Transformation"
+excerpt: "Data Act, 12 January 2027: test your exit from Odoo and separate the banned charges from what you may still have to pay."
+---
+
+In a fortnight, one line is due to disappear from exit invoices. 12 January 2027 marks the end of switching charges for data processing services.
+
+That does not mean leaving will be free, or that it will be simple. The right question for a business leader is this: if we had to leave our hosting provider or ERP supplier, what would we get back, how long would it take, and at what cost?
+
+## Does this affect you?
+
+The legislation covers cloud services in the broad sense. According to the Commission's FAQ, online software is included, as are infrastructure and platforms. Classification is nevertheless assessed service by service. An older contract is not exempt: the date of signature, whether before or after September 2025, does not set aside the switching rules.
+
+There is an exception for custom-built services. It applies to a service where most of the features, or all the components, have been developed for a single customer and which is not marketed on a broad commercial scale. In that case the ban on charges does not apply, but you are still entitled to an export of your data in a usable format. A provider relying on this exception must say so before the contract is signed.
+
+In our view, a standard Odoo system supplemented by a few custom modules does not look like such a case. Have this point confirmed for your own contract.
+
+## Three columns not to be confused
+
+Until the deadline, a supplier may still charge for switching, but only up to the costs it incurs in connection with the operation. After that, nothing may be charged for the actions required by the regulation, including outbound data transfer.
+
+| Banned from 12 January 2027 | Services that may be charged for | Commitments that may still be payable |
+|---|---|---|
+| Flat exit fee | Adapting your modules | Standard services until the end of the contract |
+| Charges for data transfer linked to your departure | Data take-on and cleansing at the new provider | Proportionate early termination penalty |
+| Fees for switching actions required by law | Help requested beyond the legal obligations | Unpaid invoices |
+
+Two nuances matter. A fixed-term contract may provide for an early termination payment, provided it remains proportionate. And for any additional help, you must have agreed to the price in advance.
+
+So, when you receive an exit quotation, ask for each line to be classified. A single all-inclusive "reversibility fee" makes it impossible to tell.
+
+## The exit test, on your own Odoo
+
+### 1. The database
+
+On Odoo Online, the administrator downloads the backup from the database manager. If the file is too large, you have to go through Odoo support.
+
+Above all, check your version number. This is the main pitfall. An intermediate version of Odoo Online will not run on Odoo.sh or on your own server. You must first upgrade to the next major version, even if that means waiting for its release. Build this constraint into your timetable and have its effect on your contractual deadlines reviewed.
+
+On Odoo.sh, the backups tab lets you download with or without the filestore. Take the version that includes it.
+
+### 2. The filestore
+
+The filestore contains your attached files: PDF invoices, contracts, photos. Without it, the restored database will open, but the attachments will be missing.
+
+On a server you manage yourself, the database manager offers a ZIP including the filestore or a plain SQL export. Choose the ZIP. Then restore it on an isolated machine, with outgoing emails, payments and scheduled actions disabled. Open both old and recent documents. A backup that has never been restored proves nothing.
+
+### 3. Custom modules
+
+Having your data without the code that puts it to use is only half an exit. Check four points:
+
+- Where is the source code, and who has access to the repository?
+- Does the contract give you the right to take it over and have someone else maintain it?
+- Which libraries and external connectors need to be reinstalled?
+- Who holds the API keys, domain names and certificates?
+
+The Data Act is no substitute for a clear clause on ownership of the code. Read yours.
+
+If you are taking over the hosting of an Odoo 20 system, check the target server too: it needs Python 3.12 to 3.14 and PostgreSQL 16 as a minimum.
+
+### 4. Timescales
+
+Ask to see these benchmarks in your contract:
+
+- **Notice period**: two months is the maximum.
+- **Transition**: the switch must then be completed within 30 calendar days.
+- **Where this is technically unfeasible**: the supplier has 14 working days to notify you and justify why, proposing an alternative period of no more than seven months.
+- **Extension**: you, for your part, may extend the transition period once.
+- **Retrieval**: after the transition, your data remains accessible for at least 30 days before being erased.
+
+Then time your test: export, transfer, restore, checks. You will know how long your business might be at a standstill on the day of the switch.
+
+### 5. The contract
+
+Look for the inventory of what you can take with you. The list of transferable data and digital assets must be exhaustive. Any exclusions relating to the supplier's trade secrets must also be listed, and must not hold up your departure. The contract must also commit the supplier to supporting your exit strategy.
+
+Finally, keep your contracts distinct. The hosting provider, the implementation partner and the Odoo subscription are three different relationships. The Odoo Enterprise subscription renews automatically unless written notice is given at least 30 days before the end of the term. And when it ends, the right to use the Enterprise edition lapses immediately. Changing hosting provider while keeping Enterprise is therefore not the same as leaving Enterprise. In the latter case, plan what will replace the features you lose.
+
+## To do before 12 January
+
+1. Note your hosting type and exact version.
+2. Download a full backup and keep it somewhere safe.
+3. Gather your contracts, end dates and notice periods.
+4. Ask your supplier to state in writing what it will still charge for, and on what basis.
+5. Schedule the restore test, with a named person in charge and a date.
+
+If you are leaving now, your notice period may run beyond 12 January. Get written confirmation of which charges apply, and on what date. If you disagree about the classification or the amount, take legal advice.
+
+This test applies to every supplier, ourselves included. If you would like a technical opinion on your backup or hosting, see our [Hosting & Monitoring](/en/hosting-monitoring/) page. To prepare a transfer or a version upgrade, visit [Data migration](/en/migration/).
