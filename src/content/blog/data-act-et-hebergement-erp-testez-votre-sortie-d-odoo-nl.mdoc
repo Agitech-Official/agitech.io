@@ -1,0 +1,92 @@
+---
+title: "Data Act en ERP-hosting: test uw exit uit Odoo"
+lang: "nl"
+publishedAt: "2026-12-28"
+category: "Digitale transformatie"
+excerpt: "Data Act op 12 januari 2027: test uw vertrek uit Odoo en onderscheid de verboden kosten van wat u nog moet betalen."
+---
+
+Over vijftien dagen moet er een lijn verdwijnen van de facturen bij vertrek. Op 12 januari 2027 komt er een einde aan de overstapkosten voor dataverwerkingsdiensten.
+
+Dat betekent niet dat vertrekken gratis wordt. Of eenvoudig. De juiste vraag voor een bedrijfsleider is: als we onze hostingprovider of ERP-leverancier moesten verlaten, wat zouden we dan terugkrijgen, hoe snel en tegen welke prijs?
+
+## Is dit op u van toepassing?
+
+De tekst viseert de cloud in de ruime zin. Volgens de FAQ van de Commissie valt onlinesoftware daaronder, net als infrastructuur en platformen. De kwalificatie wordt wel dienst per dienst beoordeeld. Een oud contract ontsnapt niet zomaar: de datum van ondertekening, vóór of na september 2025, sluit de overstapregels niet uit.
+
+Er bestaat een uitzondering voor maatwerk. Die veronderstelt een dienst waarvan de meeste hoofdfuncties, of alle componenten, voor één enkele klant zijn ontwikkeld, zonder commercialisering op grote schaal. Het verbod op kosten geldt dan niet, maar de export van de data in een bruikbaar formaat blijft verplicht. De dienstverlener die zich op deze uitzondering beroept, moet dat vóór de ondertekening melden.
+
+Volgens ons lijkt een standaard Odoo, aangevuld met enkele specifieke modules, niet op dit geval. Laat dit punt voor uw contract bevestigen.
+
+## Drie kolommen die u niet door elkaar mag halen
+
+Tot de vervaldatum mag een leverancier de overstap nog factureren, maar slechts ten belope van zijn kosten die met de verrichting verband houden. Daarna mag hij niets meer aanrekenen voor de handelingen die de verordening oplegt, inclusief de uitgaande overdracht van data.
+
+| Verboden vanaf 12 januari 2027 | Prestatie die betalend kan zijn | Verbintenis die verschuldigd kan blijven |
+|---|---|---|
+| Forfaitaire vertrekvergoeding | Aanpassing van uw modules | Lopende diensten tot het einde van het contract |
+| Facturatie van de dataoverdracht bij vertrek | Overname en opschoning van data bij de nieuwe dienstverlener | Evenredige vergoeding voor vroegtijdige beëindiging |
+| Kosten voor de wettelijk verplichte overstaphandelingen | Gevraagde hulp die verder gaat dan de wettelijke verplichtingen | Onbetaalde facturen |
+
+Twee nuances zijn belangrijk. Een contract van bepaalde duur mag voorzien in een vergoeding voor vroegtijdig vertrek, op voorwaarde dat die evenredig blijft. En voor bijkomende hulp moet u vooraf met de prijs hebben ingestemd.
+
+Vraag bij een offerte voor uw vertrek dus een kwalificatie lijn per lijn. Met een globaal “exitforfait” kunt u dat niet beoordelen.
+
+## De exittest op uw eigen Odoo
+
+### 1. De database
+
+Op Odoo Online downloadt de beheerder de back-up via de databasebeheerder. Is het bestand te groot, dan moet u via de support van Odoo gaan.
+
+Kijk vooral naar uw versienummer. Dat is de grootste valkuil. Een tussenversie van Odoo Online draait niet op Odoo.sh en ook niet op uw eigen server. U moet eerst upgraden naar de volgende hoofdversie, ook als u op de release ervan moet wachten. Neem deze beperking op in uw planning en laat onderzoeken welk effect ze heeft op uw contractuele termijnen.
+
+Op Odoo.sh kunt u via het tabblad met de back-ups downloaden met of zonder filestore. Neem de versie mét.
+
+### 2. De filestore
+
+De filestore bevat uw bijlagen: facturen in pdf, contracten, foto's. Zonder filestore gaat de herstelde database wel open, maar ontbreken de bijlagen.
+
+Op een server die u zelf beheert, biedt de databasebeheerder een ZIP met filestore of een eenvoudige SQL-export aan. Kies de ZIP. Zet die vervolgens terug op een geïsoleerde machine, waarop uitgaande e-mails, betalingen en geplande taken zijn uitgeschakeld. Open zowel oude als recente documenten. Een back-up die nooit is teruggezet, bewijst niets.
+
+### 3. De maatwerkmodules
+
+Uw data zonder de code die ze verwerkt, is maar een halve exit. Controleer vier punten:
+
+- Waar staat de broncode, en wie heeft toegang tot de repository?
+- Geeft het contract u het recht om de code over te nemen en door iemand anders te laten onderhouden?
+- Welke externe bibliotheken en connectoren moet u opnieuw installeren?
+- Wie beheert de API-sleutels, domeinnamen en certificaten?
+
+De Data Act vervangt geen duidelijke clausule over de eigendom van de code. Lees de uwe na.
+
+Neemt u de hosting van een Odoo 20 over, controleer dan ook de doelserver: die vereist Python 3.12 tot 3.14 en minstens PostgreSQL 16.
+
+### 4. De termijnen
+
+Vraag om deze ijkpunten in uw contract te zien:
+
+- **Opzegtermijn**: twee maanden is het maximum.
+- **Overgang**: de omschakeling moet daarna binnen 30 kalenderdagen gebeuren.
+- **Technisch onhaalbaar**: de leverancier heeft 14 werkdagen om dit te melden en te motiveren, met een alternatieve overgangsperiode van maximaal zeven maanden.
+- **Verlenging**: u kunt van uw kant de overgangsperiode één keer verlengen.
+- **Ophalen van data**: na de overgangsperiode blijven uw data minstens 30 dagen toegankelijk voordat ze worden gewist.
+
+Chronometreer daarna uw test: export, overdracht, herstel, controles. Zo weet u hoelang uw activiteit op de dag van de omschakeling stil zou kunnen liggen.
+
+### 5. Het contract
+
+Zoek de inventaris van wat u kunt meenemen. De lijst van overdraagbare data en digitale activa moet volledig zijn. Eventuele uitsluitingen die verband houden met bedrijfsgeheimen van de leverancier moeten er ook in staan, zonder uw vertrek te belemmeren. Het contract moet de leverancier er bovendien toe verbinden uw exitstrategie te ondersteunen.
+
+Houd ten slotte uw contracten uit elkaar. Hostingprovider, integrator en Odoo-abonnement zijn drie verschillende relaties. Het Odoo Enterprise-abonnement wordt automatisch verlengd, tenzij u minstens 30 dagen vóór de vervaldag schriftelijk opzegt. En bij het einde ervan vervalt onmiddellijk het recht om de Enterprise-versie te gebruiken. Van hostingprovider veranderen en Enterprise behouden is dus niet hetzelfde als Enterprise verlaten. Voorzie in het tweede geval wat de verloren functies zal vervangen.
+
+## Te doen vóór 12 januari
+
+1. Noteer uw type hosting en uw exacte versie.
+2. Download een volledige back-up en bewaar die op een veilige plaats.
+3. Verzamel contracten, vervaldagen en opzegtermijnen.
+4. Vraag uw leverancier schriftelijk wat hij nog zal factureren, en op welke basis.
+5. Plan de hersteltest, met een verantwoordelijke en een datum.
+
+Vertrekt u nu, dan kan uw opzegtermijn doorlopen tot na 12 januari. Laat schriftelijk verduidelijken welke kosten van toepassing zijn, en op welke datum. Win juridisch advies in als u het niet eens bent over de kwalificatie of het bedrag.
+
+Deze test geldt voor alle leveranciers, ook voor ons. Wilt u een technische blik op uw back-up of uw hosting, bekijk dan onze pagina [Hosting & Monitoring](/nl/hosting-monitoring/). Om een overdracht of een versie-upgrade voor te bereiden, raadpleegt u [Datamigratie](/nl/migration/).
