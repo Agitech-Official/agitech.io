@@ -1,0 +1,99 @@
+---
+title: "CP 200 indexation 2027: protect your margins in Odoo"
+lang: "en"
+publishedAt: "2026-12-30"
+category: "Odoo"
+excerpt: "4.35% on 1 January: hourly costs, prices, open quotations, subscriptions and projects to check in Odoo before your first quote."
+---
+
+Your salary costs change on 1 January. Your prices and costs in Odoo, however, will only move if someone reviews them.
+
+For Joint Committee 200 (CP 200), the sector's Social Fund has set the figure at 4.35%, compared with 2.21% a year earlier. If your budget is still based on an estimate, correct it: in early December, 4.39% was being mentioned, for example.
+
+Here is the list to work through before your first quotation in January.
+
+## 1. Calculate the new salaries, cap included
+
+The increase applies to salary scales as well as to salaries actually paid. Up to €4,000 gross per month on a full-time basis, it applies in full. A base salary of €3,000 therefore rises to €3,130.50.
+
+Above that level, the cap applies for the first time in CP 200. The formula to remember: a fixed amount of €80, plus 2.35% of the total salary. Compared with a standard indexation, each €1,000 above the threshold means €20 less in gross pay per month.
+
+Two points to watch. For part-time staff, the full-time equivalent salary determines whether the threshold is exceeded. And ask your payroll provider (social secretariat) for the amounts per person rather than an average percentage.
+
+## 2. Update employees' hourly costs
+
+In Odoo, timesheets are valued at the hourly cost defined in each employee's HR settings. An empty field gives a cost of zero, and therefore a margin that is flattering and wrong.
+
+Don't blindly apply 4.35% to this field:
+
+- a gross salary does not include employer contributions;
+- salaries above the threshold rise more slowly;
+- some elements of your fully loaded cost may not move in line with salary.
+
+Start again from each person's annual cost for 2027, divided by their actual productive hours.
+
+Watch the timing too. Have December's hours entered and approved before changing the costs. And use a copy of your database to test what happens to an old line that is edited afterwards. A technical discussion about a community module in version 18 indicates that rewriting the duration can revalue the line at the employee's current cost.
+
+## 3. Review service products and pricelists
+
+Employee cost isn't the only thing to check. The margin shown on a quotation is calculated from the sales price and the product cost. So check the record for each service: time and materials, fixed price, call-out and support contract.
+
+Then move on to pricelists. Look for fixed prices entered manually, customer discounts granted long ago and hourly rates negotiated per project.
+
+Don't automatically pass 4.35% on to your prices. Your cost increase depends on the share of salaries in each service. It also depends on your other expenses.
+
+## 4. Sort through open quotations
+
+Filter for draft and sent quotations. Ask three questions about each one:
+
+- Has the validity date passed?
+- Will the hours be worked in 2027?
+- Does the margin hold up with the new cost?
+
+Don't change an offer you have already sent without rereading your terms and conditions.
+
+On a draft, changing the pricelist isn't always enough. Up to version 19, the button for updating prices refreshes both the price and the margin. In version 20, the code has changed: the recalculation has been tied to a change of pricelist. Check how it behaves on your database.
+
+Above all, reread any lines without a product. A fix published in late December reports cases where their manual price drops back to zero after recalculation.
+
+## 5. Reread the price revision clauses in subscriptions
+
+Maintenance contracts, monthly packages, licences with a service element: this is where oversights last the longest.
+
+Under Belgian law, price revision clauses are governed by the Act of 30 March 1976. Such a clause may only cover 80% of the final price, using parameters linked to actual costs. Each parameter applies only to the share of the price that it represents. Simply linking a price to an index is prohibited, and a non-compliant clause risks being declared void. There are exceptions, notably for rents and the liberal professions.
+
+For each subscription, note:
+
+- whether there is a clause;
+- its formula and reference index (Agoria, for example, publishes one index for industry and another for the digital sector);
+- the date from which you can apply it;
+- the notice you must give the customer.
+
+Without a clause, you are left with negotiation. If you have doubts about a text, have a lawyer review it.
+
+Finally, check the price on the subscription itself. Don't assume that a new price on the product will carry through to existing contracts. The next invoice must show the correct amount.
+
+## 6. Recalculate the profitability of ongoing projects
+
+A fixed-price project sold in 2026 and delivered in 2027 absorbs the increase on the remaining hours. For each open project, take the work still to be done, value it at the new cost and compare it with the amount still to be invoiced.
+
+You will quickly see which projects need watching. Then decide: reduce the scope, invoice a change order provided for in the contract, or knowingly absorb the difference.
+
+If you have moved to Odoo 20, don't look for the profitability panel on the project dashboard any more: it has gone. The analysis is done in the Margins and Forecast Margins reports, under reporting in the Project app.
+
+## The checklist
+
+1. New salaries obtained, cap applied.
+2. December hours entered and approved.
+3. Hourly costs updated and tested.
+4. Service product costs reviewed.
+5. Pricelists decided.
+6. Open quotations sorted.
+7. Subscriptions and clauses checked.
+8. Ongoing projects recalculated.
+
+Give each item an owner and a date. Finance provides the costs, sales handles the quotations and project managers estimate the remaining work.
+
+## A helping hand with your database
+
+If you would like to check how your version of Odoo values hours and recalculates prices, our [Odoo support](/en/support/) team can test it with you on a copy. To discuss it, [contact us](/en/contact-us/).
