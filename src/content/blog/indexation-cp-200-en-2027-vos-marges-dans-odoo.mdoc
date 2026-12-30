@@ -1,0 +1,141 @@
+---
+title: "Indexation CP 200 en 2027 : vos marges dans Odoo"
+lang: "fr"
+publishedAt: "2026-12-30"
+category: "Odoo"
+excerpt: "4,35 % au 1er janvier : coûts horaires, prix, devis ouverts, abonnements et projets à vérifier dans Odoo avant votre premier devis."
+---
+
+Votre coût salarial change le 1er janvier. Vos prix et vos coûts dans Odoo, eux, ne bougeront que si quelqu'un les revoit.
+
+Pour la CP 200, 
+le Fonds social a arrêté le chiffre à 4,35 %, contre 2,21 % un an plus tôt
+. Si votre budget repose encore sur une estimation, corrigez-le : 
+début décembre, on parlait par exemple de 4,39 %
+.
+
+Voici la liste à parcourir avant le premier devis de janvier.
+
+## 1. Calculer le nouveau salaire, plafond compris
+
+La hausse 
+touche les barèmes comme les salaires réellement payés
+. Jusqu'à 4 000 € bruts par mois en temps plein, elle est complète. Un salaire de base de 3 000 € 
+passe ainsi à 3 130,50 €
+.
+
+Au-delà, le plafonnement joue pour la première fois en CP 200. La formule à retenir : 
+un montant fixe de 80 €, auquel s'ajoutent 2,35 % de la totalité du salaire
+. Par rapport à une indexation classique, 
+chaque tranche de 1 000 € au-dessus du seuil représente 20 € bruts mensuels en moins
+.
+
+Deux précautions. Pour un temps partiel, 
+c'est l'équivalent temps plein qui détermine si le seuil est franchi
+. Et demandez à votre secrétariat social les montants par personne plutôt qu'un pourcentage moyen.
+
+## 2. Mettre à jour le coût horaire des employés
+
+Dans Odoo, les feuilles de temps sont valorisées au coût horaire 
+défini dans les paramètres RH de chaque employé
+. Un champ vide donne 
+un coût nul
+, donc une marge flatteuse et fausse.
+
+N'appliquez pas 4,35 % à l'aveugle sur ce champ :
+
+- un brut 
+ne comprend pas les charges patronales
+ ;
+- les salaires au-dessus du seuil montent moins vite ;
+- certains éléments de votre coût complet ne suivent peut-être pas le salaire.
+
+Repartez du coût annuel 2027 de chaque personne, divisé par ses heures réellement productives.
+
+Attention aussi au calendrier. Faites encoder et valider les heures de décembre avant de changer les coûts. Et testez sur une copie de votre base ce que devient une ancienne ligne modifiée après coup. Un échange technique autour d'un module communautaire en version 18 indique qu'une réécriture de la durée 
+peut revaloriser la ligne au coût actuel de l'employé
+.
+
+## 3. Revoir les produits de service et les listes de prix
+
+Le coût de l'employé n'est pas le seul à vérifier. La marge affichée sur un devis 
+se calcule à partir du prix de vente et du coût du produit
+. Contrôlez donc la fiche de chaque service : régie, forfait, intervention, contrat de support.
+
+Passez ensuite aux listes de prix. Repérez les prix fixes saisis à la main, les remises client accordées il y a longtemps et les tarifs horaires négociés par projet.
+
+Ne répercutez pas mécaniquement 4,35 % sur vos prix. Votre hausse de coût dépend du poids des salaires dans chaque prestation. Elle dépend aussi de vos autres charges.
+
+## 4. Trier les devis encore ouverts
+
+Filtrez les devis en brouillon et envoyés. Pour chacun, posez trois questions :
+
+- La date de validité est-elle dépassée ?
+- Les heures seront-elles prestées en 2027 ?
+- La marge tient-elle avec le nouveau coût ?
+
+Ne touchez pas à une offre envoyée sans relire vos conditions.
+
+Sur un brouillon, changer une liste de prix ne suffit pas toujours. Jusqu'en version 19, le bouton de mise à jour des prix 
+actualise à la fois le prix et la marge
+. En version 20, le code a évolué : le recalcul 
+a été rattaché au changement de liste de prix
+. Vérifiez le comportement sur votre base.
+
+Relisez surtout les lignes sans produit. Un correctif publié fin décembre signale des cas où leur prix manuel 
+retombe à zéro
+ après recalcul.
+
+## 5. Relire les clauses de révision des abonnements
+
+Contrats de maintenance, forfaits mensuels, licences avec service : c'est ici que les oublis durent le plus longtemps.
+
+En droit belge, une clause de révision est encadrée par la loi du 30 mars 1976. Elle 
+ne peut porter que sur 80 % du prix final, avec des paramètres liés aux coûts réels
+. Chaque paramètre ne vaut que pour la part de prix qu'il représente. Une indexation simplement accrochée à un indice 
+est interdite
+, et une clause non conforme 
+risque la nullité
+. Il existe des exceptions, notamment pour les loyers et les professions libérales.
+
+Pour chaque abonnement, notez :
+
+- l'existence d'une clause ;
+- sa formule et son indice de référence (Agoria publie par exemple 
+un indice pour l'industrie et un autre pour le numérique
+) ;
+- la date à laquelle vous pouvez l'appliquer ;
+- le préavis à donner au client.
+
+Sans clause, il reste la négociation. En cas de doute sur un texte, faites-le relire par un juriste.
+
+Contrôlez enfin le prix sur l'abonnement lui-même. Ne supposez pas qu'un nouveau tarif sur le produit se propage aux contrats en cours. La prochaine facture doit afficher le bon montant.
+
+## 6. Recalculer la rentabilité des projets en cours
+
+Un forfait vendu en 2026 et livré en 2027 absorbe la hausse sur les heures restantes. Pour chaque projet ouvert, prenez le reste à faire, valorisez-le au nouveau coût et comparez avec ce qu'il reste à facturer.
+
+Vous verrez vite les projets à surveiller. Décidez alors : réduire le périmètre, facturer un avenant prévu au contrat ou assumer l'écart en connaissance de cause.
+
+Si vous êtes passé à Odoo 20, ne cherchez plus le panneau de rentabilité sur le tableau de bord du projet : 
+il a disparu
+. L'analyse se fait dans les rapports 
+Margins et Forecast Margins, côté reporting de l'application Projet
+.
+
+## La liste à cocher
+
+1. Nouveaux salaires obtenus, plafond appliqué.
+2. Heures de décembre encodées et validées.
+3. Coûts horaires mis à jour et testés.
+4. Coûts des produits de service revus.
+5. Listes de prix décidées.
+6. Devis ouverts triés.
+7. Abonnements et clauses vérifiés.
+8. Projets en cours recalculés.
+
+Donnez un responsable et une date à chaque ligne. La finance fournit les coûts, les ventes traitent les devis, les chefs de projet estiment le reste à faire.
+
+## Un coup de main sur votre base
+
+Si vous voulez vérifier comment votre version d'Odoo valorise les heures et recalcule les prix, notre équipe de [support Odoo](/support/) peut le tester avec vous sur une copie. Pour en discuter, [contactez-nous](/contact-us/).
